@@ -107,4 +107,50 @@ form.addEventListener("submit", function (event) {
   form.reset();
   input.focus();
 });
-
+function renderResults() {
+  // Находим контейнер для списка карточек
+  const list = document.querySelector("#list");
+  
+  // Если массив пустой, показываем сообщение и выходим
+  if (watchlist.length === 0) {
+    list.innerHTML = '<p class="empty">Список пуст. Добавьте первый фильм через поиск.</p>';
+    return;
+  }
+  
+  // Создаём временный контейнер для безопасной сборки карточек
+  const temp = document.createElement("div");
+  temp.innerHTML = "";
+  
+  // Проходим по массиву и собираем каждую карточку
+  watchlist.forEach(function(item) {
+    // Создаём элемент карточки с классом и атрибутом data-id
+    const card = document.createElement("li");
+    card.className = "card";
+    card.setAttribute("data-id", item.id);
+    
+    // Создаём заголовок и заполняем его через textContent (безопасно)
+    const title = document.createElement("h3");
+    title.textContent = item.title;
+    
+    // Создаём абзац с годом и заполняем через textContent
+    const year = document.createElement("p");
+    year.className = "year";
+    year.textContent = item.year;
+    
+    // Создаём абзац с описанием и заполняем через textContent
+    const summary = document.createElement("p");
+    summary.className = "summary";
+    summary.textContent = item.summary;
+    
+    // Собираем карточку целиком
+    card.appendChild(title);
+    card.appendChild(year);
+    card.appendChild(summary);
+    
+    // Добавляем готовую карточку во временный контейнер
+    temp.appendChild(card);
+  });
+  
+  // Одно присваивание innerHTML: вставляем все карточки на страницу
+  list.innerHTML = temp.innerHTML;
+}
