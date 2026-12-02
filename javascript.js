@@ -69,3 +69,41 @@ form.addEventListener("submit", function(event) {
 
 // Вызываем функцию отрисовки с нашими данными
 renderItems(ITEMS);
+// Находим форму, поле ввода и абзац для подсказки под полем
+const form = document.querySelector(".search-form");
+const input = document.querySelector("#movie-search");
+const errorText = document.querySelector("#search-error");
+
+// 1. Слушаем отправку формы, а не клик по кнопке
+form.addEventListener("submit", function (event) {
+  // 2. Отменяем перезагрузку страницы браузером
+  event.preventDefault();
+
+  // 3. Берём текст из поля и убираем пробелы по краям
+  const title = input.value.trim();
+
+  // 4. Поле пустое: говорим, что сделать, и выходим из функции
+  if (title === "") {
+    errorText.textContent = "Введите название фильма или сериала.";
+    return;
+  }
+
+  // Название есть — убираем прошлую подсказку
+  errorText.textContent = "";
+
+  // 5. Собираем запись; id из времени в миллисекундах, чтобы не повторялся
+  const item = {
+    id: String(Date.now()),
+    title: title,
+    year: "—", // год пока неизвестен, позже придёт из API
+    summary: "Добавлено вручную в список «Посмотрим»"
+  };
+  watchlist.push(item);
+
+  // 6. Перерисовываем список целиком из массива
+  renderResults();
+
+  // 7. Очищаем форму и возвращаем курсор в поле ввода
+  form.reset();
+  input.focus();
+});
