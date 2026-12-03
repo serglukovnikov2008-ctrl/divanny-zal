@@ -154,3 +154,14 @@ function renderResults() {
   // Одно присваивание innerHTML: вставляем все карточки на страницу
   list.innerHTML = temp.innerHTML;
 }
+/* Нормализация: чужие имена полей живут только здесь */
+function normalize(raw) {
+  return {
+    title: String(raw.docs[0].title).trim(),
+    year: Number(raw.docs[0].first_publish_year),
+    summary: Number(raw.docs[0].cover_width)
+  };
+}
+
+/* Дальше весь код работает только со своими именами:
+   title, year, summary. Чужих путей в отрисовке быть не должно. */
