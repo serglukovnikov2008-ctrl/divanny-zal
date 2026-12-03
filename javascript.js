@@ -165,3 +165,27 @@ function normalize(raw) {
 
 /* Дальше весь код работает только со своими именами:
    title, year, summary. Чужих путей в отрисовке быть не должно. */
+const FALLBACK = [{ id: "fb-1", title: "Вымышленный маяк", year: "2019", summary: "Учебная копия данных" }];
+
+async function loadShows(query) {
+  const list = document.querySelector("#list");
+  const btn = document.querySelector(".search-button");
+  
+  // 1. Отправили: показать состояние загрузки и заблокировать кнопку
+  btn.disabled = true;
+  list.innerHTML = "<p>Ищем фильмы, подождите...</p>";
+
+  try {
+    // 2. Дождались: await внутри async-функции для получения ответа
+    const url = "https://api.tvmaze.com/search/shows?q=" + encodeURIComponent(query);
+    const response = await fetch(url);
+    
+    // 3. Проверили ответ: если response.ok ложно — бросить ошибку с текстом кода
+    if (!response.ok) {
+      throw new Error("Код ошибки: " + response.status);
+    }
+    
+    const rawData = await response.json();
+    
+    // 4. Разобрали ответ и проверили, что данные не пустые: спокойное сообщение
+    if (rawData.length === 0
