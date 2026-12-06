@@ -1,7 +1,9 @@
 /* Диванный зал — спринт 2: данные и API.
-   Источник: ПоискКино (api.poiskkino.dev). Без ключа работает встроенный каталог.
+   Источник: ПоискКино (api.poiskkino.dev/v1.5). Без ключа работает встроенный каталог.
+   Каталог и ответ API имеют одинаковую форму, их обрабатывает одна normalizeApi.
    Массив — источник истины: меняем массив и целиком перерисовываем список. */
 
+/* Настройки вынесены наверх и названы по смыслу */
 const API_BASE = "https://api.poiskkino.dev/v1.5";
 const API_LIMIT = 30;
 const TOP_PAGES = 4;
@@ -21,8 +23,9 @@ const YEAR_MIN = 1950;
 const YEAR_MAX = 2026;
 const DURATION_MAX = 240;
 const ALL = "Все";
-const SEED_IDS = ["f07", "f39", "f17"];
+const SEED_IDS = ["258687", "447301", "loc-35"];
 
+/* Пары цветов для рисованных постеров по жанру */
 const GENRE_HUES = {
   "Драма":["#6d3fd6","#0e7490"], "Комедия":["#b4530a","#c81e4f"],
   "Фантастика":["#0e7490","#6d3fd6"], "Боевик":["#c81e4f","#b4530a"],
@@ -33,9 +36,11 @@ const GENRE_HUES = {
   "Детектив":["#1d4ed8","#6d3fd6"], "История":["#b4530a","#1d4ed8"],
   "Документальный":["#0f7a4d","#0e7490"], "Музыка":["#4d7c0f","#c81e4f"],
   "Мюзикл":["#e08a2e","#6d3fd6"], "Спорт":["#0f7a4d","#b4530a"],
-  "Военный":["#c2410c","#1d4ed8"], "Ужасы":["#c02640","#241f19"]
+  "Военный":["#c2410c","#1d4ed8"], "Ужасы":["#c02640","#241f19"],
+  "Биография":["#b4530a","#6d3fd6"]
 };
 
+/* Готовые подборки: наборы фильтров на время сеанса */
 const VIEWS = {
   family:{ genres:["Семейный","Мультфильм","Комедия"], yearFrom:YEAR_MIN, yearTo:YEAR_MAX, minRating:7, maxDuration:120, country:ALL, sort:"rating" },
   short:{ genres:[], yearFrom:YEAR_MIN, yearTo:YEAR_MAX, minRating:7, maxDuration:100, country:ALL, sort:"duration" },
@@ -48,7 +53,7 @@ let apiKey = "";
 let apiReady = false;
 let apiCalls = 0;
 let extraFilms = [];
-let allFilms = CATALOG.slice();
+let allFilms = CATALOG.map(normalizeApi);
 
 let tokens = [];
 let matches = [];
@@ -71,8 +76,10 @@ let posterSeq = 0;
 let lastMs = 0;
 let lastQuery = "";
 
+/* Поисковый индекс строится из allFilms */
 const INDEX = [];
 
+/* Ссылки на элементы страницы */
 const form = document.querySelector("#search-form");
 const input = document.querySelector("#q");
 const qError = document.querySelector("#q-error");
@@ -142,14 +149,16 @@ const toastClose = document.querySelector("#toast-close");
 const themeBtn = document.querySelector("#theme-btn");
 const navLinks = document.querySelectorAll(".nav-link");
 
-/* ---------- Текст ---------- */
+/* ---------- Работа с текстом ---------- */
 
+/* Чужой текст не должен стать разметкой: заменяем символы кодами */
 function escapeText(value) {
   return String(value)
     .split("&").join("&amp;").split("<").join("&lt;").split(">").join("&gt;")
     .split('"').join("&quot;").split("'").join("&#39;");
 }
 
+/* Приводим текст к поисковому виду: нижний регистр, ё→е, только буквы и цифры */
 function normalizeText(value) {
   const text = String(value).toLowerCase();
   let out = "";
@@ -171,6 +180,7 @@ function tokenize(value) {
   return words;
 }
 
+/* Расстояние Левенштейна: сколько правок отделяет одно слово от другого */
 function editDistance(a, b) {
   let previous = [];
   let current = [];
@@ -219,92 +229,11 @@ function hoursText(minutes) {
   return hours + " ч " + rest + " мин";
 }
 
-/* ---------- Индекс и локальный поиск ---------- */
-
-function buildIndex() {
-  INDEX.length = 0;
-  for (const film of allFilms) {
-    INDEX.push({
-      film: film,
-      title: normalizeText(film.title),
-      titleWords: tokenize(film.title),
-      original: normalizeText(film.original),
-      people: normalizeText(film.director + " " + film.cast.join(" ")),
-      genres: normalizeText(film.genres.join(" ")),
-      country: normalizeText(film.countries.join(" ")),
-      desc: normalizeText(film.description),
-      year: String(film.year)
-    });
-  }
-}
-
-function typoScore(words, token) {
-  if (token.length < TYPO_MIN) { return 0; }
-  let best = 0;
-  for (const word of words) {
-    if (word.length < TYPO_MIN) { continue; }
-    const diff = word.length - token.length;
-    if (diff > 2 || diff < -2) { continue; }
-    const distance = editDistance(word, token);
-    if (distance === 1 && 58 > best) { best = 58; }
-    if (distance === 2 && token.length >= TYPO_LONG && 38 > best) { best = 38; }
-  }
-  return best;
-}
-
-function scoreEntry(entry, words) {
-  let total = 0;
-  for (const token of words) {
-    let best = 0;
-    if (entry.year === token) { best = 150; }
-    if (entry.title.indexOf(token) !== -1) {
-      let value = 100;
-      if (entry.title.indexOf(token) === 0) { value = 148; }
-      if (value > best) { best = value; }
-    }
-    if (entry.original.indexOf(token) !== -1 && 78 > best) { best = 78; }
-    if (entry.people.indexOf(token) !== -1 && 54 > best) { best = 54; }
-    if (entry.genres.indexOf(token) !== -1 && 42 > best) { best = 42; }
-    if (entry.country.indexOf(token) !== -1 && 32 > best) { best = 32; }
-    if (entry.desc.indexOf(token) !== -1 && 18 > best) { best = 18; }
-    if (best === 0) { best = typoScore(entry.titleWords, token); }
-    if (best === 0) { return 0; }
-    total = total + best;
-  }
-  return total + entry.film.rating;
-}
-
-function searchLocal(words) {
-  const found = [];
-  if (words.length === 0) {
-    for (const entry of INDEX) { found.push({ film: entry.film, score: entry.film.rating }); }
-  } else {
-    for (const entry of INDEX) {
-      const score = scoreEntry(entry, words);
-      if (score > 0) { found.push({ film: entry.film, score: score }); }
-    }
-  }
-  found.sort(function (a, b) { return b.score - a.score; });
-  return found;
-}
-
-function highlight(text, words) {
-  const lower = String(text).toLowerCase();
-  let at = -1;
-  let length = 0;
-  for (const word of words) {
-    const position = lower.indexOf(word);
-    if (position !== -1 && (at === -1 || position < at)) { at = position; length = word.length; }
-  }
-  if (at === -1) { return escapeText(text); }
-  return escapeText(text.slice(0, at)) + "<mark>" + escapeText(text.slice(at, at + length)) + "</mark>" + escapeText(text.slice(at + length));
-}
-
-/* ---------- Нормализация ответа ПоискКино ---------- */
+/* ---------- Нормализация: все чужие поля только здесь ---------- */
 
 function normalizeApi(doc) {
-  let id = "kp-0";
-  if (doc && doc.id !== undefined) { id = "kp-" + String(doc.id); }
+  let id = "film-0";
+  if (doc && doc.id !== undefined && doc.id !== null) { id = String(doc.id); }
 
   let title = "Без названия";
   if (doc && typeof doc.name === "string" && doc.name.trim() !== "") { title = doc.name.trim(); }
@@ -363,14 +292,97 @@ function normalizeApi(doc) {
   let type = "Фильм";
   if (doc && doc.isSeries === true) { type = "Сериал"; }
 
+  /* Прямая ссылка возможна только для настоящего числового id Кинопоиска */
   let url = "";
-  if (doc && doc.id !== undefined) { url = "https://www.kinopoisk.ru/film/" + String(doc.id) + "/"; }
+  if (doc && typeof doc.id === "number") { url = "https://www.kinopoisk.ru/film/" + String(doc.id) + "/"; }
 
   return {
     id:id, title:title, original:original, year:year, director:director, cast:cast,
     countries:countries, genres:genres, duration:duration, rating:rating, votes:votes,
     description:description, poster:poster, type:type, url:url
   };
+}
+
+/* ---------- Индекс и локальный поиск ---------- */
+
+function buildIndex() {
+  INDEX.length = 0;
+  for (const film of allFilms) {
+    INDEX.push({
+      film: film,
+      title: normalizeText(film.title),
+      titleWords: tokenize(film.title),
+      original: normalizeText(film.original),
+      people: normalizeText(film.director + " " + film.cast.join(" ")),
+      genres: normalizeText(film.genres.join(" ")),
+      country: normalizeText(film.countries.join(" ")),
+      desc: normalizeText(film.description),
+      year: String(film.year)
+    });
+  }
+}
+
+function typoScore(words, token) {
+  if (token.length < TYPO_MIN) { return 0; }
+  let best = 0;
+  for (const word of words) {
+    if (word.length < TYPO_MIN) { continue; }
+    const diff = word.length - token.length;
+    if (diff > 2 || diff < -2) { continue; }
+    const distance = editDistance(word, token);
+    if (distance === 1 && 58 > best) { best = 58; }
+    if (distance === 2 && token.length >= TYPO_LONG && 38 > best) { best = 38; }
+  }
+  return best;
+}
+
+/* Каждое слово запроса должно где-то найтись, иначе запись не подходит */
+function scoreEntry(entry, words) {
+  let total = 0;
+  for (const token of words) {
+    let best = 0;
+    if (entry.year === token) { best = 150; }
+    if (entry.title.indexOf(token) !== -1) {
+      let value = 100;
+      if (entry.title.indexOf(token) === 0) { value = 148; }
+      if (value > best) { best = value; }
+    }
+    if (entry.original.indexOf(token) !== -1 && 78 > best) { best = 78; }
+    if (entry.people.indexOf(token) !== -1 && 54 > best) { best = 54; }
+    if (entry.genres.indexOf(token) !== -1 && 42 > best) { best = 42; }
+    if (entry.country.indexOf(token) !== -1 && 32 > best) { best = 32; }
+    if (entry.desc.indexOf(token) !== -1 && 18 > best) { best = 18; }
+    if (best === 0) { best = typoScore(entry.titleWords, token); }
+    if (best === 0) { return 0; }
+    total = total + best;
+  }
+  return total + entry.film.rating;
+}
+
+function searchLocal(words) {
+  const found = [];
+  if (words.length === 0) {
+    for (const entry of INDEX) { found.push({ film: entry.film, score: entry.film.rating }); }
+  } else {
+    for (const entry of INDEX) {
+      const score = scoreEntry(entry, words);
+      if (score > 0) { found.push({ film: entry.film, score: score }); }
+    }
+  }
+  found.sort(function (a, b) { return b.score - a.score; });
+  return found;
+}
+
+function highlight(text, words) {
+  const lower = String(text).toLowerCase();
+  let at = -1;
+  let length = 0;
+  for (const word of words) {
+    const position = lower.indexOf(word);
+    if (position !== -1 && (at === -1 || position < at)) { at = position; length = word.length; }
+  }
+  if (at === -1) { return escapeText(text); }
+  return escapeText(text.slice(0, at)) + "<mark>" + escapeText(text.slice(at, at + length)) + "</mark>" + escapeText(text.slice(at + length));
 }
 
 /* ---------- Запросы к API ---------- */
@@ -420,6 +432,7 @@ async function checkKey() {
   }
 }
 
+/* Топ-1000: четыре страницы по 250 самых популярных фильмов в память */
 async function loadTop() {
   if (apiReady === false) { return; }
   apiTopBtn.disabled = true;
@@ -436,9 +449,9 @@ async function loadTop() {
       apiStatus.textContent = "Загружено " + collected.length + " фильмов…";
     }
     extraFilms = collected;
-    allFilms = CATALOG.concat(extraFilms);
+    allFilms = CATALOG.map(normalizeApi).concat(extraFilms);
     buildIndex();
-    apiStatus.textContent = "В памяти " + allFilms.length + " фильмов. Поиск по ним работает без новых запросов.";
+    apiStatus.textContent = "В памяти " + allFilms.length + " фильмов. Поиск по ним идёт без новых запросов.";
     apiStatus.className = "api-status is-ok";
     runLocal(input.value);
     showToast("Загружено " + collected.length + " популярных фильмов", null);
@@ -471,6 +484,7 @@ async function searchApi(text) {
       matches.push({ film: normalizeApi(raw.docs[i]), score: 1000 - i });
     }
     tokens = tokenize(text);
+    pruneGenres();
     renderGenreChips();
     renderCountries();
     renderResults();
@@ -483,6 +497,7 @@ async function searchApi(text) {
   } catch (error) {
     tokens = tokenize(text);
     matches = searchLocal(tokens);
+    pruneGenres();
     renderGenreChips();
     renderCountries();
     renderResults();
@@ -502,6 +517,7 @@ function runLocal(text) {
   tokens = tokenize(text);
   matches = searchLocal(tokens);
   lastMs = Math.round((performance.now() - started) * 10) / 10;
+  pruneGenres();
   renderGenreChips();
   renderCountries();
   renderResults();
@@ -521,7 +537,7 @@ function runSearch(text) {
   runLocal(value);
 }
 
-/* ---------- Фильтры ---------- */
+/* ---------- Фильтры и сортировка ---------- */
 
 function passesFilters(film) {
   if (film.year > 0 && (film.year < filters.yearFrom || film.year > filters.yearTo)) { return false; }
@@ -554,6 +570,16 @@ function filmsOf(items) {
   return films;
 }
 
+/* Убираем выбранные жанры, которых нет в новой выдаче */
+function pruneGenres() {
+  if (filters.genres.length === 0) { return; }
+  const rows = countGenres(filmsOf(matches));
+  const names = [];
+  for (const row of rows) { names.push(row.name); }
+  filters.genres = filters.genres.filter(function (genre) { return names.indexOf(genre) !== -1; });
+}
+
+/* Считаем жанры двумя параллельными массивами — без reduce */
 function countGenres(films) {
   const names = [];
   const counts = [];
@@ -593,7 +619,7 @@ function countDecades(films) {
   return rows;
 }
 
-/* ---------- Постеры ---------- */
+/* ---------- Рисованные постеры ---------- */
 
 function wrapTitle(text, limit) {
   const words = String(text).split(" ");
@@ -665,7 +691,7 @@ function posterHTML(film) {
   return posterSVG(film) + image;
 }
 
-/* ---------- Карточки ---------- */
+/* ---------- Разметка карточек ---------- */
 
 function ratingLabel(film) {
   if (film.rating > 0) { return film.rating.toFixed(1); }
@@ -828,6 +854,7 @@ function renderStats() {
   drawChart(chartDecades, countDecades(films), "Нет фильмов с указанным годом.");
 }
 
+/* Столбики строим через DOM: подписи — textContent, ширина — стиль элемента */
 function drawChart(container, rows, emptyMessage) {
   container.innerHTML = "";
   if (rows.length === 0) {
@@ -874,11 +901,11 @@ function paintRange(element) {
   element.style.setProperty("--fill", percent + "%");
 }
 
-function bindRange(element, label, key, suffix) {
+function bindRange(element, label, key, mode) {
   function update() {
     const value = Number(element.value);
     filters[key] = value;
-    label.textContent = suffix === "rating" ? value.toFixed(1) : String(value);
+    label.textContent = mode === "rating" ? value.toFixed(1) : String(value);
     paintRange(element);
     if (key === "yearFrom" && filters.yearFrom > filters.yearTo) {
       filters.yearTo = filters.yearFrom;
@@ -1036,7 +1063,7 @@ function reorder(fromId, toId) {
   watchLive.textContent = "«" + film.title + "» перемещён на позицию " + (to + 1);
 }
 
-/* ---------- Подробностей ---------- */
+/* ---------- Панель подробностей ---------- */
 
 function factHTML(name, value) {
   return '<div class="fact"><dt>' + escapeText(name) + "</dt><dd>" + escapeText(value) + "</dd></div>";
@@ -1117,7 +1144,7 @@ function closeDrawer() {
   if (lastFocused && typeof lastFocused.focus === "function") { lastFocused.focus(); }
 }
 
-/* ---------- Сообщение ---------- */
+/* ---------- Сообщение с отменой ---------- */
 
 function showToast(text, action) {
   toastText.textContent = text;
@@ -1201,6 +1228,7 @@ function applyPreset(name) {
   filters.onlySaved = false;
   sortMode = preset.sort;
   syncControls();
+  pruneGenres();
   renderGenreChips();
   renderResults();
   showToast("Подборка применена: " + visible.length + " " + plural(visible.length, "фильм", "фильма", "фильмов"), null);
@@ -1245,8 +1273,8 @@ input.addEventListener("input", function () {
   qError.textContent = "";
   clearTimeout(searchTimer);
   const value = input.value;
-  searchTimer = setTimeout(function () {
-    if (apiReady && value.trim().length >= 3) { searchApi(value.trim()); }
+  searchTimer = setTimeout(async function () {
+    if (apiReady && value.trim().length >= 3) { await searchApi(value.trim()); }
     else { runLocal(value); }
     suggestIndex = -1;
     renderSuggest();
@@ -1505,9 +1533,11 @@ window.addEventListener("scroll", updateNav);
 function init() {
   buildIndex();
   document.querySelector("#year").textContent = String(new Date().getFullYear());
+
   for (const id of SEED_IDS) {
-    for (const film of CATALOG) { if (film.id === id) { watchlist.push(copyFilm(film)); } }
+    for (const film of allFilms) { if (film.id === id) { watchlist.push(copyFilm(film)); } }
   }
+
   setTheme("light");
   syncControls();
   runLocal("");
