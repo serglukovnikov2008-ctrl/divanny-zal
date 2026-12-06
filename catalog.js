@@ -1,8 +1,9 @@
 /* Локальный каталог в формате ответа ПоискКино (api.poiskkino.dev/v1.5/movie).
    Поля совпадают с живым API, поэтому каталог и ответ сервера обрабатывает
-   одна функция normalizeApi. Это и есть фолбэк при сбое сети или лимита.
-   id вида 258687 — настоящие id Кинопоиска, id вида "loc-XX" — локальные.
-   Рейтинги локальных записей приближённые, учебные. */
+   одна функция normalizeApi. Это фолбэк при сбое сети или лимита запросов.
+   Числовые id — настоящие id Кинопоиска, строки "loc-XX" — локальные записи.
+   Рейтинги локальных записей приближённые, учебные. Постеров нет: без ключа
+   рисуются генеративные постеры, с ключом приходят настоящие ссылки. */
 const CATALOG = [
   { id: 258687, name: "Интерстеллар", alternativeName: "Interstellar", year: 2014, type: "movie", isSeries: false, movieLength: 169,
     rating: { kp: 8.685, imdb: 8.7 }, votes: { kp: 940000 }, externalId: { imdb: "tt0816692", tmdb: 157336 },
@@ -16,7 +17,7 @@ const CATALOG = [
     rating: { kp: 8.672, imdb: 8.8 }, votes: { kp: 880000 },
     genres: [{ name: "фантастика" }, { name: "боевик" }, { name: "триллер" }],
     countries: [{ name: "США" }, { name: "Великобритания" }],
-    persons: [{ name: "Кристофер Нолан", enProfession: "director" }, { name: "Леонардо ДиКаприо", enProfession: "actor" }, { name: "Джозеф Гордон-Левитт", enProfession: "actor" }, { name: "Эллиот Пейдж", enProfession: "actor" }],
+    persons: [{ name: "Кристофер Нолан", enProfession: "director" }, { name: "Леонардо ДиКаприо", enProfession: "actor" }, { name: "Джозеф Гордон-Левитт", enProfession: "actor" }],
     shortDescription: "Команда проникает в чужие сны, чтобы внедрить мысль, а не украсть её.",
     description: "Кобб умеет красть секреты из подсознания. Последнее задание требует обратного: не вынуть идею, а посадить её в голову наследника корпорации. Для этого придётся спуститься на три уровня сна сразу." },
 
@@ -24,7 +25,7 @@ const CATALOG = [
     rating: { kp: 7.646, imdb: 7.9 }, votes: { kp: 470000 },
     genres: [{ name: "фантастика" }, { name: "драма" }, { name: "детектив" }],
     countries: [{ name: "США" }, { name: "Канада" }],
-    persons: [{ name: "Дени Вильнёв", enProfession: "director" }, { name: "Эми Адамс", enProfession: "actor" }, { name: "Джереми Реннер", enProfession: "actor" }, { name: "Форест Уитакер", enProfession: "actor" }],
+    persons: [{ name: "Дени Вильнёв", enProfession: "director" }, { name: "Эми Адамс", enProfession: "actor" }, { name: "Джереми Реннер", enProfession: "actor" }],
     shortDescription: "Лингвист учит язык пришельцев и меняет своё восприятие времени.",
     description: "Над двенадцатью точками планеты зависают корабли. Лингвист Луиза Бэнкс должна понять, что означают круглые символы гостей, пока военные не начали стрелять. Язык меняет не только словарь, но и то, как она видит собственную жизнь." },
 
@@ -32,9 +33,9 @@ const CATALOG = [
     rating: { kp: 7.774, imdb: 8.0 }, votes: { kp: 620000 },
     genres: [{ name: "фантастика" }, { name: "приключения" }, { name: "драма" }],
     countries: [{ name: "США" }, { name: "Великобритания" }],
-    persons: [{ name: "Ридли Скотт", enProfession: "director" }, { name: "Мэтт Дэймон", enProfession: "actor" }, { name: "Джессика Честейн", enProfession: "actor" }, { name: "Чиветель Эджиофор", enProfession: "actor" }],
+    persons: [{ name: "Ридли Скотт", enProfession: "director" }, { name: "Мэтт Дэймон", enProfession: "actor" }, { name: "Джессика Честейн", enProfession: "actor" }],
     shortDescription: "Ботаник остаётся один на Марсе и решает вырастить картошку.",
-    description: "Экипаж эвакуируется в бурю и считает Марка Уотни погибшим. Он выжил. В запасе — hab, немного еды и научное упрямство: чтобы дождаться спасателей, придётся превратить Марс в огород." },
+    description: "Экипаж эвакуируется в бурю и считает Марка Уотни погибшим. Он выжил. В запасе — жилой модуль, немного еды и научное упрямство: чтобы дождаться спасателей, придётся превратить Марс в огород." },
 
   { id: 468466, name: "Гравитация", alternativeName: "Gravity", year: 2013, type: "movie", isSeries: false, movieLength: 91,
     rating: { kp: 7.446, imdb: 7.7 }, votes: { kp: 480000 },
@@ -42,7 +43,7 @@ const CATALOG = [
     countries: [{ name: "Великобритания" }, { name: "США" }],
     persons: [{ name: "Альфонсо Куарон", enProfession: "director" }, { name: "Сандра Буллок", enProfession: "actor" }, { name: "Джордж Клуни", enProfession: "actor" }],
     shortDescription: "Обломок спутника превращает выход в открытый космос в борьбу за жизнь.",
-    description: "Рядовой ремонт телескопа оборачивается катастрофой: облако обломков сносит всё на орбите. Двое выживших пытаются добраться до станции, у которой кончается кислород и топливо." },
+    description: "Рядовой ремонт телескопа оборачивается катастрофой: облако обломков сносит всё на орбите. Двое выживших пытаются добраться до станции, у которой кончается кислород." },
 
   { id: 380, name: "2001 год: Космическая одиссея", alternativeName: "2001: A Space Odyssey", year: 1968, type: "movie", isSeries: false, movieLength: 149,
     rating: { kp: 7.887, imdb: 8.3 }, votes: { kp: 320000 },
@@ -64,7 +65,7 @@ const CATALOG = [
     rating: { kp: 7.022, imdb: 7.0 }, votes: { kp: 520000 },
     genres: [{ name: "фантастика" }, { name: "ужасы" }, { name: "приключения" }],
     countries: [{ name: "США" }, { name: "Великобритания" }],
-    persons: [{ name: "Ридли Скотт", enProfession: "director" }, { name: "Нуми Рапас", enProfession: "actor" }, { name: "Майкл Фассбендер", enProfession: "actor" }, { name: "Шарлиз Терон", enProfession: "actor" }],
+    persons: [{ name: "Ридли Скотт", enProfession: "director" }, { name: "Нуми Рапас", enProfession: "actor" }, { name: "Майкл Фассбендер", enProfession: "actor" }],
     shortDescription: "Экспедиция ищет создателей человечества и находит не то, что ждала.",
     description: "Наскальные рисунки указывают на далёкую луну. Корабль «Прометей» летит туда за ответом о происхождении людей, но в ангарах чужой цивилизации кто-то оставил очень живые образцы." },
 
@@ -80,7 +81,7 @@ const CATALOG = [
     rating: { kp: 7.264, imdb: 7.2 }, votes: { kp: 260000 },
     genres: [{ name: "фантастика" }, { name: "триллер" }, { name: "приключения" }],
     countries: [{ name: "Великобритания" }, { name: "США" }],
-    persons: [{ name: "Дэнни Бойл", enProfession: "director" }, { name: "Киллиан Мёрфи", enProfession: "actor" }, { name: "Крис Эванс", enProfession: "actor" }, { name: "Мишель Йео", enProfession: "actor" }],
+    persons: [{ name: "Дэнни Бойл", enProfession: "director" }, { name: "Киллиан Мёрфи", enProfession: "actor" }, { name: "Крис Эванс", enProfession: "actor" }],
     shortDescription: "Корабль несёт бомбу, чтобы перезапустить угасающее Солнце.",
     description: "Солнце гаснет, Земля замерзает. Миссия «Икар-2» должна сбросить в звезду гигантский заряд. По пути экипаж ловит сигнал первого «Икара», который считался потерянным." },
 
@@ -88,9 +89,9 @@ const CATALOG = [
     rating: { kp: 7.78, imdb: 6.7 }, votes: { kp: 450000 },
     genres: [{ name: "фантастика" }, { name: "боевик" }, { name: "приключения" }],
     countries: [{ name: "США" }],
-    persons: [{ name: "Майкл Бэй", enProfession: "director" }, { name: "Брюс Уиллис", enProfession: "actor" }, { name: "Бен Аффлек", enProfession: "actor" }, { name: "Лив Тайлер", enProfession: "actor" }],
+    persons: [{ name: "Майкл Бэй", enProfession: "director" }, { name: "Брюс Уиллис", enProfession: "actor" }, { name: "Бен Аффлек", enProfession: "actor" }],
     shortDescription: "Бурильщиков отправляют в космос, чтобы расколоть астероид.",
-    description: "Астероид размером с Техас идёт на Землю. Учёные предлагают единственную схему: посадить на него команду нефтяников и пробурить шахту под ядерный заряд. Учить астронавтов бурить дольше, чем бурильщиков летать." },
+    description: "Астероид размером с Техас идёт на Землю. Учёные предлагают единственную схему: посадить на него команду нефтяников и пробурить шахту под ядерный заряд." },
 
   { id: "loc-01", name: "Побег из Шоушенка", alternativeName: "The Shawshank Redemption", year: 1994, type: "movie", isSeries: false, movieLength: 142,
     rating: { kp: 9.1, imdb: 9.3 }, votes: { kp: 820000 },
@@ -181,14 +182,14 @@ const CATALOG = [
     genres: [{ name: "мелодрама" }, { name: "драма" }], countries: [{ name: "США" }],
     persons: [{ name: "Джеймс Кэмерон", enProfession: "director" }, { name: "Леонардо ДиКаприо", enProfession: "actor" }, { name: "Кейт Уинслет", enProfession: "actor" }],
     shortDescription: "История любви на борту лайнера, у которого впереди одна ночь и один айсберг.",
-    description: "Роза собирается выйти замуж по расчёту и уйти с корабля в море. Джек рисует её вместо этого. Дальше — четыре дня, которые она помнит восемьдесят лет." },
+    description: "Роза собирается выйти замуж по расчёту. Джек рисует её вместо этого. Дальше — четыре дня, которые она помнит восемьдесят лет." },
 
   { id: "loc-14", name: "Аватар", alternativeName: "Avatar", year: 2009, type: "movie", isSeries: false, movieLength: 162,
     rating: { kp: 8.0, imdb: 7.9 }, votes: { kp: 600000 },
     genres: [{ name: "фантастика" }, { name: "приключения" }, { name: "боевик" }], countries: [{ name: "США" }],
     persons: [{ name: "Джеймс Кэмерон", enProfession: "director" }, { name: "Сэм Уортингтон", enProfession: "actor" }, { name: "Зои Салдана", enProfession: "actor" }],
     shortDescription: "Морпех в теле инопланетянина выбирает сторону леса.",
-    description: "Джейк Салли управляет аватаром, чтобы уговорить народ на'ви уйти с залежей анобтаниума. Чем дольше он живёт среди них, тем меньше хочет возвращаться." },
+    description: "Джейк Салли управляет аватаром, чтобы уговорить народ на'ви уйти с залежей ценного минерала. Чем дольше он живёт среди них, тем меньше хочет возвращаться." },
 
   { id: "loc-15", name: "Джентльмены", alternativeName: "The Gentlemen", year: 2019, type: "movie", isSeries: false, movieLength: 113,
     rating: { kp: 8.5, imdb: 7.8 }, votes: { kp: 730000 },
@@ -272,7 +273,7 @@ const CATALOG = [
     genres: [{ name: "фантастика" }, { name: "комедия" }, { name: "боевик" }], countries: [{ name: "США" }],
     persons: [{ name: "Дэниел Кван", enProfession: "director" }, { name: "Мишель Йео", enProfession: "actor" }, { name: "Ке Хюи Куан", enProfession: "actor" }],
     shortDescription: "Владелица прачечной спасает мультивселенную.",
-    description: "Эвелин разбирается с налогами, мужем и дочерью. Внезапно выясняется, что от неё зависит выживание всех возможных миров, а ключ — в умении делать что-то нелепое." },
+    description: "Эвелин разбирается с налогами, мужем и дочерью. Внезапно выясняется, что от неё зависит выживание всех возможных миров." },
 
   { id: "loc-27", name: "Ла-Ла Ленд", alternativeName: "La La Land", year: 2016, type: "movie", isSeries: false, movieLength: 128,
     rating: { kp: 7.9, imdb: 8.0 }, votes: { kp: 480000 },
@@ -342,7 +343,7 @@ const CATALOG = [
     genres: [{ name: "мультфильм" }, { name: "семейный" }, { name: "комедия" }], countries: [{ name: "США" }],
     persons: [{ name: "Пит Доктер", enProfession: "director" }, { name: "Эми Полер", enProfession: "actor" }, { name: "Филлис Смит", enProfession: "actor" }],
     shortDescription: "Пять эмоций в голове девочки справляются с переездом.",
-    description: "Радость хочет, чтобы у Райли было только счастливое детство. Из-за этого они вместе с Печалью вылетают из headquarters, а личность начинает рушиться." },
+    description: "Радость хочет, чтобы у Райли было только счастливое детство. Из-за этого они вместе с Печалью вылетают из центра управления, а личность начинает рушиться." },
 
   { id: "loc-37", name: "ВАЛЛ·И", alternativeName: "WALL-E", year: 2008, type: "movie", isSeries: false, movieLength: 98,
     rating: { kp: 8.3, imdb: 8.4 }, votes: { kp: 520000 },
@@ -391,7 +392,7 @@ const CATALOG = [
     genres: [{ name: "комедия" }], countries: [{ name: "СССР" }],
     persons: [{ name: "Леонид Гайдай", enProfession: "director" }, { name: "Александр Демьяненко", enProfession: "actor" }, { name: "Георгий Вицин", enProfession: "actor" }, { name: "Юрий Никулин", enProfession: "actor" }],
     shortDescription: "Три новеллы о студенте, который всегда попадает в гущу событий.",
-    description: "Шурик работает на стройке, сдаёт экзамен и охраняет склад от трёх расхитителей. Каждый раз это заканчивается одинаково — победой здравого смысла." },
+    description: "Шурик работает на стройке, сдаёт экзамен и охраняет склад от трёх расхитителей. Каждый раз это заканчивается победой здравого смысла." },
 
   { id: "loc-44", name: "Кавказская пленница", alternativeName: "Kidnapping, Caucasian Style", year: 1966, type: "movie", isSeries: false, movieLength: 82,
     rating: { kp: 8.6, imdb: 7.8 }, votes: { kp: 560000 },
@@ -412,7 +413,7 @@ const CATALOG = [
     genres: [{ name: "мелодрама" }, { name: "комедия" }], countries: [{ name: "СССР" }],
     persons: [{ name: "Эльдар Рязанов", enProfession: "director" }, { name: "Андрей Мягков", enProfession: "actor" }, { name: "Алиса Фрейндлих", enProfession: "actor" }],
     shortDescription: "Робкий статистик заводит роман со строгой начальницей ради повышения.",
-    description: "Новосельцеву нужны деньги на детей, Самохвалов советует приударить за «мымрой». План работает не так, как задумано." },
+    description: "Новосельцеву нужны деньги на детей, Самохвалов советует приударить за строгой директоршей. План работает не так, как задумано." },
 
   { id: "loc-47", name: "Ирония судьбы, или С лёгким паром!", alternativeName: "The Irony of Fate", year: 1975, type: "movie", isSeries: false, movieLength: 184,
     rating: { kp: 8.2, imdb: 7.9 }, votes: { kp: 460000 },
@@ -426,12 +427,12 @@ const CATALOG = [
     genres: [{ name: "драма" }, { name: "мелодрама" }], countries: [{ name: "СССР" }],
     persons: [{ name: "Владимир Меньшов", enProfession: "director" }, { name: "Вера Алентова", enProfession: "actor" }, { name: "Ирина Муравьёва", enProfession: "actor" }, { name: "Алексей Баталов", enProfession: "actor" }],
     shortDescription: "Три подруги приезжают покорять Москву.",
-    description: "Двадцать лет назад Катерина работала на заводе и растила дочь одна. Теперь она директор завода, а в электричке знакомится с Гошей, который не терпит, когда женщина зарабатывает больше." },
+    description: "Двадцать лет назад Катерина работала на заводе и растила дочь одна. Теперь она директор, а в электричке знакомится с Гошей, который не терпит, когда женщина зарабатывает больше." },
 
   { id: "loc-49", name: "Сталкер", alternativeName: "Stalker", year: 1979, type: "movie", isSeries: false, movieLength: 163,
     rating: { kp: 8.1, imdb: 8.1 }, votes: { kp: 320000 },
     genres: [{ name: "фантастика" }, { name: "драма" }, { name: "детектив" }], countries: [{ name: "СССР" }],
     persons: [{ name: "Андрей Тарковский", enProfession: "director" }, { name: "Александр Кайдановский", enProfession: "actor" }, { name: "Анатолий Солоницын", enProfession: "actor" }],
     shortDescription: "Проводник ведёт писателя и профессора в Зону.",
-    description: "В Зоне есть комната, где исполняется самое настоящее желание. Путь к ней длиннее, чем кажется, и сталкер insists идти только по规则 — вперёд нельзя, назад нельзя." }
+    description: "В Зоне есть комната, где исполняется самое настоящее желание. Путь к ней длиннее, чем кажется, и сталкер требует идти только по его правилам: прямо нельзя, назад нельзя." }
 ];
