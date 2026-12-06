@@ -1,1097 +1,337 @@
 /* ============================================================
-   Диванный зал — данные, поиск, список «Посмотрим», панель.
+   Диванный зал — спринт 2: данные и API.
    Массив — единственный источник истины: меняем массив и
-   целиком перерисовываем нужный список.
+   целиком перерисовываем список. Сохранения в браузере пока нет.
    ============================================================ */
 
 /* Настройки вынесены наверх и названы по смыслу */
 const API_URL = "https://api.tvmaze.com/search/shows?q=";
-const STORAGE_KEY = "divanny-zal.watchlist.v1";
-const PREFS_KEY = "divanny-zal.prefs.v1";
-const DEFAULT_QUERY = "маяк";
-const MIN_QUERY_LENGTH = 2;
-const SKELETON_COUNT = 6;
+const SEARCH_DELAY = 130;
+const SUGGEST_LIMIT = 6;
 const CHART_LIMIT = 8;
 const HUE_COUNT = 8;
+const SKELETON_COUNT = 6;
 const TOAST_MS = 6000;
 const DRAWER_MS = 280;
-const ALL_GENRES = "Все жанры";
+const ROULETTE_MS = 1250;
+const ROULETTE_TICK = 70;
+const TYPO_MIN = 4;
+const TYPO_LONG = 7;
+const YEAR_MIN = 1950;
+const YEAR_MAX = 2026;
+const DURATION_MAX = 240;
+const ALL = "Все";
+const SEED_IDS = ["f07", "f39", "f17"];
 
-/* Словари: чужие английские значения превращаем в понятные русские */
+/* Переводы значений онлайн-источника */
 const GENRE_RU = {
-  "Drama": "Драма", "Comedy": "Комедия", "Crime": "Криминал", "Thriller": "Триллер",
-  "Action": "Боевик", "Adventure": "Приключения", "Science-Fiction": "Фантастика",
-  "Fantasy": "Фэнтези", "Mystery": "Детектив", "Horror": "Ужасы", "Romance": "Мелодрама",
-  "Family": "Семейный", "Animation": "Анимация", "Anime": "Аниме", "Documentary": "Документальный",
-  "History": "История", "Music": "Музыка", "Sports": "Спорт", "War": "Военный",
-  "Western": "Вестерн", "Espionage": "Шпионский", "Supernatural": "Сверхъестественное",
-  "Medical": "Медицинский", "Legal": "Юридический", "Travel": "Путешествия",
-  "Food": "Кулинария", "Nature": "Природа", "Children": "Детский", "Science": "Наука"
+  "Drama":"Драма","Comedy":"Комедия","Crime":"Криминал","Thriller":"Триллер","Action":"Боевик",
+  "Adventure":"Приключения","Science-Fiction":"Фантастика","Fantasy":"Фэнтези","Mystery":"Детектив",
+  "Horror":"Ужасы","Romance":"Мелодрама","Family":"Семейный","Animation":"Анимация","Anime":"Аниме",
+  "Documentary":"Документальный","History":"История","Music":"Музыка","Sports":"Спорт","War":"Военный",
+  "Espionage":"Шпионский","Supernatural":"Сверхъестественное","Medical":"Медицинский","Legal":"Юридический",
+  "Travel":"Путешествия","Food":"Кулинария","Nature":"Природа","Children":"Детский","Science":"Наука"
 };
 const TYPE_RU = {
-  "Scripted": "Сериал", "Animation": "Анимация", "Reality": "Реалити",
-  "Documentary": "Документальный", "Talk Show": "Ток-шоу", "Variety": "Шоу",
-  "News": "Новости", "Sports": "Спорт"
-};
-const STATUS_RU = {
-  "Running": "Выходит", "Ended": "Завершён", "To Be Determined": "Судьба не решена",
-  "In Development": "В разработке"
+  "Scripted":"Сериал","Animation":"Анимация","Reality":"Реалити","Documentary":"Документальный",
+  "Talk Show":"Ток-шоу","Variety":"Шоу","News":"Новости","Sports":"Спорт"
 };
 
-/* Локальный каталог (фолбэк JSON): та же форма, что возвращает normalize.
-   Показываем его сразу при открытии и при любом сбое сети. */
-const FALLBACK = [
-  { id: "tv-9001", title: "Вымышленный маяк", year: "2019", summary: "Смотритель маяка на пустом острове находит журнал, в котором записаны события следующей недели.", poster: "", genres: ["Драма", "Детектив"], rating: 8.1, type: "Сериал", runtime: 48, network: "Северное ТВ", status: "Завершён", url: "" },
-  { id: "tv-9002", title: "Тихая гавань", year: "2021", summary: "Большая семья возвращается в приморский городок и заново учится жить под одной крышей.", poster: "", genres: ["Мелодрама", "Драма", "Семейный"], rating: 7.6, type: "Сериал", runtime: 44, network: "Домашний канал", status: "Выходит", url: "" },
-  { id: "tv-9003", title: "Ночная смена", year: "2018", summary: "Диспетчер скорой помощи за одну смену связывает три несвязанных на первый взгляд вызова.", poster: "", genres: ["Криминал", "Триллер"], rating: 8.4, type: "Сериал", runtime: 52, network: "Первый контур", status: "Завершён", url: "" },
-  { id: "tv-9004", title: "Свет на воде", year: "2022", summary: "Документальный цикл о маяках, смотрителях и о том, как устроен свет вдоль побережья.", poster: "", genres: ["Документальный", "Природа"], rating: 7.9, type: "Документальный", runtime: 39, network: "Планета+", status: "Выходит", url: "" },
-  { id: "tv-9005", title: "Последний рейс", year: "2020", summary: "Автобус застревает на перевале в снегопад, и пассажиры рассказывают друг другу то, что молчали годами.", poster: "", genres: ["Драма", "Приключения"], rating: 7.2, type: "Сериал", runtime: 46, network: "Дорога ТВ", status: "Завершён", url: "" },
-  { id: "tv-9006", title: "Кухня на двоих", year: "2023", summary: "Отец и дочь открывают маленькую пекарню и спорят о каждом рецепте, пока не находят общий.", poster: "", genres: ["Комедия", "Семейный", "Кулинария"], rating: 7.4, type: "Сериал", runtime: 26, network: "Уютный канал", status: "Выходит", url: "" },
-  { id: "tv-9007", title: "Орбита 12", year: "2017", summary: "Экипаж станции теряет связь с Землёй на трое суток и решает, кому сказать об этом остальным.", poster: "", genres: ["Фантастика", "Приключения", "Драма"], rating: 8.0, type: "Сериал", runtime: 50, network: "Космос-1", status: "Завершён", url: "" },
-  { id: "tv-9008", title: "Сад за домом", year: "2024", summary: "Городская семья переезжает в деревню и за один сезон превращает пустырь в общий сад.", poster: "", genres: ["Семейный", "Природа"], rating: 7.1, type: "Реалити", runtime: 32, network: "Дача ТВ", status: "Выходит", url: "" },
-  { id: "tv-9009", title: "Сигнал из тумана", year: "2016", summary: "Радиолюбитель ловит повторяющийся сигнал и понимает, что передача идёт из его собственного города.", poster: "", genres: ["Детектив", "Триллер", "Сверхъестественное"], rating: 8.3, type: "Сериал", runtime: 47, network: "Северное ТВ", status: "Завершён", url: "" }
-];
+/* Пары оттенков для постеров-заглушек по жанру */
+const GENRE_HUES = {
+  "Драма":["#9d6bff","#35d6ff"], "Комедия":["#ffb02e","#ff3d68"],
+  "Фантастика":["#35d6ff","#9d6bff"], "Боевик":["#ff3d68","#ffb02e"],
+  "Триллер":["#ff8a3d","#ff3d68"], "Криминал":["#ff3d68","#9d6bff"],
+  "Фэнтези":["#9d6bff","#c6f24e"], "Мелодрама":["#ff3d68","#ffd166"],
+  "Аниме":["#35d6ff","#c6f24e"], "Мультфильм":["#c6f24e","#35d6ff"],
+  "Семейный":["#ffd166","#34d399"], "Приключения":["#ff8a3d","#35d6ff"],
+  "Детектив":["#58a6ff","#9d6bff"], "История":["#ffb02e","#58a6ff"],
+  "Документальный":["#34d399","#35d6ff"], "Музыка":["#c6f24e","#ff3d68"],
+  "Мюзикл":["#ffd166","#9d6bff"], "Спорт":["#34d399","#ffb02e"],
+  "Военный":["#ff8a3d","#58a6ff"], "Сверхъестественное":["#9d6bff","#ff3d68"]
+};
 
-/* Состояние приложения: всё живёт в этих переменных */
-let results = [];
+/* Готовые подборки — сохранённые наборы фильтров на время сеанса */
+const VIEWS = {
+  family: { genres:["Семейный","Мультфильм","Комедия"], yearFrom:YEAR_MIN, yearTo:YEAR_MAX, minRating:7.5, maxDuration:120, country:ALL, sort:"rating" },
+  short:  { genres:[], yearFrom:YEAR_MIN, yearTo:YEAR_MAX, minRating:7.5, maxDuration:100, country:ALL, sort:"duration" },
+  ussr:   { genres:[], yearFrom:YEAR_MIN, yearTo:YEAR_MAX, minRating:0, maxDuration:DURATION_MAX, country:"СССР", sort:"rating" },
+  top:    { genres:[], yearFrom:YEAR_MIN, yearTo:YEAR_MAX, minRating:8.4, maxDuration:DURATION_MAX, country:ALL, sort:"rating" }
+};
+
+/* Состояние приложения */
+let source = "catalog";
+let query = "";
+let tokens = [];
+let matches = [];
+let visible = [];
 let watchlist = [];
 let selected = [];
-let activeGenre = ALL_GENRES;
+let filters = { genres:[], yearFrom:YEAR_MIN, yearTo:YEAR_MAX, minRating:0, maxDuration:DURATION_MAX, country:ALL, onlySaved:false };
 let sortMode = "relevance";
-let lastQuery = DEFAULT_QUERY;
-let usingFallback = true;
-let drawerItemId = "";
+let viewMode = "grid";
+let suggestIndex = -1;
+let drawerId = "";
 let lastFocused = null;
 let drawerTimer = null;
 let toastTimer = null;
 let undoAction = null;
+let searchTimer = null;
+let rouletteTimer = null;
+let rouletteTick = null;
 let dragId = null;
+let posterSeq = 0;
+let soundOn = false;
+let audioCtx = null;
+let lastMs = 0;
 
-/* Ссылки на элементы страницы */
+/* Поисковый индекс строится один раз */
+const INDEX = [];
+
+/* Ссылки на элементы */
 const form = document.querySelector("#search-form");
-const input = document.querySelector("#query");
-const queryError = document.querySelector("#query-error");
+const input = document.querySelector("#q");
+const qError = document.querySelector("#q-error");
+const suggest = document.querySelector("#suggest");
 const searchBtn = document.querySelector("#search-btn");
-const sortSelect = document.querySelector("#sort");
-const genreChips = document.querySelector("#genre-chips");
-const resultsStatus = document.querySelector("#results-status");
-const resultsCount = document.querySelector("#results-count");
+const srcCatalog = document.querySelector("#src-catalog");
+const srcOnline = document.querySelector("#src-online");
+const quickChips = document.querySelector("#quick-chips");
+const heroFound = document.querySelector("#hero-found");
+const heroTotal = document.querySelector("#hero-total");
+const heroTime = document.querySelector("#hero-time");
 const sourceBadge = document.querySelector("#source-badge");
+const resultsCount = document.querySelector("#results-count");
+const resultsStatus = document.querySelector("#results-status");
 const offlineBox = document.querySelector("#offline");
 const offlineText = document.querySelector("#offline-text");
 const retryBtn = document.querySelector("#retry-btn");
+const genreChips = document.querySelector("#genre-chips");
+const yearFrom = document.querySelector("#year-from");
+const yearTo = document.querySelector("#year-to");
+const yearFromVal = document.querySelector("#year-from-val");
+const yearToVal = document.querySelector("#year-to-val");
+const minRating = document.querySelector("#min-rating");
+const minRatingVal = document.querySelector("#min-rating-val");
+const maxDuration = document.querySelector("#max-duration");
+const maxDurationVal = document.querySelector("#max-duration-val");
+const countrySelect = document.querySelector("#country");
+const onlySaved = document.querySelector("#only-saved");
+const resetBtn = document.querySelector("#reset-filters");
+const randomBtn = document.querySelector("#random-btn");
+const sortSelect = document.querySelector("#sort");
+const viewGrid = document.querySelector("#view-grid");
+const viewList = document.querySelector("#view-list");
 const list = document.querySelector("#list");
 const list2 = document.querySelector("#list2");
 const watchCount = document.querySelector("#watch-count");
+const watchHours = document.querySelector("#watch-hours");
 const topCount = document.querySelector("#top-count");
 const watchLive = document.querySelector("#watch-live");
 const selectAllBtn = document.querySelector("#select-all");
 const deleteSelectedBtn = document.querySelector("#delete-selected");
 const clearBtn = document.querySelector("#clear-watch");
+const exportBtn = document.querySelector("#export-btn");
+const copyBtn = document.querySelector("#copy-btn");
 const selectedInfo = document.querySelector("#selected-info");
-const statSaved = document.querySelector("#stat-saved");
 const statFound = document.querySelector("#stat-found");
-const statGenres = document.querySelector("#stat-genres");
+const statSaved = document.querySelector("#stat-saved");
+const statHours = document.querySelector("#stat-hours");
 const statRating = document.querySelector("#stat-rating");
-const chart = document.querySelector("#chart");
-const chartNote = document.querySelector("#chart-note");
+const chartGenres = document.querySelector("#chart-genres");
+const chartDecades = document.querySelector("#chart-decades");
 const drawer = document.querySelector("#drawer");
 const drawerTitle = document.querySelector("#drawer-title");
 const drawerBody = document.querySelector("#drawer-body");
 const drawerActions = document.querySelector("#drawer-actions");
 const drawerClose = document.querySelector("#drawer-close");
 const scrim = document.querySelector("#scrim");
+const roulette = document.querySelector("#roulette");
+const rouletteTitle = document.querySelector("#roulette-title");
 const toast = document.querySelector("#toast");
 const toastText = document.querySelector("#toast-text");
 const toastUndo = document.querySelector("#toast-undo");
 const toastClose = document.querySelector("#toast-close");
+const soundBtn = document.querySelector("#sound-btn");
 const navLinks = document.querySelectorAll(".nav-link");
 
-/* ---------- Безопасная работа с текстом ---------- */
+/* ---------- Текст и числа ---------- */
 
-/* Превращаем спецсимволы в безопасные коды, чтобы чужой текст
-   не стал разметкой. Без регулярных выражений: split + join. */
+/* Чужой текст не должен стать разметкой: заменяем символы кодами */
 function escapeText(value) {
   return String(value)
-    .split("&").join("&amp;")
-    .split("<").join("&lt;")
-    .split(">").join("&gt;")
-    .split('"').join("&quot;")
-    .split("'").join("&#39;");
+    .split("&").join("&amp;").split("<").join("&lt;").split(">").join("&gt;")
+    .split('"').join("&quot;").split("'").join("&#39;");
 }
 
-/* Убираем теги из описания TVMaze посимвольно: всё между < и > пропускаем */
+/* Убираем теги из описания посимвольно, без регулярных выражений */
 function stripTags(html) {
-  const source = String(html);
+  const text = String(html);
   let out = "";
-  let insideTag = false;
-  for (let i = 0; i < source.length; i++) {
-    const symbol = source[i];
-    if (symbol === "<") {
-      insideTag = true;
-    } else if (symbol === ">") {
-      insideTag = false;
-    } else if (insideTag === false) {
-      out = out + symbol;
-    }
+  let inside = false;
+  for (let i = 0; i < text.length; i++) {
+    const symbol = text[i];
+    if (symbol === "<") { inside = true; }
+    else if (symbol === ">") { inside = false; }
+    else if (inside === false) { out = out + symbol; }
   }
-  return out
-    .split("&amp;").join("&")
-    .split("&lt;").join("<")
-    .split("&gt;").join(">")
-    .split("&quot;").join('"')
-    .split("&#39;").join("'")
-    .split("&nbsp;").join(" ")
-    .trim();
+  return out.split("&amp;").join("&").split("&lt;").join("<").split("&gt;").join(">")
+    .split("&quot;").join('"').split("&#39;").join("'").split("&nbsp;").join(" ").trim();
 }
 
-/* Берём перевод из словаря, а если его нет — оставляем как пришло */
-function translate(dictionary, value) {
-  if (typeof dictionary[value] === "string") {
-    return dictionary[value];
+/* Приводим текст к поисковому виду: нижний регистр, ё→е, только буквы и цифры */
+function normalizeText(value) {
+  const text = String(value).toLowerCase();
+  let out = "";
+  for (let i = 0; i < text.length; i++) {
+    let symbol = text[i];
+    if (symbol === "ё") { symbol = "е"; }
+    const isLatin = symbol >= "a" && symbol <= "z";
+    const isCyrillic = symbol >= "а" && symbol <= "я";
+    const isDigit = symbol >= "0" && symbol <= "9";
+    if (isLatin || isCyrillic || isDigit) { out = out + symbol; }
+    else { out = out + " "; }
   }
+  return out;
+}
+
+function tokenize(value) {
+  const parts = normalizeText(value).split(" ");
+  const words = [];
+  for (const part of parts) {
+    if (part !== "") { words.push(part); }
+  }
+  return words;
+}
+
+/* Расстояние Левенштейна: сколько правок отделяет одно слово от другого */
+function editDistance(a, b) {
+  let previous = [];
+  let current = [];
+  for (let j = 0; j <= b.length; j++) { previous.push(j); }
+  for (let i = 1; i <= a.length; i++) {
+    current = [i];
+    for (let j = 1; j <= b.length; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      let best = previous[j] + 1;
+      if (current[j - 1] + 1 < best) { best = current[j - 1] + 1; }
+      if (previous[j - 1] + cost < best) { best = previous[j - 1] + cost; }
+      current.push(best);
+    }
+    previous = current;
+  }
+  return previous[b.length];
+}
+
+function hashText(value) {
+  const text = String(value);
+  let sum = 0;
+  for (let i = 0; i < text.length; i++) { sum = sum + text.charCodeAt(i) * (i + 7); }
+  return sum;
+}
+
+function plural(count, one, few, many) {
+  const last = count % 10;
+  const lastTwo = count % 100;
+  if (last === 1 && lastTwo !== 11) { return one; }
+  if (last >= 2 && last <= 4 && (lastTwo < 12 || lastTwo > 14)) { return few; }
+  return many;
+}
+
+function hoursText(minutes) {
+  if (minutes <= 0) { return "0 ч"; }
+  const hours = Math.floor(minutes / 60);
+  const rest = minutes % 60;
+  if (hours === 0) { return rest + " мин"; }
+  if (rest === 0) { return hours + " ч"; }
+  return hours + " ч " + rest + " мин";
+}
+
+function translate(dictionary, value) {
+  if (typeof dictionary[value] === "string") { return dictionary[value]; }
   return value;
 }
 
-/* ---------- Нормализация: все чужие пути только здесь ---------- */
+/* ---------- Индекс и поиск ---------- */
 
-function normalize(raw) {
-  let show = raw;
-  if (raw && raw.show) { show = raw.show; }
-
-  let id = "tv-0";
-  if (show && show.id !== undefined) { id = "tv-" + String(show.id); }
-
-  let title = "Без названия";
-  if (show && typeof show.name === "string" && show.name.trim() !== "") { title = show.name.trim(); }
-
-  let year = "—";
-  if (show && typeof show.premiered === "string" && show.premiered.length >= 4) {
-    const parsed = Number(show.premiered.slice(0, 4));
-    if (parsed > 0) { year = String(parsed); }
+function buildIndex() {
+  for (const film of CATALOG) {
+    INDEX.push(makeEntry(film));
   }
+}
 
-  let summary = "Описания пока нет.";
-  if (show && typeof show.summary === "string") {
-    const clean = stripTags(show.summary);
-    if (clean !== "") { summary = clean; }
-  }
-
-  let poster = "";
-  if (show && show.image && typeof show.image.medium === "string") { poster = show.image.medium; }
-
-  const genres = [];
-  if (show && Array.isArray(show.genres)) {
-    for (const genre of show.genres) { genres.push(translate(GENRE_RU, genre)); }
-  }
-
-  let rating = 0;
-  if (show && show.rating && typeof show.rating.average === "number") { rating = Number(show.rating.average); }
-
-  let type = "Сериал";
-  if (show && typeof show.type === "string") { type = translate(TYPE_RU, show.type); }
-
-  let runtime = 0;
-  if (show && typeof show.runtime === "number") { runtime = Number(show.runtime); }
-
-  let network = "—";
-  if (show && show.network && typeof show.network.name === "string") {
-    network = show.network.name;
-  } else if (show && show.webChannel && typeof show.webChannel.name === "string") {
-    network = show.webChannel.name;
-  }
-
-  let status = "—";
-  if (show && typeof show.status === "string") { status = translate(STATUS_RU, show.status); }
-
-  let url = "";
-  if (show && typeof show.url === "string") { url = show.url; }
-
+function makeEntry(film) {
   return {
-    id: id, title: title, year: year, summary: summary, poster: poster,
-    genres: genres, rating: rating, type: type, runtime: runtime,
-    network: network, status: status, url: url
+    film: film,
+    title: normalizeText(film.title),
+    titleWords: tokenize(film.title),
+    original: normalizeText(film.original),
+    people: normalizeText(film.director + " " + film.cast.join(" ")),
+    genres: normalizeText(film.genres.join(" ")),
+    country: normalizeText(film.countries.join(" ")),
+    desc: normalizeText(film.description),
+    year: String(film.year)
   };
 }
 
-/* Копия записи с защитой от отсутствующих полей (для localStorage и добавления) */
-function copyItem(item) {
-  return {
-    id: String(item.id),
-    title: String(item.title),
-    year: typeof item.year === "string" ? item.year : "—",
-    summary: typeof item.summary === "string" ? item.summary : "Описания пока нет.",
-    poster: typeof item.poster === "string" ? item.poster : "",
-    genres: Array.isArray(item.genres) ? item.genres.slice() : [],
-    rating: typeof item.rating === "number" ? item.rating : 0,
-    type: typeof item.type === "string" ? item.type : "Сериал",
-    runtime: typeof item.runtime === "number" ? item.runtime : 0,
-    network: typeof item.network === "string" ? item.network : "—",
-    status: typeof item.status === "string" ? item.status : "—",
-    url: typeof item.url === "string" ? item.url : ""
-  };
-}
-
-/* ---------- Хранилище браузера ---------- */
-
-function saveWatchlist() {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(watchlist));
-  } catch (error) {
-    /* Приватный режим может запрещать запись — приложение продолжает работать */
+/* Насколько слово похоже на одно из слов названия */
+function typoScore(words, token) {
+  if (token.length < TYPO_MIN) { return 0; }
+  let best = 0;
+  for (const word of words) {
+    if (word.length < TYPO_MIN) { continue; }
+    const diff = word.length - token.length;
+    if (diff > 2 || diff < -2) { continue; }
+    const distance = editDistance(word, token);
+    if (distance === 1 && 58 > best) { best = 58; }
+    if (distance === 2 && token.length >= TYPO_LONG && 38 > best) { best = 38; }
   }
+  return best;
 }
 
-function loadWatchlist() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) { return []; }
-    const data = JSON.parse(raw);
-    if (Array.isArray(data) === false) { return []; }
-    const clean = [];
-    for (const item of data) {
-      if (item && typeof item.id === "string" && typeof item.title === "string") {
-        clean.push(copyItem(item));
-      }
+/* Оценка одной записи: каждое слово запроса должно где-то найтись */
+function scoreEntry(entry, words) {
+  let total = 0;
+  for (const token of words) {
+    let best = 0;
+    if (entry.year === token) { best = 150; }
+    if (entry.title.indexOf(token) !== -1) {
+      let value = 100;
+      if (entry.title.indexOf(token) === 0) { value = 148; }
+      if (value > best) { best = value; }
     }
-    return clean;
-  } catch (error) {
-    return [];
+    if (entry.original.indexOf(token) !== -1 && 78 > best) { best = 78; }
+    if (entry.people.indexOf(token) !== -1 && 54 > best) { best = 54; }
+    if (entry.genres.indexOf(token) !== -1 && 42 > best) { best = 42; }
+    if (entry.country.indexOf(token) !== -1 && 32 > best) { best = 32; }
+    if (entry.desc.indexOf(token) !== -1 && 18 > best) { best = 18; }
+    if (best === 0) { best = typoScore(entry.titleWords, token); }
+    if (best === 0) { return 0; }
+    total = total + best;
   }
+  return total + entry.film.rating;
 }
 
-function savePrefs() {
-  try {
-    localStorage.setItem(PREFS_KEY, JSON.stringify({ sort: sortMode, genre: activeGenre }));
-  } catch (error) {
-    /* Настройки не критичны — просто не сохранятся */
-  }
-}
-
-function loadPrefs() {
-  try {
-    const raw = localStorage.getItem(PREFS_KEY);
-    if (!raw) { return; }
-    const data = JSON.parse(raw);
-    if (data && typeof data.sort === "string") { sortMode = data.sort; }
-    if (data && typeof data.genre === "string") { activeGenre = data.genre; }
-  } catch (error) {
-    /* Останутся значения по умолчанию */
-  }
-}
-
-/* ---------- Небольшие помощники по массивам ---------- */
-
-function indexOfId(items, id) {
-  for (let i = 0; i < items.length; i++) {
-    if (items[i].id === id) { return i; }
-  }
-  return -1;
-}
-
-function isSaved(id) {
-  return indexOfId(watchlist, id) !== -1;
-}
-
-function findItem(id) {
-  let item = results.find(function (entry) { return entry.id === id; });
-  if (!item) { item = watchlist.find(function (entry) { return entry.id === id; }); }
-  if (!item) { item = FALLBACK.find(function (entry) { return entry.id === id; }); }
-  return item;
-}
-
-function yearNumber(item) {
-  const value = Number(item.year);
-  if (value > 0) { return value; }
-  return 0;
-}
-
-/* Считаем жанры двумя параллельными массивами — без reduce */
-function countGenres(items) {
-  const names = [];
-  const counts = [];
-  for (const item of items) {
-    for (const genre of item.genres) {
-      const at = names.indexOf(genre);
-      if (at === -1) {
-        names.push(genre);
-        counts.push(1);
-      } else {
-        counts[at] = counts[at] + 1;
-      }
-    }
-  }
-  const rows = [];
-  for (let i = 0; i < names.length; i++) {
-    rows.push({ name: names[i], count: counts[i] });
-  }
-  rows.sort(function (a, b) { return b.count - a.count; });
-  return rows;
-}
-
-/* Номер оттенка из палитры: одинаковая запись всегда одного цвета */
-function hueOf(id) {
-  const text = String(id);
-  let sum = 0;
-  for (let i = 0; i < text.length; i++) {
-    sum = sum + text.charCodeAt(i);
-  }
-  return sum % HUE_COUNT;
-}
-
-/* ---------- Разметка карточек ---------- */
-
-function posterHTML(item) {
-  let image = "";
-  if (item.poster !== "") {
-    image = '<img class="poster-img" src="' + escapeText(item.poster) + '" alt="" loading="lazy" decoding="async">';
-  }
-  const mark = escapeText(item.title.slice(0, 2).toUpperCase());
-  return '<div class="poster" data-hue="' + hueOf(item.id) + '">' +
-    '<span class="poster-mark" aria-hidden="true">' + mark + '</span>' + image + '</div>';
-}
-
-function ratingText(item) {
-  if (item.rating > 0) { return item.rating.toFixed(1); }
-  return "—";
-}
-
-function resultCardHTML(item) {
-  const saved = isSaved(item.id);
-  const genres = item.genres.length > 0 ? item.genres.slice(0, 3).join(" · ") : "Жанры не указаны";
-  const buttonClass = saved ? "btn btn-saved" : "btn btn-accent";
-  const icon = saved ? "#i-check" : "#i-plus";
-  const label = saved ? "В списке" : "Посмотрим";
-
-  return '<li class="card" data-id="' + escapeText(item.id) + '">' +
-    '<button class="card-open" type="button" data-action="details" aria-label="Подробности: ' + escapeText(item.title) + '">' +
-      posterHTML(item) +
-    '</button>' +
-    '<div class="card-body">' +
-      '<h3 class="card-title">' + escapeText(item.title) + '</h3>' +
-      '<p class="card-meta"><span>' + escapeText(item.year) + '</span><span class="dot"></span>' +
-        '<span>' + escapeText(item.type) + '</span><span class="dot"></span>' +
-        '<span class="rate">★ ' + escapeText(ratingText(item)) + '</span></p>' +
-      '<p class="card-genres">' + escapeText(genres) + '</p>' +
-      '<div class="card-actions">' +
-        '<button class="btn btn-ghost btn-sm" type="button" data-action="details">Подробнее</button>' +
-        '<button class="' + buttonClass + ' btn-sm" type="button" data-action="toggle-save" aria-pressed="' + saved + '">' +
-          '<svg class="icon" aria-hidden="true"><use href="' + icon + '"></use></svg><span>' + label + '</span>' +
-        '</button>' +
-      '</div>' +
-    '</div>' +
-  '</li>';
-}
-
-function watchCardHTML(item, index) {
-  const checked = selected.indexOf(item.id) !== -1 ? "checked" : "";
-  const upDisabled = index === 0 ? "disabled" : "";
-  const downDisabled = index === watchlist.length - 1 ? "disabled" : "";
-  const inputId = "sel-" + escapeText(item.id);
-
-  return '<li class="card card-watch" data-id="' + escapeText(item.id) + '" draggable="true">' +
-    '<div class="watch-top">' +
-      '<input class="pick" type="checkbox" id="' + inputId + '" data-action="select" ' + checked + '>' +
-      '<label class="sr-only" for="' + inputId + '">Выбрать «' + escapeText(item.title) + '»</label>' +
-      '<span class="order">' + (index + 1) + '</span>' +
-      '<span class="grip" aria-hidden="true"><svg class="icon"><use href="#i-grip"></use></svg></span>' +
-    '</div>' +
-    '<button class="card-open" type="button" data-action="details" aria-label="Подробности: ' + escapeText(item.title) + '">' +
-      posterHTML(item) +
-    '</button>' +
-    '<div class="card-body">' +
-      '<h3 class="card-title">' + escapeText(item.title) + '</h3>' +
-      '<p class="card-meta"><span>' + escapeText(item.year) + '</span><span class="dot"></span>' +
-        '<span class="rate">★ ' + escapeText(ratingText(item)) + '</span></p>' +
-      '<div class="card-actions">' +
-        '<span class="move-btns">' +
-          '<button class="icon-btn icon-btn-sm" type="button" data-action="up" ' + upDisabled + ' aria-label="Поднять выше: ' + escapeText(item.title) + '">' +
-            '<svg class="icon" aria-hidden="true"><use href="#i-up"></use></svg></button>' +
-          '<button class="icon-btn icon-btn-sm" type="button" data-action="down" ' + downDisabled + ' aria-label="Опустить ниже: ' + escapeText(item.title) + '">' +
-            '<svg class="icon" aria-hidden="true"><use href="#i-down"></use></svg></button>' +
-        '</span>' +
-        '<button class="btn btn-danger btn-sm" type="button" data-action="remove">' +
-          '<svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg><span>Убрать</span></button>' +
-      '</div>' +
-    '</div>' +
-  '</li>';
-}
-
-function emptyHTML(title, text) {
-  return '<li class="empty">' +
-    '<svg class="icon icon-lg" aria-hidden="true"><use href="#i-film"></use></svg>' +
-    '<p class="empty-title">' + escapeText(title) + '</p>' +
-    '<p class="empty-text">' + escapeText(text) + '</p>' +
-  '</li>';
-}
-
-function skeletonHTML() {
-  let html = "";
-  for (let i = 0; i < SKELETON_COUNT; i++) {
-    html += '<li class="sk-card" aria-hidden="true"><div class="sk sk-poster"></div>' +
-      '<div class="sk sk-line"></div><div class="sk sk-line short"></div></li>';
-  }
-  return html;
-}
-
-/* ---------- Отрисовка ---------- */
-
-/* Результаты с учётом фильтра и сортировки; исходный массив не портим */
-function visibleResults() {
-  let items = results.slice();
-  if (activeGenre !== ALL_GENRES) {
-    items = items.filter(function (item) { return item.genres.indexOf(activeGenre) !== -1; });
-  }
-  if (sortMode === "rating") {
-    items.sort(function (a, b) { return b.rating - a.rating; });
-  } else if (sortMode === "year-desc") {
-    items.sort(function (a, b) { return yearNumber(b) - yearNumber(a); });
-  } else if (sortMode === "year-asc") {
-    items.sort(function (a, b) { return yearNumber(a) - yearNumber(b); });
-  } else if (sortMode === "title") {
-    items.sort(function (a, b) { return a.title.localeCompare(b.title, "ru"); });
-  }
-  return items;
-}
-
-function renderResults() {
-  const visible = visibleResults();
-  resultsCount.textContent = String(visible.length);
-
-  if (results.length === 0) {
-    list.innerHTML = emptyHTML("Ничего не найдено", "Попробуйте другое название — например, «маяк», «город» или «космос».");
-    return;
-  }
-  if (visible.length === 0) {
-    list.innerHTML = emptyHTML("Под этот жанр ничего не подходит", "Выберите «Все жанры» или измените запрос.");
-    return;
-  }
-  list.innerHTML = visible.map(resultCardHTML).join("");
-}
-
-function renderWatchlist() {
-  watchCount.textContent = String(watchlist.length);
-  topCount.textContent = String(watchlist.length);
-
-  if (watchlist.length === 0) {
-    list2.innerHTML = emptyHTML("Список «Посмотрим» пуст", "Добавьте первый тайтл из результатов — он сохранится в браузере и переживёт перезагрузку.");
+function searchCatalog(words) {
+  const started = performance.now();
+  const found = [];
+  if (words.length === 0) {
+    for (const entry of INDEX) { found.push({ film: entry.film, score: entry.film.rating }); }
   } else {
-    list2.innerHTML = watchlist.map(watchCardHTML).join("");
-  }
-  updateToolbar();
-  renderStats();
-}
-
-function updateToolbar() {
-  const allChosen = watchlist.length > 0 && selected.length === watchlist.length;
-  selectAllBtn.textContent = allChosen ? "Снять выбор" : "Выбрать все";
-  selectAllBtn.disabled = watchlist.length === 0;
-  deleteSelectedBtn.disabled = selected.length === 0;
-  clearBtn.disabled = watchlist.length === 0;
-  selectedInfo.textContent = selected.length > 0 ? "Выбрано: " + selected.length : "";
-}
-
-function renderGenreChips() {
-  const rows = countGenres(results).slice(0, CHART_LIMIT);
-  let html = chipHTML(ALL_GENRES);
-  for (const row of rows) { html += chipHTML(row.name); }
-  genreChips.innerHTML = html;
-}
-
-function chipHTML(name) {
-  const pressed = name === activeGenre;
-  return '<button class="chip" type="button" data-genre="' + escapeText(name) + '" aria-pressed="' + pressed + '">' +
-    escapeText(name) + '</button>';
-}
-
-function keepGenreValid() {
-  if (activeGenre === ALL_GENRES) { return; }
-  const rows = countGenres(results);
-  let found = false;
-  for (const row of rows) {
-    if (row.name === activeGenre) { found = true; }
-  }
-  if (found === false) { activeGenre = ALL_GENRES; }
-}
-
-function setStat(element, value) {
-  if (element.textContent === value) { return; }
-  element.textContent = value;
-  element.classList.remove("bump");
-  requestAnimationFrame(function () { element.classList.add("bump"); });
-}
-
-function renderStats() {
-  setStat(statSaved, String(watchlist.length));
-  setStat(statFound, String(results.length));
-  setStat(statGenres, String(countGenres(watchlist).length));
-
-  let sum = 0;
-  let count = 0;
-  const source = watchlist.length > 0 ? watchlist : results;
-  for (const item of source) {
-    if (item.rating > 0) {
-      sum = sum + item.rating;
-      count = count + 1;
+    for (const entry of INDEX) {
+      const score = scoreEntry(entry, words);
+      if (score > 0) { found.push({ film: entry.film, score: score }); }
     }
   }
-  setStat(statRating, count > 0 ? (sum / count).toFixed(1) : "—");
-  renderChart();
+  found.sort(function (a, b) { return b.score - a.score; });
+  lastMs = Math.round((performance.now() - started) * 10) / 10;
+  return found;
 }
 
-/* Диаграмма строится через DOM: подписи — textContent, ширина — стиль элемента */
-function renderChart() {
-  const source = watchlist.length > 0 ? watchlist : results;
-  chartNote.textContent = watchlist.length > 0 ? "Жанры в списке «Посмотрим»" : "Жанры в результатах поиска";
-  chart.innerHTML = "";
-
-  const rows = countGenres(source).slice(0, CHART_LIMIT);
-  if (rows.length === 0) {
-    const note = document.createElement("p");
-    note.className = "chart-empty";
-    note.textContent = "Данных пока нет — добавьте тайтл в список.";
-    chart.appendChild(note);
-    return;
-  }
-
-  const max = rows[0].count;
-  for (let i = 0; i < rows.length; i++) {
-    const row = document.createElement("div");
-    row.className = "chart-row";
-
-    const label = document.createElement("span");
-    label.className = "chart-label";
-    label.textContent = rows[i].name;
-
-    const track = document.createElement("div");
-    track.className = "chart-track";
-
-    const bar = document.createElement("div");
-    bar.className = "chart-bar";
-    bar.dataset.hue = String(i % HUE_COUNT);
-    bar.style.width = Math.round(rows[i].count / max * 100) + "%";
-
-    const value = document.createElement("span");
-    value.className = "chart-value";
-    value.textContent = String(rows[i].count);
-
-    track.appendChild(bar);
-    row.appendChild(label);
-    row.appendChild(track);
-    row.appendChild(value);
-    chart.appendChild(row);
-  }
-}
-
-function setStatus(text) {
-  resultsStatus.textContent = text;
-}
-
-/* ---------- Загрузка данных: четыре состояния ---------- */
-
-function useFallback(message) {
-  results = FALLBACK.slice();
-  usingFallback = true;
-  keepGenreValid();
-  renderGenreChips();
-  renderResults();
-  sourceBadge.hidden = false;
-  offlineText.textContent = message;
-  offlineBox.hidden = false;
-  setStatus(message);
-}
-
-async function loadShows(query, keepVisible) {
-  lastQuery = query;
-  searchBtn.disabled = true;
-  searchBtn.classList.add("is-busy");
-  offlineBox.hidden = true;
-
-  if (keepVisible === true) {
-    setStatus("Обновляем каталог…");
-  } else {
-    list.innerHTML = skeletonHTML();
-    setStatus("Ищем «" + query + "»…");
-  }
-
-  try {
-    if (navigator.onLine === false) {
-      useFallback("Нет соединения с сетью. Работаем с локальным каталогом.");
-      return;
-    }
-
-    const response = await fetch(API_URL + encodeURIComponent(query));
-    if (!response.ok) {
-      throw new Error("код " + response.status);
-    }
-
-    const raw = await response.json();
-    if (Array.isArray(raw) === false) {
-      throw new Error("неизвестный формат ответа");
-    }
-
-    if (raw.length === 0) {
-      results = [];
-      usingFallback = false;
-      activeGenre = ALL_GENRES;
-      sourceBadge.hidden = true;
-      renderGenreChips();
-      renderResults();
-      setStatus("По запросу «" + query + "» ничего не найдено.");
-      return;
-    }
-
-    results = raw.map(normalize);
-    usingFallback = false;
-    keepGenreValid();
-    sourceBadge.hidden = true;
-    renderGenreChips();
-    renderResults();
-    setStatus("Найдено: " + results.length + " по запросу «" + query + "». Данные TVMaze.");
-  } catch (error) {
-    useFallback("Сервис недоступен (" + error.message + "). Показана локальная копия каталога.");
-  } finally {
-    searchBtn.disabled = false;
-    searchBtn.classList.remove("is-busy");
-    savePrefs();
-    renderStats();
-  }
-}
-
-/* ---------- Действия со списком ---------- */
-
-function addItem(id) {
-  const item = findItem(id);
-  if (!item || isSaved(id)) { return; }
-  watchlist.push(copyItem(item));
-  saveWatchlist();
-  renderWatchlist();
-  renderResults();
-  showToast("«" + item.title + "» добавлен в «Посмотрим»", function () {
-    const at = indexOfId(watchlist, id);
-    if (at !== -1) { watchlist.splice(at, 1); }
-    saveWatchlist();
-    renderWatchlist();
-    renderResults();
-    showToast("Добавление отменено", null);
-  });
-}
-
-function removeItem(id) {
-  const at = indexOfId(watchlist, id);
-  if (at === -1) { return; }
-  const snapshot = watchlist.slice();
-  const title = watchlist[at].title;
-  watchlist.splice(at, 1);
-  selected = selected.filter(function (value) { return value !== id; });
-  saveWatchlist();
-  renderWatchlist();
-  renderResults();
-  showToast("«" + title + "» убран из списка", function () { restore(snapshot); });
-}
-
-function restore(snapshot) {
-  watchlist = snapshot.slice();
-  selected = [];
-  saveWatchlist();
-  renderWatchlist();
-  renderResults();
-  showToast("Список восстановлен", null);
-}
-
-function toggleSave(id) {
-  if (isSaved(id)) { removeItem(id); } else { addItem(id); }
-  if (drawerItemId === id && drawer.hidden === false) {
-    const item = findItem(id);
-    if (item) { drawerActions.innerHTML = drawerActionsHTML(item); }
-  }
-}
-
-function moveItem(id, step) {
-  const from = indexOfId(watchlist, id);
-  if (from === -1) { return; }
-  const to = from + step;
-  if (to < 0 || to >= watchlist.length) { return; }
-  const item = watchlist[from];
-  watchlist.splice(from, 1);
-  watchlist.splice(to, 0, item);
-  saveWatchlist();
-  renderWatchlist();
-  watchLive.textContent = "«" + item.title + "» теперь на позиции " + (to + 1);
-}
-
-function reorder(fromId, toId) {
-  const from = indexOfId(watchlist, fromId);
-  const to = indexOfId(watchlist, toId);
-  if (from === -1 || to === -1 || from === to) { return; }
-  const item = watchlist[from];
-  watchlist.splice(from, 1);
-  watchlist.splice(to, 0, item);
-  saveWatchlist();
-  renderWatchlist();
-  watchLive.textContent = "«" + item.title + "» перемещён на позицию " + (to + 1);
-}
-
-/* ---------- Панель подробностей ---------- */
-
-function factHTML(name, value) {
-  return '<div class="fact"><dt>' + escapeText(name) + '</dt><dd>' + escapeText(value) + '</dd></div>';
-}
-
-function drawerBodyHTML(item) {
-  const genres = item.genres.length > 0 ? item.genres.join(" · ") : "Жанры не указаны";
-  const rating = item.rating > 0 ? item.rating.toFixed(1) + " / 10" : "нет оценок";
-  const runtime = item.runtime > 0 ? item.runtime + " мин" : "не указана";
-
-  return posterHTML(item) +
-    '<dl class="facts">' +
-      factHTML("Год", item.year) +
-      factHTML("Тип", item.type) +
-      factHTML("Длительность", runtime) +
-      factHTML("Канал", item.network) +
-      factHTML("Статус", item.status) +
-      factHTML("Рейтинг", rating) +
-    '</dl>' +
-    '<p class="drawer-genres">' + escapeText(genres) + '</p>' +
-    '<h3 class="drawer-sub">Описание</h3>' +
-    '<p class="drawer-summary" id="drawer-summary"></p>';
-}
-
-function drawerActionsHTML(item) {
-  const saved = isSaved(item.id);
-  const cls = saved ? "btn btn-saved" : "btn btn-accent";
-  const icon = saved ? "#i-check" : "#i-plus";
-  const label = saved ? "Убрать из «Посмотрим»" : "Добавить в «Посмотрим»";
-
-  let html = '<button class="' + cls + '" type="button" data-action="toggle-save" data-id="' + escapeText(item.id) + '">' +
-    '<svg class="icon" aria-hidden="true"><use href="' + icon + '"></use></svg><span>' + label + '</span></button>';
-
-  if (item.url !== "") {
-    html += '<a class="btn btn-ghost" href="' + escapeText(item.url) + '" target="_blank" rel="noopener noreferrer">' +
-      '<svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg><span>Открыть на TVMaze</span></a>';
-  }
-  return html;
-}
-
-function openDrawer(id) {
-  const item = findItem(id);
-  if (!item) { return; }
-
-  clearTimeout(drawerTimer);
-  drawerItemId = id;
-  lastFocused = document.activeElement;
-  drawerTitle.textContent = item.title;
-  drawerBody.innerHTML = drawerBodyHTML(item);
-
-  const summaryNode = drawerBody.querySelector("#drawer-summary");
-  if (summaryNode) { summaryNode.textContent = item.summary; }
-
-  drawerActions.innerHTML = drawerActionsHTML(item);
-  drawer.hidden = false;
-  scrim.hidden = false;
-  document.body.classList.add("no-scroll");
-  requestAnimationFrame(function () {
-    drawer.classList.add("is-open");
-    scrim.classList.add("is-open");
-  });
-  drawerClose.focus();
-}
-
-function closeDrawer() {
-  if (drawer.hidden) { return; }
-  drawer.classList.remove("is-open");
-  scrim.classList.remove("is-open");
-  document.body.classList.remove("no-scroll");
-  drawerItemId = "";
-  drawerTimer = setTimeout(function () {
-    drawer.hidden = true;
-    scrim.hidden = true;
-  }, DRAWER_MS);
-  if (lastFocused && typeof lastFocused.focus === "function") { lastFocused.focus(); }
-}
-
-/* ---------- Всплывающее сообщение с отменой ---------- */
-
-function showToast(text, action) {
-  toastText.textContent = text;
-  undoAction = action;
-  toastUndo.hidden = action === null;
-  toast.hidden = false;
-  requestAnimationFrame(function () { toast.classList.add("is-open"); });
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(hideToast, TOAST_MS);
-}
-
-function hideToast() {
-  clearTimeout(toastTimer);
-  toast.classList.remove("is-open");
-  undoAction = null;
-  setTimeout(function () {
-    if (toast.classList.contains("is-open") === false) { toast.hidden = true; }
-  }, 240);
-}
-
-/* ---------- Валидация формы ---------- */
-
-function showFieldError(message) {
-  queryError.textContent = message;
-  input.setAttribute("aria-invalid", "true");
-  input.focus();
-}
-
-function clearFieldError() {
-  queryError.textContent = "";
-  input.setAttribute("aria-invalid", "false");
-}
-
-/* ---------- События ---------- */
-
-/* Отправка формы: пустой запрос не уходит на сервер */
-form.addEventListener("submit", function (event) {
-  event.preventDefault();
-  const value = input.value.trim();
-
-  if (value === "") {
-    showFieldError("Введите название фильма или сериала — например, «маяк».");
-    return;
-  }
-  if (value.length < MIN_QUERY_LENGTH) {
-    showFieldError("Введите хотя бы два символа, чтобы поиск был осмысленным.");
-    return;
-  }
-  clearFieldError();
-  loadShows(value, false);
-});
-
-input.addEventListener("input", function () {
-  if (input.value.trim() !== "") { clearFieldError(); }
-});
-
-/* Быстрые запросы из заставки */
-document.querySelector(".presets").addEventListener("click", function (event) {
-  const chip = event.target.closest("[data-preset]");
-  if (!chip) { return; }
-  input.value = chip.dataset.preset;
-  clearFieldError();
-  loadShows(chip.dataset.preset, false);
-});
-
-/* Сортировка */
-sortSelect.addEventListener("change", function () {
-  sortMode = sortSelect.value;
-  savePrefs();
-  renderResults();
-});
-
-/* Фильтр по жанру — делегирование на контейнер чипов */
-genreChips.addEventListener("click", function (event) {
-  const chip = event.target.closest("[data-genre]");
-  if (!chip) { return; }
-  activeGenre = chip.dataset.genre;
-  savePrefs();
-  renderGenreChips();
-  renderResults();
-});
-
-/* Клики по карточкам результатов */
-list.addEventListener("click", function (event) {
-  const button = event.target.closest("[data-action]");
-  const card = event.target.closest(".card");
-  if (!button || !card) { return; }
-  const id = card.dataset.id;
-  if (button.dataset.action === "details") { openDrawer(id); }
-  if (button.dataset.action === "toggle-save") { toggleSave(id); }
-});
-
-/* Клики по карточкам списка «Посмотрим» */
-list2.addEventListener("click", function (event) {
-  const button = event.target.closest("[data-action]");
-  const card = event.target.closest(".card");
-  if (!button || !card) { return; }
-  const id = card.dataset.id;
-  const action = button.dataset.action;
-  if (action === "details") { openDrawer(id); }
-  if (action === "remove") { removeItem(id); }
-  if (action === "up") { moveItem(id, -1); }
-  if (action === "down") { moveItem(id, 1); }
-});
-
-/* Отметки выбора */
-list2.addEventListener("change", function (event) {
-  const box = event.target.closest('[data-action="select"]');
-  const card = event.target.closest(".card");
-  if (!box || !card) { return; }
-  const id = card.dataset.id;
-  const at = selected.indexOf(id);
-  if (box.checked && at === -1) { selected.push(id); }
-  if (box.checked === false && at !== -1) { selected.splice(at, 1); }
-  updateToolbar();
-});
-
-/* Перетаскивание: порядок меняется в массиве, потом список перерисовывается */
-list2.addEventListener("dragstart", function (event) {
-  const card = event.target.closest(".card");
-  if (!card) { return; }
-  dragId = card.dataset.id;
-  card.classList.add("is-dragging");
-  event.dataTransfer.effectAllowed = "move";
-  event.dataTransfer.setData("text/plain", dragId);
-});
-
-list2.addEventListener("dragover", function (event) {
-  if (dragId === null) { return; }
-  event.preventDefault();
-  const card = event.target.closest(".card");
-  if (!card || card.dataset.id === dragId) { return; }
-  card.classList.add("is-over");
-});
-
-list2.addEventListener("dragleave", function (event) {
-  const card = event.target.closest(".card");
-  if (card) { card.classList.remove("is-over"); }
-});
-
-list2.addEventListener("drop", function (event) {
-  event.preventDefault();
-  const card = event.target.closest(".card");
-  if (!card || dragId === null) { return; }
-  reorder(dragId, card.dataset.id);
-  dragId = null;
-});
-
-list2.addEventListener("dragend", function () {
-  dragId = null;
-  renderWatchlist();
-});
-
-/* Массовые действия */
-selectAllBtn.addEventListener("click", function () {
-  if (selected.length === watchlist.length) {
-    selected = [];
-  } else {
-    selected = [];
-    for (const item of watchlist) { selected.push(item.id); }
-  }
-  renderWatchlist();
-});
-
-deleteSelectedBtn.addEventListener("click", function () {
-  if (selected.length === 0) { return; }
-  const snapshot = watchlist.slice();
-  const removed = selected.length;
-  watchlist = watchlist.filter(function (item) { return selected.indexOf(item.id) === -1; });
-  selected = [];
-  saveWatchlist();
-  renderWatchlist();
-  renderResults();
-  showToast("Удалено записей: " + removed, function () { restore(snapshot); });
-});
-
-clearBtn.addEventListener("click", function () {
-  if (watchlist.length === 0) { return; }
-  const snapshot = watchlist.slice();
-  watchlist = [];
-  selected = [];
-  saveWatchlist();
-  renderWatchlist();
-  renderResults();
-  showToast("Список «Посмотрим» очищен", function () { restore(snapshot); });
-});
-
-/* Панель подробностей */
-drawerClose.addEventListener("click", closeDrawer);
-scrim.addEventListener("click", closeDrawer);
-
-drawerActions.addEventListener("click", function (event) {
-  const button = event.target.closest('[data-action="toggle-save"]');
-  if (!button) { return; }
-  toggleSave(button.dataset.id);
-});
-
-document.addEventListener("keydown", function (event) {
-  if (event.key === "Escape" && drawer.hidden === false) { closeDrawer(); }
-});
-
-/* Ловушка фокуса: Tab не уходит из открытой панели */
-drawer.addEventListener("keydown", function (event) {
-  if (event.key !== "Tab") { return; }
-  const focusable = drawer.querySelectorAll('button, a[href], input, select, [tabindex]:not([tabindex="-1"])');
-  if (focusable.length === 0) { return; }
-  const first = focusable[0];
-  const last = focusable[focusable.length - 1];
-  if (event.shiftKey && document.activeElement === first) {
-    event.preventDefault();
-    last.focus();
-  } else if (event.shiftKey === false && document.activeElement === last) {
-    event.preventDefault();
-    first.focus();
-  }
-});
-
-/* Сообщение и отмена */
-toastUndo.addEventListener("click", function () {
-  const action = undoAction;
-  hideToast();
-  if (typeof action === "function") { action(); }
-});
-toastClose.addEventListener("click", hideToast);
-
-/* Повтор запроса после сбоя */
-retryBtn.addEventListener("click", function () {
-  loadShows(lastQuery, false);
-});
-
-/* Реакция на пропажу и появление сети */
-window.addEventListener("offline", function () {
-  useFallback("Соединение пропало. Показан локальный каталог — список «Посмотрим» доступен.");
-});
-window.addEventListener("online", function () {
-  offlineBox.hidden = true;
-  setStatus("Сеть вернулась. Нажмите «Повторить запрос», чтобы обновить результаты.");
-});
-
-/* Подсветка текущего раздела в шапке */
-function updateNav() {
-  const line = window.scrollY + 140;
-  let current = "";
-  for (const link of navLinks) {
-    const section = document.querySelector(link.getAttribute("href"));
-    if (section && section.offsetTop <= line) { current = link.getAttribute("href"); }
-  }
-  for (const link of navLinks) {
-    if (link.getAttribute("href") === current) {
-      link.classList.add("is-current");
-      link.setAttribute("aria-current", "true");
-    } else {
-      link.classList.remove("is-current");
-      link.removeAttribute("aria-current");
-    }
-  }
-}
-window.addEventListener("scroll", updateNav);
-
-/* ---------- Запуск ---------- */
-
-function init() {
-  loadPrefs();
-  sortSelect.value = sortMode;
-  watchlist = loadWatchlist();
-
-  /* Каталог виден сразу, ещё до ответа сети */
-  results = FALLBACK.slice();
-  usingFallback = true;
-  sourceBadge.hidden = false;
-
-  input.value = DEFAULT_QUERY;
-  document.querySelector("#year").textContent = String(new Date().getFullYear());
-
-  renderGenreChips();
-  renderResults();
-  renderWatchlist();
-  updateNav();
-
-  /* Тихо обновляем каталог живыми данными, не убирая карточки с экрана */
-  loadShows(DEFAULT_QUERY, true);
-}
-
-init();
+/* Подсветка найденного куска в названии */
+function highlight(text, words) {
+  const lower = String(text).toLowerCase();
+  let at = -1;
+  let length = 0;
+  for (const word of words) {
+    const position = lower.indexOf(word);
