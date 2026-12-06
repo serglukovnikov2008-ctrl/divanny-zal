@@ -799,4 +799,967 @@ function passesFilters(film) {
   if (film.year > 0 && (film.year < filters.yearFrom || film.year > filters.yearTo)) { return false; }
   if (film.rating < filters.minRating) { return false; }
   if (film.duration > 0 && film.duration > filters.maxDuration) { return false; }
-  if (filters.country !== ALL && film.countries.indexOf(filters.country) === -1)
+  if (filters.country !== ALL && film.countries.indexOf(filters.country) === -1) { return false; }
+  if (filters.onlySaved && indexOfId(watchlist, film.id) === -1) { return false; }
+  if (filters.genres.length > 0) {
+    let found = false;
+    for (const genre of filters.genres) { if (film.genres.indexOf(genre) !== -1) { found = true; } }
+    if (found === false) { return false; }
+  }
+  return true;
+}
+
+function applyView() {
+  visible = [];
+  for (const match of matches) { if (passesFilters(match.film)) { visible.push(match); } }
+  if (sortMode === "rating") { visible.sort(function (a, b) { return b.film.rating - a.film.rating; }); }
+  else if (sortMode === "year-desc") { visible.sort(function (a, b) { return b.film.year - a.film.year; }); }
+  else if (sortMode === "year-asc") { visible.sort(function (a, b) { return a.film.year - b.film.year; }); }
+  else if (sortMode === "title") { visible.sort(function (a, b) { return a.film.title.localeCompare(b.film.title, "ru"); }); }
+  else if (sortMode === "duration") { visible.sort(function (a, b) { return a.film.duration - b.film.duration; }); }
+  else { visible.sort(function (a, b) { return b.score - a.score; }); }
+}
+
+function filmsOf(items) {
+  const films = [];
+  for (const item of items) { films.push(item.film); }
+  return films;
+}
+
+function countGenres(films) {
+  const names = [];
+  const counts = [];
+  for (const film of films) {
+    for (const genre of film.genres) {
+      const at = names.indexOf(genre);
+      if (at === -1) { names.push(genre); counts.push(1); } else { counts[at] = counts[at] + 1; }
+    }
+  }
+  const rows = [];
+  for (let i = 0; i < names.length; i++) { rows.push({ name: names[i], count: counts[i] }); }
+  rows.sort(function (a, b) { return b.count - a.count; });
+  return rows;
+}
+
+function countCountries(films) {
+  const names = [];
+  for (const film of films) {
+    for (const country of film.countries) { if (names.indexOf(country) === -1) { names.push(country); } }
+  }
+  names.sort(function (a, b) { return a.localeCompare(b, "ru"); });
+  return names;
+}
+
+function countDecades(films) {
+  const names = [];
+  const counts = [];
+  for (const film of films) {
+    if (film.year <= 0) { continue; }
+    const label = Math.floor(film.year / 10) * 10 + "-е";
+    const at = names.indexOf(label);
+    if (at === -1) { names.push(label); counts.push(1); } else { counts[at] = counts[at] + 1; }
+  }
+  const rows = [];
+  for (let i = 0; i < names.length; i++) { rows.push({ name: names[i], count: counts[i], decade: Number(names[i].slice(0, 4)) }); }
+  rows.sort(function (a, b) { return a.decade - b.decade; });
+  return rows;
+}
+
+function wrapTitle(text, limit) {
+  const words = String(text).split(" ");
+  const lines = [];
+  let line = "";
+  let used = 0;
+  for (const word of words) {
+    if (lines.length === 3) { break; }
+    if (line === "") { line = word; used = used + 1; }
+    else if ((line + " " + word).length <= limit) { line = line + " " + word; used = used + 1; }
+    else { lines.push(line); line = word; used = used + 1; }
+  }
+  if (lines.length < 3 && line !== "") { lines.push(line); }
+  if (used < words.length && lines.length > 0) { lines[lines.length - 1] = lines[lines.length - 1] + "…"; }
+  return lines;
+}
+
+function posterSVG(film) {
+  posterSeq = posterSeq + 1;
+  const gradientId = "pg-" + posterSeq;
+  const seed = hashText(film.id);
+  let pair = GENRE_HUES[film.genres[0]];
+  if (!pair) { pair = ["#6d3fd6", "#0e7490"]; }
+  const first = pair[0];
+  const second = pair[1];
+  const motif = seed % 4;
+  let shapes = "";
+  if (motif === 0) {
+    shapes = '<circle cx="150" cy="150" r="86" fill="' + second + '" opacity=".55"/><path d="M0 250h300v200H0z" fill="#ffffff" opacity=".18"/>';
+  } else if (motif === 1) {
+    shapes = '<rect x="52" y="60" width="34" height="230" rx="17" fill="' + second + '" opacity=".6"/><rect x="112" y="96" width="34" height="194" rx="17" fill="#ffffff" opacity=".25"/><rect x="172" y="42" width="34" height="248" rx="17" fill="' + second + '" opacity=".45"/>';
+  } else if (motif === 2) {
+    shapes = '<circle cx="150" cy="180" r="120" fill="none" stroke="' + second + '" stroke-width="10" stroke-opacity=".5"/><circle cx="150" cy="180" r="52" fill="' + second + '" opacity=".6"/>';
+  } else {
+    shapes = '<path d="M0 300L96 150l70 96 54-70 80 124z" fill="' + second + '" opacity=".55"/><circle cx="228" cy="86" r="34" fill="#ffffff" opacity=".3"/>';
+  }
+  const lines = wrapTitle(film.title, 16);
+  let titleText = "";
+  for (let i = 0; i < lines.length; i++) {
+    titleText = titleText + '<text x="24" y="' + (352 + i * 30) + '" fill="#ffffff" font-family="Georgia, serif" font-size="26">' + escapeText(lines[i]) + "</text>";
+  }
+  const yearLabel = film.year > 0 ? String(film.year) : "—";
+  let holes = "";
+  for (let i = 0; i < 9; i++) {
+    holes = holes + '<rect x="6" y="' + (26 + i * 48) + '" width="12" height="22" rx="3" fill="#000000" opacity=".28"/>';
+  }
+  return '<svg viewBox="0 0 300 450" role="img" aria-label="Постер: ' + escapeText(film.title) + '">' +
+    '<defs><linearGradient id="' + gradientId + '" x1="0" y1="0" x2="1" y2="1">' +
+    '<stop offset="0%" stop-color="' + first + '"/><stop offset="100%" stop-color="' + second + '"/></linearGradient></defs>' +
+    '<rect width="300" height="450" fill="url(#' + gradientId + ')"/>' + shapes + holes +
+    '<rect x="0" y="300" width="300" height="150" fill="#000000" opacity=".45"/>' + titleText +
+    '<text x="24" y="426" fill="#ffffff" font-family="monospace" font-size="18">' + escapeText(yearLabel) + "</text></svg>";
+}
+
+function posterHTML(film) {
+  let image = "";
+  if (typeof film.poster === "string" && film.poster !== "") {
+    image = '<img class="poster-img" src="' + escapeText(film.poster) + '" alt="" loading="lazy" decoding="async">';
+  }
+  return posterSVG(film) + image;
+}
+
+function ratingLabel(film) {
+  if (film.rating > 0) { return film.rating.toFixed(1); }
+  return "—";
+}
+
+function metaHTML(film) {
+  const year = film.year > 0 ? String(film.year) : "—";
+  const length = film.duration > 0 ? film.duration + " мин" : "—";
+  return '<p class="card-meta"><span>' + escapeText(year) + '</span><span class="dot"></span>' +
+    '<span>' + escapeText(length) + '</span><span class="dot"></span><span>' + escapeText(film.countries[0]) + "</span></p>";
+}
+
+function saveButtonHTML(film, small) {
+  const saved = indexOfId(watchlist, film.id) !== -1;
+  const cls = saved ? "btn btn-saved" : "btn btn-accent";
+  const size = small ? " btn-sm" : "";
+  const icon = saved ? "#i-check" : "#i-plus";
+  const label = saved ? "В списке" : "Посмотрим";
+  return '<button class="' + cls + size + '" type="button" data-action="toggle-save" aria-pressed="' + saved + '">' +
+    '<svg class="icon" aria-hidden="true"><use href="' + icon + '"></use></svg><span>' + label + "</span></button>";
+}
+
+function resultCardHTML(match) {
+  const film = match.film;
+  return '<li class="card" data-id="' + escapeText(film.id) + '">' +
+    '<button class="card-open" type="button" data-action="details" aria-label="Подробности: ' + escapeText(film.title) + '">' +
+      '<span class="poster">' + posterHTML(film) + '<span class="stamp">★ ' + escapeText(ratingLabel(film)) + "</span></span></button>" +
+    '<div class="card-body"><h3 class="card-title">' + highlight(film.title, tokens) + "</h3>" + metaHTML(film) +
+      '<p class="card-genres">' + escapeText(film.genres.slice(0, 3).join(" · ")) + "</p>" +
+      '<div class="card-actions"><button class="btn btn-ghost btn-sm" type="button" data-action="details">Подробнее</button>' +
+      saveButtonHTML(film, true) + "</div></div></li>";
+}
+
+function watchCardHTML(film, index) {
+  const checked = selected.indexOf(film.id) !== -1 ? "checked" : "";
+  const upDisabled = index === 0 ? "disabled" : "";
+  const downDisabled = index === watchlist.length - 1 ? "disabled" : "";
+  const inputId = "sel-" + escapeText(film.id);
+  return '<li class="card card-watch" data-id="' + escapeText(film.id) + '" draggable="true">' +
+    '<div class="watch-top"><input class="pick" type="checkbox" id="' + inputId + '" data-action="select" ' + checked + ">" +
+      '<label class="sr-only" for="' + inputId + '">Выбрать «' + escapeText(film.title) + "»</label>" +
+      '<span class="order">' + (index + 1) + "</span>" +
+      '<span class="grip" aria-hidden="true"><svg class="icon"><use href="#i-grip"></use></svg></span></div>' +
+    '<button class="card-open" type="button" data-action="details" aria-label="Подробности: ' + escapeText(film.title) + '">' +
+      '<span class="poster">' + posterHTML(film) + "</span></button>" +
+    '<div class="card-body"><h3 class="card-title">' + escapeText(film.title) + "</h3>" + metaHTML(film) +
+      '<div class="card-actions"><span class="move-btns">' +
+        '<button class="icon-btn icon-btn-sm" type="button" data-action="up" ' + upDisabled + ' aria-label="Поднять выше"><svg class="icon" aria-hidden="true"><use href="#i-up"></use></svg></button>' +
+        '<button class="icon-btn icon-btn-sm" type="button" data-action="down" ' + downDisabled + ' aria-label="Опустить ниже"><svg class="icon" aria-hidden="true"><use href="#i-down"></use></svg></button>' +
+      '</span><button class="btn btn-danger btn-sm" type="button" data-action="remove"><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg><span>Убрать</span></button>' +
+      "</div></div></li>";
+}
+
+function emptyHTML(title, text) {
+  return '<li class="empty"><svg class="icon icon-lg" aria-hidden="true"><use href="#i-film"></use></svg>' +
+    '<p class="empty-title">' + escapeText(title) + '</p><p class="empty-text">' + escapeText(text) + "</p></li>";
+}
+
+function renderResults() {
+  applyView();
+  resultsCount.textContent = String(visible.length);
+  heroFound.textContent = String(visible.length);
+  heroTotal.textContent = String(allFilms.length);
+  heroTime.textContent = String(lastMs);
+  if (matches.length === 0) {
+    list.innerHTML = emptyHTML("Ничего не найдено", "Попробуйте: интерстеллар, нолан, комедия, 1994. Или сбросьте фильтры.");
+  } else if (visible.length === 0) {
+    list.innerHTML = emptyHTML("Под эти фильтры ничего не подходит", "Найдено " + matches.length + ", но фильтры их отсекают. Нажмите «Сбросить всё».");
+  } else {
+    list.innerHTML = visible.map(resultCardHTML).join("");
+  }
+  renderStats();
+}
+
+function renderWatchlist() {
+  watchCount.textContent = String(watchlist.length);
+  topCount.textContent = String(watchlist.length);
+  let minutes = 0;
+  for (const film of watchlist) { minutes = minutes + film.duration; }
+  watchHours.textContent = hoursText(minutes);
+  if (watchlist.length === 0) {
+    list2.innerHTML = emptyHTML("Список «Посмотрим» пуст", "Добавьте фильм кнопкой «Посмотрим» или нажмите «Мне повезёт».");
+  } else {
+    list2.innerHTML = watchlist.map(watchCardHTML).join("");
+  }
+  updateToolbar();
+  renderStats();
+}
+
+function updateToolbar() {
+  const allChosen = watchlist.length > 0 && selected.length === watchlist.length;
+  selectAllBtn.textContent = allChosen ? "Снять выбор" : "Выбрать все";
+  selectAllBtn.disabled = watchlist.length === 0;
+  deleteSelectedBtn.disabled = selected.length === 0;
+  clearBtn.disabled = watchlist.length === 0;
+  exportBtn.disabled = watchlist.length === 0;
+  copyBtn.disabled = watchlist.length === 0;
+  selectedInfo.textContent = selected.length > 0 ? "Выбрано: " + selected.length : "";
+}
+
+function renderGenreChips() {
+  const rows = countGenres(filmsOf(matches)).slice(0, CHART_LIMIT + 4);
+  const names = [];
+  for (const row of rows) { names.push(row.name); }
+  for (const genre of filters.genres) {
+    if (names.indexOf(genre) === -1) { rows.push({ name: genre, count: 0 }); }
+  }
+  let html = "";
+  for (const row of rows) {
+    const pressed = filters.genres.indexOf(row.name) !== -1;
+    html = html + '<button class="chip" type="button" data-genre="' + escapeText(row.name) + '" aria-pressed="' + pressed + '">' +
+      escapeText(row.name) + " · " + row.count + "</button>";
+  }
+  if (html === "") { html = '<span class="chart-empty">Жанры появятся после поиска.</span>'; }
+  genreChips.innerHTML = html;
+}
+
+function renderCountries() {
+  const names = countCountries(filmsOf(matches));
+  let html = '<option value="' + ALL + '">Все страны</option>';
+  for (const name of names) { html = html + '<option value="' + escapeText(name) + '">' + escapeText(name) + "</option>"; }
+  countrySelect.innerHTML = html;
+  if (names.indexOf(filters.country) !== -1 || filters.country === ALL) { countrySelect.value = filters.country; }
+  else { filters.country = ALL; countrySelect.value = ALL; }
+}
+
+function setStat(element, value) {
+  if (element.textContent === value) { return; }
+  element.textContent = value;
+  element.classList.remove("bump");
+  requestAnimationFrame(function () { element.classList.add("bump"); });
+}
+
+function renderStats() {
+  const films = filmsOf(visible);
+  setStat(statFound, String(films.length));
+  setStat(statSaved, String(watchlist.length));
+  let minutes = 0;
+  for (const film of watchlist) { minutes = minutes + film.duration; }
+  setStat(statHours, String(Math.round(minutes / 60)));
+  let sum = 0;
+  let count = 0;
+  for (const film of films) { if (film.rating > 0) { sum = sum + film.rating; count = count + 1; } }
+  setStat(statRating, count > 0 ? (sum / count).toFixed(1) : "—");
+  drawChart(chartGenres, countGenres(films).slice(0, CHART_LIMIT), "Нет данных для диаграммы.");
+  drawChart(chartDecades, countDecades(films), "Нет фильмов с указанным годом.");
+}
+
+function drawChart(container, rows, emptyMessage) {
+  container.innerHTML = "";
+  if (rows.length === 0) {
+    const note = document.createElement("p");
+    note.className = "chart-empty";
+    note.textContent = emptyMessage;
+    container.appendChild(note);
+    return;
+  }
+  let max = 1;
+  for (const row of rows) { if (row.count > max) { max = row.count; } }
+  for (let i = 0; i < rows.length; i++) {
+    const row = document.createElement("div");
+    row.className = "chart-row";
+    const label = document.createElement("span");
+    label.className = "chart-label";
+    label.textContent = rows[i].name;
+    const track = document.createElement("div");
+    track.className = "chart-track";
+    const bar = document.createElement("div");
+    bar.className = "chart-bar";
+    bar.dataset.hue = String(i % HUE_COUNT);
+    bar.style.width = Math.round(rows[i].count / max * 100) + "%";
+    const value = document.createElement("span");
+    value.className = "chart-value";
+    value.textContent = String(rows[i].count);
+    track.appendChild(bar);
+    row.appendChild(label);
+    row.appendChild(track);
+    row.appendChild(value);
+    container.appendChild(row);
+  }
+}
+
+function setStatus(text) { resultsStatus.textContent = text; }
+
+function updateBadges() {
+  if (apiReady === false) {
+    sourceBadge.textContent = "встроенный каталог";
+    apiState.textContent = "API выключен";
+  } else if (apiBusy) {
+    sourceBadge.textContent = "каталог + база";
+    apiState.textContent = "ищем в базе…";
+  } else {
+    sourceBadge.textContent = "каталог + ПоискКино";
+    apiState.textContent = "API подключён";
+  }
+}
+
+function renderAll() {
+  renderGenreChips();
+  renderCountries();
+  renderResults();
+  updateBadges();
+  if (document.activeElement === input) { renderSuggest(); }
+}
+
+function paintRange(element) {
+  const min = Number(element.min);
+  const max = Number(element.max);
+  const value = Number(element.value);
+  const percent = Math.round((value - min) / (max - min) * 100);
+  element.style.setProperty("--fill", percent + "%");
+}
+
+function bindRange(element, label, key, mode) {
+  function update() {
+    const value = Number(element.value);
+    filters[key] = value;
+    label.textContent = mode === "rating" ? value.toFixed(1) : String(value);
+    paintRange(element);
+    if (key === "yearFrom" && filters.yearFrom > filters.yearTo) {
+      filters.yearTo = filters.yearFrom;
+      yearTo.value = String(filters.yearTo);
+      yearToVal.textContent = String(filters.yearTo);
+      paintRange(yearTo);
+    }
+    if (key === "yearTo" && filters.yearTo < filters.yearFrom) {
+      filters.yearFrom = filters.yearTo;
+      yearFrom.value = String(filters.yearFrom);
+      yearFromVal.textContent = String(filters.yearFrom);
+      paintRange(yearFrom);
+    }
+    renderResults();
+  }
+  element.addEventListener("input", update);
+  element.addEventListener("change", update);
+}
+
+function syncControls() {
+  yearFrom.value = String(filters.yearFrom);
+  yearTo.value = String(filters.yearTo);
+  minRating.value = String(filters.minRating);
+  maxDuration.value = String(filters.maxDuration);
+  yearFromVal.textContent = String(filters.yearFrom);
+  yearToVal.textContent = String(filters.yearTo);
+  minRatingVal.textContent = filters.minRating.toFixed(1);
+  maxDurationVal.textContent = String(filters.maxDuration);
+  paintRange(yearFrom);
+  paintRange(yearTo);
+  paintRange(minRating);
+  paintRange(maxDuration);
+  countrySelect.value = filters.country;
+  onlySaved.checked = filters.onlySaved;
+  sortSelect.value = sortMode;
+}
+
+function renderSuggest() {
+  if (input.value.trim() === "" || visible.length === 0) { closeSuggest(); return; }
+  const items = visible.slice(0, SUGGEST_LIMIT);
+  let html = "";
+  for (let i = 0; i < items.length; i++) {
+    const film = items[i].film;
+    const active = i === suggestIndex ? " is-active" : "";
+    const year = film.year > 0 ? String(film.year) : "—";
+    html = html + '<li role="option" id="sg-' + i + '" class="' + active + '" data-id="' + escapeText(film.id) + '" aria-selected="' + (i === suggestIndex) + '">' +
+      '<svg class="icon" aria-hidden="true"><use href="#i-film"></use></svg>' +
+      '<span class="suggest-title">' + highlight(film.title, tokens) + "</span>" +
+      '<span class="suggest-meta">' + escapeText(year) + " · ★" + escapeText(ratingLabel(film)) + "</span></li>";
+  }
+  suggest.innerHTML = html;
+  suggest.hidden = false;
+  input.setAttribute("aria-expanded", "true");
+  if (suggestIndex >= 0) { input.setAttribute("aria-activedescendant", "sg-" + suggestIndex); }
+  else { input.removeAttribute("aria-activedescendant"); }
+}
+
+function closeSuggest() {
+  suggest.hidden = true;
+  suggest.innerHTML = "";
+  suggestIndex = -1;
+  input.setAttribute("aria-expanded", "false");
+  input.removeAttribute("aria-activedescendant");
+}
+
+function indexOfId(items, id) {
+  for (let i = 0; i < items.length; i++) { if (items[i].id === id) { return i; } }
+  return -1;
+}
+
+function findFilm(id) {
+  for (const match of matches) { if (match.film.id === id) { return match.film; } }
+  const at = indexOfId(watchlist, id);
+  if (at !== -1) { return watchlist[at]; }
+  for (const film of allFilms) { if (film.id === id) { return film; } }
+  return null;
+}
+
+function copyFilm(film) {
+  return { id:film.id, title:film.title, original:film.original, year:film.year, director:film.director,
+    cast:film.cast.slice(), countries:film.countries.slice(), genres:film.genres.slice(),
+    duration:film.duration, rating:film.rating, description:film.description,
+    poster:film.poster, type:film.type, url:film.url };
+}
+
+function addFilm(id) {
+  const film = findFilm(id);
+  if (!film || indexOfId(watchlist, id) !== -1) { return; }
+  watchlist.push(copyFilm(film));
+  renderWatchlist();
+  renderResults();
+  showToast("«" + film.title + "» в списке «Посмотрим»", function () {
+    const at = indexOfId(watchlist, id);
+    if (at !== -1) { watchlist.splice(at, 1); }
+    renderWatchlist();
+    renderResults();
+    showToast("Добавление отменено", null);
+  });
+}
+
+function removeFilm(id) {
+  const at = indexOfId(watchlist, id);
+  if (at === -1) { return; }
+  const snapshot = watchlist.slice();
+  const title = watchlist[at].title;
+  watchlist.splice(at, 1);
+  selected = selected.filter(function (value) { return value !== id; });
+  renderWatchlist();
+  renderResults();
+  showToast("«" + title + "» убран из списка", function () { restore(snapshot); });
+}
+
+function restore(snapshot) {
+  watchlist = snapshot.slice();
+  selected = [];
+  renderWatchlist();
+  renderResults();
+  showToast("Список восстановлен", null);
+}
+
+function toggleSave(id) {
+  if (indexOfId(watchlist, id) !== -1) { removeFilm(id); } else { addFilm(id); }
+  if (drawerId === id && drawer.hidden === false) {
+    const film = findFilm(id);
+    if (film) { drawerActions.innerHTML = drawerActionsHTML(film); }
+  }
+}
+
+function moveFilm(id, step) {
+  const from = indexOfId(watchlist, id);
+  if (from === -1) { return; }
+  const to = from + step;
+  if (to < 0 || to >= watchlist.length) { return; }
+  const film = watchlist[from];
+  watchlist.splice(from, 1);
+  watchlist.splice(to, 0, film);
+  renderWatchlist();
+  watchLive.textContent = "«" + film.title + "» теперь на позиции " + (to + 1);
+}
+
+function reorder(fromId, toId) {
+  const from = indexOfId(watchlist, fromId);
+  const to = indexOfId(watchlist, toId);
+  if (from === -1 || to === -1 || from === to) { return; }
+  const film = watchlist[from];
+  watchlist.splice(from, 1);
+  watchlist.splice(to, 0, film);
+  renderWatchlist();
+  watchLive.textContent = "«" + film.title + "» перемещён на позицию " + (to + 1);
+}
+
+function factHTML(name, value) {
+  return '<div class="fact"><dt>' + escapeText(name) + "</dt><dd>" + escapeText(value) + "</dd></div>";
+}
+
+function similarFilms(film) {
+  const rows = [];
+  for (const other of allFilms) {
+    if (other.id === film.id) { continue; }
+    let shared = 0;
+    for (const genre of film.genres) { if (other.genres.indexOf(genre) !== -1) { shared = shared + 1; } }
+    if (shared > 0) { rows.push({ film: other, shared: shared }); }
+  }
+  rows.sort(function (a, b) {
+    if (b.shared !== a.shared) { return b.shared - a.shared; }
+    return b.film.rating - a.film.rating;
+  });
+  return rows.slice(0, 5);
+}
+
+function drawerBodyHTML(film) {
+  const rating = film.rating > 0 ? film.rating.toFixed(1) + " / 10" : "нет оценок";
+  const length = film.duration > 0 ? film.duration + " мин" : "не указана";
+  const year = film.year > 0 ? String(film.year) : "—";
+  const people = film.cast.length > 0 ? film.cast.join(", ") : "Состав не указан";
+  let similar = "";
+  const rows = similarFilms(film);
+  if (rows.length > 0) {
+    similar = '<h3 class="drawer-sub">Похожее по жанру</h3><div class="similar">';
+    for (const row of rows) {
+      similar = similar + '<button class="chip" type="button" data-action="open-similar" data-id="' + escapeText(row.film.id) + '">' + escapeText(row.film.title) + "</button>";
+    }
+    similar = similar + "</div>";
+  }
+  return '<div class="drawer-poster">' + posterHTML(film) + "</div>" +
+    '<dl class="facts">' + factHTML("Год", year) + factHTML("Длительность", length) +
+      factHTML("Рейтинг", rating) + factHTML("Страна", film.countries.join(", ")) +
+      factHTML("Режиссёр", film.director) + factHTML("Тип", film.type) + "</dl>" +
+    '<p class="drawer-genres">' + escapeText(film.genres.join(" · ")) + "</p>" +
+    '<h3 class="drawer-sub">Описание</h3><p class="drawer-summary" id="drawer-summary"></p>' +
+    '<h3 class="drawer-sub">В ролях</h3><p class="drawer-cast">' + escapeText(people) + "</p>" + similar;
+}
+
+function drawerActionsHTML(film) {
+  let html = saveButtonHTML(film, false);
+  let link = "https://www.kinopoisk.ru/index.php?kp_query=" + encodeURIComponent(film.title);
+  if (typeof film.url === "string" && film.url !== "") { link = film.url; }
+  html = html + '<a class="btn btn-ghost" href="' + escapeText(link) + '" target="_blank" rel="noopener noreferrer">' +
+    '<svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg><span>Открыть на Кинопоиске</span></a>';
+  return html;
+}
+
+function openDrawer(id) {
+  const film = findFilm(id);
+  if (!film) { return; }
+  clearTimeout(drawerTimer);
+  drawerId = id;
+  lastFocused = document.activeElement;
+  drawerTitle.textContent = film.title;
+  drawerBody.innerHTML = drawerBodyHTML(film);
+  const summary = drawerBody.querySelector("#drawer-summary");
+  if (summary) { summary.textContent = film.description; }
+  drawerActions.innerHTML = drawerActionsHTML(film);
+  drawer.hidden = false;
+  scrim.hidden = false;
+  document.body.classList.add("no-scroll");
+  requestAnimationFrame(function () { drawer.classList.add("is-open"); scrim.classList.add("is-open"); });
+  drawerClose.focus();
+}
+
+function closeDrawer() {
+  if (drawer.hidden) { return; }
+  drawer.classList.remove("is-open");
+  scrim.classList.remove("is-open");
+  document.body.classList.remove("no-scroll");
+  drawerId = "";
+  drawerTimer = setTimeout(function () { drawer.hidden = true; scrim.hidden = true; }, DRAWER_MS);
+  if (lastFocused && typeof lastFocused.focus === "function") { lastFocused.focus(); }
+}
+
+function showToast(text, action) {
+  toastText.textContent = text;
+  undoAction = action;
+  toastUndo.hidden = action === null;
+  toast.hidden = false;
+  requestAnimationFrame(function () { toast.classList.add("is-open"); });
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(hideToast, TOAST_MS);
+}
+
+function hideToast() {
+  clearTimeout(toastTimer);
+  toast.classList.remove("is-open");
+  undoAction = null;
+  setTimeout(function () { if (toast.classList.contains("is-open") === false) { toast.hidden = true; } }, 240);
+}
+
+function pickRandom() {
+  applyView();
+  if (visible.length === 0) { showToast("Под текущие фильтры ничего не подходит.", null); return; }
+  const pool = filmsOf(visible);
+  roulette.hidden = false;
+  document.body.classList.add("no-scroll");
+  clearInterval(rouletteTick);
+  clearTimeout(rouletteTimer);
+  rouletteTick = setInterval(function () {
+    rouletteTitle.textContent = pool[Math.floor(Math.random() * pool.length)].title;
+  }, ROULETTE_TICK);
+  rouletteTimer = setTimeout(function () {
+    clearInterval(rouletteTick);
+    roulette.hidden = true;
+    document.body.classList.remove("no-scroll");
+    const chosen = pool[Math.floor(Math.random() * pool.length)];
+    openDrawer(chosen.id);
+    showToast("На вечер выбран «" + chosen.title + "»", null);
+  }, ROULETTE_MS);
+}
+
+function exportList() {
+  if (watchlist.length === 0) { return; }
+  const blob = new Blob([JSON.stringify(watchlist, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "posmotrim.json";
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  URL.revokeObjectURL(url);
+  showToast("Файл posmotrim.json скачан", null);
+}
+
+async function copyList() {
+  if (watchlist.length === 0) { return; }
+  let text = "Посмотрим:\n";
+  for (let i = 0; i < watchlist.length; i++) {
+    const film = watchlist[i];
+    const year = film.year > 0 ? " (" + film.year + ")" : "";
+    text = text + (i + 1) + ". " + film.title + year + " — " + film.duration + " мин\n";
+  }
+  try {
+    await navigator.clipboard.writeText(text);
+    showToast("Список скопирован", null);
+  } catch (error) {
+    showToast("Буфер недоступен. Используйте «Скачать JSON».", null);
+  }
+}
+
+function applyPreset(name) {
+  const preset = VIEWS[name];
+  if (!preset) { return; }
+  filters.genres = preset.genres.slice();
+  filters.yearFrom = YEAR_MIN;
+  filters.yearTo = YEAR_MAX;
+  filters.minRating = preset.minRating;
+  filters.maxDuration = preset.maxDuration;
+  filters.country = preset.country;
+  filters.onlySaved = false;
+  sortMode = preset.sort;
+  syncControls();
+  renderGenreChips();
+  renderResults();
+  showToast("Подборка применена: " + visible.length + " " + plural(visible.length, "фильм", "фильма", "фильмов"), null);
+}
+
+function resetFilters() {
+  filters.genres = [];
+  filters.yearFrom = YEAR_MIN;
+  filters.yearTo = YEAR_MAX;
+  filters.minRating = 0;
+  filters.maxDuration = DURATION_MAX;
+  filters.country = ALL;
+  filters.onlySaved = false;
+  sortMode = "relevance";
+  syncControls();
+  renderGenreChips();
+  renderResults();
+  showToast("Фильтры сброшены", null);
+}
+
+function setTheme(name) {
+  document.documentElement.setAttribute("data-theme", name);
+  const dark = name === "dark";
+  themeBtn.setAttribute("aria-pressed", String(dark));
+  themeBtn.setAttribute("aria-label", dark ? "Включить светлую тему" : "Включить тёмную тему");
+  themeBtn.querySelector("use").setAttribute("href", dark ? "#i-sun" : "#i-moon");
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) { meta.setAttribute("content", dark ? "#0b0a12" : "#f7f4ef"); }
+}
+
+form.addEventListener("submit", function (event) {
+  event.preventDefault();
+  clearTimeout(searchTimer);
+  closeSuggest();
+  runSearch(input.value);
+});
+
+input.addEventListener("input", function () {
+  qError.textContent = "";
+  clearTimeout(searchTimer);
+  const value = input.value;
+  searchTimer = setTimeout(function () {
+    suggestIndex = -1;
+    runSearch(value);
+    renderSuggest();
+  }, SEARCH_DELAY);
+});
+
+input.addEventListener("keydown", function (event) {
+  if (suggest.hidden) { return; }
+  const items = suggest.querySelectorAll("li");
+  if (items.length === 0) { return; }
+  if (event.key === "ArrowDown") {
+    event.preventDefault();
+    suggestIndex = suggestIndex + 1;
+    if (suggestIndex >= items.length) { suggestIndex = 0; }
+    renderSuggest();
+  } else if (event.key === "ArrowUp") {
+    event.preventDefault();
+    suggestIndex = suggestIndex - 1;
+    if (suggestIndex < 0) { suggestIndex = items.length - 1; }
+    renderSuggest();
+  } else if (event.key === "Enter" && suggestIndex >= 0) {
+    event.preventDefault();
+    const chosen = items[suggestIndex];
+    closeSuggest();
+    openDrawer(chosen.dataset.id);
+  } else if (event.key === "Escape") { closeSuggest(); }
+});
+
+suggest.addEventListener("click", function (event) {
+  const item = event.target.closest("li");
+  if (!item) { return; }
+  closeSuggest();
+  openDrawer(item.dataset.id);
+});
+
+document.addEventListener("click", function (event) {
+  if (suggest.hidden) { return; }
+  if (event.target.closest("#search-form")) { return; }
+  closeSuggest();
+});
+
+quickChips.addEventListener("click", function (event) {
+  const chip = event.target.closest("[data-preset]");
+  if (!chip) { return; }
+  input.value = chip.dataset.preset;
+  closeSuggest();
+  runSearch(chip.dataset.preset);
+});
+
+apiCheckBtn.addEventListener("click", checkKey);
+apiTopBtn.addEventListener("click", loadTop);
+retryBtn.addEventListener("click", function () { runSearch(input.value); });
+
+genreChips.addEventListener("click", function (event) {
+  const chip = event.target.closest("[data-genre]");
+  if (!chip) { return; }
+  const genre = chip.dataset.genre;
+  const at = filters.genres.indexOf(genre);
+  if (at === -1) { filters.genres.push(genre); } else { filters.genres.splice(at, 1); }
+  renderGenreChips();
+  renderResults();
+});
+
+bindRange(yearFrom, yearFromVal, "yearFrom", "year");
+bindRange(yearTo, yearToVal, "yearTo", "year");
+bindRange(minRating, minRatingVal, "minRating", "rating");
+bindRange(maxDuration, maxDurationVal, "maxDuration", "minutes");
+
+countrySelect.addEventListener("change", function () { filters.country = countrySelect.value; renderResults(); });
+onlySaved.addEventListener("change", function () { filters.onlySaved = onlySaved.checked; renderResults(); });
+sortSelect.addEventListener("change", function () { sortMode = sortSelect.value; renderResults(); });
+resetBtn.addEventListener("click", resetFilters);
+randomBtn.addEventListener("click", pickRandom);
+
+document.querySelector(".views").addEventListener("click", function (event) {
+  const button = event.target.closest("[data-view]");
+  if (!button) { return; }
+  applyPreset(button.dataset.view);
+});
+
+viewGrid.addEventListener("click", function () {
+  list.classList.remove("is-rows");
+  list2.classList.remove("is-rows");
+  viewGrid.classList.add("is-active");
+  viewList.classList.remove("is-active");
+  viewGrid.setAttribute("aria-pressed", "true");
+  viewList.setAttribute("aria-pressed", "false");
+});
+viewList.addEventListener("click", function () {
+  list.classList.add("is-rows");
+  list2.classList.add("is-rows");
+  viewList.classList.add("is-active");
+  viewGrid.classList.remove("is-active");
+  viewList.setAttribute("aria-pressed", "true");
+  viewGrid.setAttribute("aria-pressed", "false");
+});
+
+list.addEventListener("click", function (event) {
+  const button = event.target.closest("[data-action]");
+  const card = event.target.closest(".card");
+  if (!button || !card) { return; }
+  if (button.dataset.action === "details") { openDrawer(card.dataset.id); }
+  if (button.dataset.action === "toggle-save") { toggleSave(card.dataset.id); }
+});
+
+list2.addEventListener("click", function (event) {
+  const button = event.target.closest("[data-action]");
+  const card = event.target.closest(".card");
+  if (!button || !card) { return; }
+  const id = card.dataset.id;
+  if (button.dataset.action === "details") { openDrawer(id); }
+  if (button.dataset.action === "remove") { removeFilm(id); }
+  if (button.dataset.action === "up") { moveFilm(id, -1); }
+  if (button.dataset.action === "down") { moveFilm(id, 1); }
+});
+
+list2.addEventListener("change", function (event) {
+  const box = event.target.closest('[data-action="select"]');
+  const card = event.target.closest(".card");
+  if (!box || !card) { return; }
+  const id = card.dataset.id;
+  const at = selected.indexOf(id);
+  if (box.checked && at === -1) { selected.push(id); }
+  if (box.checked === false && at !== -1) { selected.splice(at, 1); }
+  updateToolbar();
+});
+
+list2.addEventListener("dragstart", function (event) {
+  const card = event.target.closest(".card");
+  if (!card) { return; }
+  dragId = card.dataset.id;
+  card.classList.add("is-dragging");
+  event.dataTransfer.effectAllowed = "move";
+  event.dataTransfer.setData("text/plain", dragId);
+});
+list2.addEventListener("dragover", function (event) {
+  if (dragId === null) { return; }
+  event.preventDefault();
+  const card = event.target.closest(".card");
+  if (!card || card.dataset.id === dragId) { return; }
+  card.classList.add("is-over");
+});
+list2.addEventListener("dragleave", function (event) {
+  const card = event.target.closest(".card");
+  if (card) { card.classList.remove("is-over"); }
+});
+list2.addEventListener("drop", function (event) {
+  event.preventDefault();
+  const card = event.target.closest(".card");
+  if (!card || dragId === null) { return; }
+  reorder(dragId, card.dataset.id);
+  dragId = null;
+});
+list2.addEventListener("dragend", function () { dragId = null; renderWatchlist(); });
+
+selectAllBtn.addEventListener("click", function () {
+  if (selected.length === watchlist.length) { selected = []; }
+  else { selected = []; for (const film of watchlist) { selected.push(film.id); } }
+  renderWatchlist();
+});
+
+deleteSelectedBtn.addEventListener("click", function () {
+  if (selected.length === 0) { return; }
+  const snapshot = watchlist.slice();
+  const removed = selected.length;
+  watchlist = watchlist.filter(function (film) { return selected.indexOf(film.id) === -1; });
+  selected = [];
+  renderWatchlist();
+  renderResults();
+  showToast("Удалено " + removed + " " + plural(removed, "запись", "записи", "записей"), function () { restore(snapshot); });
+});
+
+clearBtn.addEventListener("click", function () {
+  if (watchlist.length === 0) { return; }
+  const snapshot = watchlist.slice();
+  watchlist = [];
+  selected = [];
+  renderWatchlist();
+  renderResults();
+  showToast("Список очищен", function () { restore(snapshot); });
+});
+
+exportBtn.addEventListener("click", exportList);
+copyBtn.addEventListener("click", copyList);
+drawerClose.addEventListener("click", closeDrawer);
+scrim.addEventListener("click", closeDrawer);
+
+drawerBody.addEventListener("click", function (event) {
+  const button = event.target.closest('[data-action="open-similar"]');
+  if (!button) { return; }
+  openDrawer(button.dataset.id);
+});
+
+drawerActions.addEventListener("click", function (event) {
+  const button = event.target.closest('[data-action="toggle-save"]');
+  if (!button || drawerId === "") { return; }
+  toggleSave(drawerId);
+});
+
+document.addEventListener("keydown", function (event) {
+  if (event.key !== "Escape") { return; }
+  if (roulette.hidden === false) {
+    clearInterval(rouletteTick);
+    clearTimeout(rouletteTimer);
+    roulette.hidden = true;
+    document.body.classList.remove("no-scroll");
+    return;
+  }
+  if (drawer.hidden === false) { closeDrawer(); }
+});
+
+drawer.addEventListener("keydown", function (event) {
+  if (event.key !== "Tab") { return; }
+  const focusable = drawer.querySelectorAll('button, a[href], input, select, [tabindex]:not([tabindex="-1"])');
+  if (focusable.length === 0) { return; }
+  const first = focusable[0];
+  const last = focusable[focusable.length - 1];
+  if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+  else if (event.shiftKey === false && document.activeElement === last) { event.preventDefault(); first.focus(); }
+});
+
+toastUndo.addEventListener("click", function () {
+  const action = undoAction;
+  hideToast();
+  if (typeof action === "function") { action(); }
+});
+toastClose.addEventListener("click", hideToast);
+
+themeBtn.addEventListener("click", function () {
+  const current = document.documentElement.getAttribute("data-theme");
+  setTheme(current === "dark" ? "light" : "dark");
+});
+
+window.addEventListener("offline", function () {
+  noticeText.textContent = "Соединение пропало. Каталог и список «Посмотрим» работают без сети.";
+  notice.hidden = false;
+});
+window.addEventListener("online", function () { notice.hidden = true; });
+
+function updateNav() {
+  const line = window.scrollY + 140;
+  let current = "";
+  for (const link of navLinks) {
+    const section = document.querySelector(link.getAttribute("href"));
+    if (section && section.offsetTop <= line) { current = link.getAttribute("href"); }
+  }
+  for (const link of navLinks) {
+    if (link.getAttribute("href") === current) { link.classList.add("is-current"); link.setAttribute("aria-current", "true"); }
+    else { link.classList.remove("is-current"); link.removeAttribute("aria-current"); }
+  }
+}
+window.addEventListener("scroll", updateNav);
+
+function init() {
+  buildIndex();
+  document.querySelector("#year").textContent = String(new Date().getFullYear());
+  for (const id of SEED_IDS) {
+    for (const film of allFilms) { if (film.id === id) { watchlist.push(copyFilm(film)); } }
+  }
+  setTheme("light");
+  syncControls();
+  runSearch("");
+  renderWatchlist();
+  updateNav();
+}
+
+init();
