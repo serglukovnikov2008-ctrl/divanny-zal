@@ -1,17 +1,17 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#08070f">
-  <meta name="description" content="Диванный зал — поиск фильмов по словам: космос, любовь, война, роботы. Каталог из 60 фильмов, фильтры и список «Посмотрим».">
-  <title>Диванный зал — поиск фильмов по словам</title>
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f7f4ef">
+  <meta name="description" content="Диванный зал — поиск фильмов и сериалов для семейного киноклуба: API ПоискКино, фильтры и список «Посмотрим».">
+  <title>Диванный зал — поиск фильмов</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- Иконки описаны один раз и переиспользуются через use -->
+  <!-- Набор иконок: описали один раз, дальше берём через use -->
   <svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0"><defs>
     <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.7-3.7"/></symbol>
     <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
@@ -33,146 +33,116 @@
     <symbol id="i-undo" viewBox="0 0 24 24"><path d="M4 9h11a5 5 0 010 10h-6M4 9l4-4M4 9l4 4"/></symbol>
     <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V11M10 20V4M16 20v-6M2 20h20"/></symbol>
     <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 4h12v17l-6-4-6 4z"/></symbol>
-    <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 000-8 6 6 0 00-11.6 1.6A3.5 3.5 0 006 18z"/></symbol>
-    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20.5 12a8.5 8.5 0 11-2.5-6M20.5 3.5v5h-5"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M15 12v2"/></symbol>
     <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
-    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M4 12l8-8h8v8l-8 8z"/><circle cx="16" cy="8" r="1.6"/></symbol>
-    <symbol id="i-sound-on" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4zM17 9a4 4 0 010 6M19.5 6.5a8 8 0 010 11"/></symbol>
-    <symbol id="i-sound-off" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4zM17 10l4 4M21 10l-4 4"/></symbol>
-    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M18 16l.9 2.1L21 19l-2.1.9L18 22l-.9-2.1L15 19l2.1-.9z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.6M12 19.4V22M2 12h2.6M19.4 12H22M4.9 4.9l1.9 1.9M17.2 17.2l1.9 1.9M19.1 4.9l-1.9 1.9M6.8 17.2l-1.9 1.9"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 019.5 4a8.5 8.5 0 1010.5 10.5z"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20.5 12a8.5 8.5 0 11-2.5-6M20.5 3.5v5h-5"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 000-8 6 6 0 00-11.6 1.6A3.5 3.5 0 006 18z"/></symbol>
   </defs></svg>
 
   <a class="skip-link" href="#main">Перейти к содержимому</a>
 
-  <!-- Шапка закреплена: разделы и счётчик списка всегда доступны -->
+  <!-- Шапка закреплена: разделы, список и переключатель темы всегда под рукой -->
   <header class="topbar">
     <a class="brand" href="#top">
       <svg class="logo" viewBox="0 0 40 40" role="img" aria-labelledby="logo-title">
         <title id="logo-title">Диванный зал</title>
         <defs>
           <linearGradient id="g-screen" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#35d6ff"/><stop offset="52%" stop-color="#9d6bff"/><stop offset="100%" stop-color="#ff3d68"/>
+            <stop offset="0%" stop-color="#0e7490"/><stop offset="52%" stop-color="#6d3fd6"/><stop offset="100%" stop-color="#c81e4f"/>
           </linearGradient>
           <linearGradient id="g-sofa" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#ffd166"/><stop offset="100%" stop-color="#ff8a3d"/>
+            <stop offset="0%" stop-color="#e08a2e"/><stop offset="100%" stop-color="#b4530a"/>
           </linearGradient>
         </defs>
         <rect x="5" y="4" width="30" height="13" rx="3" fill="url(#g-screen)"/>
         <path d="M8 17h24l5 14H3z" fill="url(#g-screen)" opacity=".2"/>
-        <circle cx="11" cy="10.5" r="1.6" fill="#08070f" opacity=".6"/>
-        <circle cx="20" cy="10.5" r="1.6" fill="#08070f" opacity=".6"/>
-        <circle cx="29" cy="10.5" r="1.6" fill="#08070f" opacity=".6"/>
+        <circle cx="11" cy="10.5" r="1.6" fill="#ffffff" opacity=".75"/>
+        <circle cx="20" cy="10.5" r="1.6" fill="#ffffff" opacity=".75"/>
+        <circle cx="29" cy="10.5" r="1.6" fill="#ffffff" opacity=".75"/>
         <rect x="8" y="23" width="24" height="8" rx="3" fill="url(#g-sofa)"/>
         <rect x="4" y="28" width="32" height="8" rx="3.5" fill="url(#g-sofa)"/>
-        <rect x="4" y="28" width="5" height="8" rx="2.5" fill="#ff3d68"/>
-        <rect x="31" y="28" width="5" height="8" rx="2.5" fill="#ff3d68"/>
+        <rect x="4" y="28" width="5" height="8" rx="2.5" fill="#c81e4f"/>
+        <rect x="31" y="28" width="5" height="8" rx="2.5" fill="#c81e4f"/>
       </svg>
       <span class="brand-text">Диванный&nbsp;зал</span>
     </a>
 
     <nav class="nav" aria-label="Разделы страницы">
-      <a class="nav-link" href="#catalog">Выдача</a>
+      <a class="nav-link" href="#catalog">Каталог</a>
       <a class="nav-link" href="#watchlist">Посмотрим</a>
       <a class="nav-link" href="#stats">Панель</a>
     </nav>
-
-    <button class="icon-btn icon-btn-sm" type="button" id="sound-btn" aria-pressed="false" aria-label="Включить звук интерфейса">
-      <svg class="icon" aria-hidden="true"><use href="#i-sound-off"></use></svg>
-    </button>
 
     <a class="pill" href="#watchlist">
       <svg class="icon" aria-hidden="true"><use href="#i-bookmark"></use></svg>
       <span class="pill-num" id="top-count">0</span>
       <span class="sr-only">фильмов в списке «Посмотрим»</span>
     </a>
+
+    <button class="icon-btn" type="button" id="theme-btn" aria-pressed="false" aria-label="Включить тёмную тему">
+      <svg class="icon" aria-hidden="true"><use href="#i-moon"></use></svg>
+    </button>
   </header>
 
   <main id="main">
 
-    <!-- Поиск встроен в страницу: поле и выдача — один непрерывный поток -->
+    <!-- Заставка: главный поиск сразу в руках -->
     <section class="hero" id="top" aria-labelledby="hero-title">
       <span class="bulbs" aria-hidden="true">
         <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
         <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
       </span>
-      <p class="eyebrow">Семейный киноклуб · 60 фильмов в зале</p>
-      <h1 id="hero-title">Напишите слово —<br>зал подберёт фильм</h1>
-      <p class="lede">Ищем по названию, режиссёру, актёрам, жанру, году и смыслу: «космос», «любовь», «война», «роботы», «новый год». Опечатки прощаем, порядок слов не важен.</p>
+      <p class="eyebrow">Семейный киноклуб · зал открыт</p>
+      <h1 id="hero-title">Что смотрим<br>сегодня вечером?</h1>
+      <p class="lede">Поиск по названию, режиссёру, актёрам, жанру и году. Понимает опечатки. С ключом API ищет по всей базе ПоискКино, без ключа — по встроенному каталогу.</p>
 
       <form class="search" id="search-form" role="search" novalidate>
-        <label class="search-label" for="q">
-          <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
-          Поиск по каталогу
-        </label>
+        <label class="sr-only" for="q">Название фильма, режиссёр или актёр</label>
         <div class="search-box">
-          <input type="search" id="q" name="q" placeholder="космос, нолан, 1994, побег, дружба…"
+          <svg class="icon search-icon" aria-hidden="true"><use href="#i-search"></use></svg>
+          <input type="search" id="q" name="q" placeholder="Например: интерстеллар, нолан, 1994…"
                  autocomplete="off" role="combobox" aria-expanded="false" aria-controls="suggest"
                  aria-autocomplete="list" aria-describedby="q-hint q-error">
-          <span class="search-count" id="search-count">60</span>
           <button class="btn btn-accent" type="submit" id="search-btn">Найти</button>
         </div>
         <ul class="suggest" id="suggest" role="listbox" aria-label="Подсказки поиска" hidden></ul>
         <p class="field-error" id="q-error" role="alert"></p>
-        <p class="q-hint" id="q-hint">Выдача обновляется прямо на странице, пока вы печатаете. ↑↓ — подсказки, Enter — открыть фильм, Escape — закрыть.</p>
+        <p class="q-hint" id="q-hint">Пустой запрос показывает каталог. Стрелки ↑↓ — подсказки, Enter — открыть, Escape — закрыть.</p>
       </form>
 
-      <div class="word-row">
-        <span class="word-row-label"><svg class="icon" aria-hidden="true"><use href="#i-tag"></use></svg> Слова, которые точно работают</span>
-        <div class="presets" id="quick-chips" role="group" aria-label="Слова для поиска">
-          <button class="chip" type="button" data-preset="космос">космос</button>
-          <button class="chip" type="button" data-preset="любовь">любовь</button>
-          <button class="chip" type="button" data-preset="война">война</button>
-          <button class="chip" type="button" data-preset="дружба">дружба</button>
-          <button class="chip" type="button" data-preset="робот">робот</button>
-          <button class="chip" type="button" data-preset="семья">семья</button>
-          <button class="chip" type="button" data-preset="новый год">новый год</button>
-          <button class="chip" type="button" data-preset="музыка">музыка</button>
-          <button class="chip" type="button" data-preset="нолан">нолан</button>
-          <button class="chip" type="button" data-preset="1994">1994</button>
-        </div>
+      <div class="presets" id="quick-chips" role="group" aria-label="Быстрые запросы">
+        <button class="chip" type="button" data-preset="интерстеллар">Интерстеллар</button>
+        <button class="chip" type="button" data-preset="нолан">Нолан</button>
+        <button class="chip" type="button" data-preset="миядзаки">Миядзаки</button>
+        <button class="chip" type="button" data-preset="фантастика">Фантастика</button>
+        <button class="chip" type="button" data-preset="1994">1994 год</button>
+        <button class="chip" type="button" data-preset="комедия">Комедия</button>
       </div>
 
       <div class="hero-strip">
-        <span class="hero-stat"><b id="hero-found">0</b> в выдаче</span>
-        <span class="hero-stat"><b id="hero-total">0</b> совпало</span>
+        <span class="hero-stat"><b id="hero-found">0</b> найдено</span>
+        <span class="hero-stat"><b id="hero-total">0</b> в каталоге</span>
         <span class="hero-stat"><b id="hero-time">0</b> мс</span>
-        <span class="hero-stat hero-source" id="match-badge">весь каталог</span>
+        <span class="hero-stat hero-source" id="source-badge">встроенный каталог</span>
       </div>
     </section>
 
-    <!-- Выдача: фильтры слева, карточки справа, всё на той же странице -->
+    <!-- Каталог: слева постоянная панель настройки, справа выдача -->
     <section class="panel" id="catalog" aria-labelledby="catalog-title">
       <div class="section-head">
-        <h2 id="catalog-title">Выдача</h2>
+        <h2 id="catalog-title">Каталог</h2>
         <span class="badge"><span id="results-count">0</span> карточек</span>
       </div>
       <p class="status" id="results-status" role="status" aria-live="polite">Каталог готов.</p>
 
-      <!-- Дополнение из сети живёт внутри выдачи, а не отдельной вкладкой -->
-      <div class="enrich">
-        <div class="enrich-main">
-          <svg class="icon" aria-hidden="true"><use href="#i-cloud"></use></svg>
-          <p>Не нашли нужное? Можно дополнить эту же выдачу сериалами из открытого сервиса TVMaze.</p>
-          <button class="btn btn-ghost btn-sm" type="button" id="enrich-btn">
-            <svg class="icon" aria-hidden="true"><use href="#i-spark"></use></svg><span>Дополнить из TVMaze</span>
-          </button>
-        </div>
-        <div class="strip" id="online-strip" hidden>
-          <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
-          <p id="strip-text">Запрашиваем TVMaze…</p>
-          <div class="strip-examples" id="strip-examples" hidden>
-            <button class="chip" type="button" data-latin="lighthouse">lighthouse</button>
-            <button class="chip" type="button" data-latin="dark">dark</button>
-            <button class="chip" type="button" data-latin="friends">friends</button>
-            <button class="chip" type="button" data-latin="planet">planet</button>
-          </div>
-          <button class="btn btn-ghost btn-sm" type="button" id="strip-retry" hidden>
-            <svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg><span>Повторить</span>
-          </button>
-          <button class="icon-btn icon-btn-sm" type="button" id="strip-close" aria-label="Скрыть сообщение">
-            <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
-          </button>
-        </div>
+      <div class="notice" id="notice" hidden>
+        <svg class="icon icon-lg" aria-hidden="true"><use href="#i-info"></use></svg>
+        <p id="notice-text"></p>
+        <button class="btn btn-ghost btn-sm" type="button" id="retry-btn">
+          <svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg><span>Повторить</span>
+        </button>
       </div>
 
       <div class="catalog-layout">
@@ -181,6 +151,22 @@
           <div class="rail-head">
             <svg class="icon" aria-hidden="true"><use href="#i-sliders"></use></svg>
             <h3 id="rail-title">Настройка выдачи</h3>
+          </div>
+
+          <div class="control api-box">
+            <span class="control-label">Источник ПоискКино</span>
+            <label class="sr-only" for="api-key">Ключ API ПоискКино</label>
+            <input type="password" id="api-key" placeholder="Вставьте ключ X-API-KEY" autocomplete="off">
+            <div class="api-row">
+              <button class="btn btn-ghost btn-sm" type="button" id="api-check">
+                <svg class="icon" aria-hidden="true"><use href="#i-key"></use></svg><span>Проверить ключ</span>
+              </button>
+              <button class="btn btn-ghost btn-sm" type="button" id="api-top" disabled>
+                <svg class="icon" aria-hidden="true"><use href="#i-cloud"></use></svg><span>Топ-1000</span>
+              </button>
+            </div>
+            <p class="api-status" id="api-status" role="status" aria-live="polite">Ключ не введён — работает встроенный каталог.</p>
+            <p class="api-note">Ключ хранится только в памяти вкладки и не попадает в код сайта. Запросов сегодня: <b id="api-count">0</b> из 200.</p>
           </div>
 
           <div class="control">
@@ -256,11 +242,107 @@
             </div>
           </div>
 
-          <!-- Карточки рисует script.js -->
+          <!-- Список результатов: карточки рисует script.js -->
           <ul class="list" id="list"></ul>
         </div>
       </div>
     </section>
 
-    <!-- Список «Посмотрим» -->
+    <!-- Список «Посмотрим»: порядок, выбор нескольких, отмена удаления -->
     <section class="panel" id="watchlist" aria-labelledby="watch-title">
+      <div class="section-head">
+        <h2 id="watch-title">Посмотрим</h2>
+        <span class="badge badge-accent"><span id="watch-count">0</span> в списке</span>
+        <span class="badge" id="watch-hours">0 ч</span>
+      </div>
+      <p class="hint">Перетаскивайте карточки мышью или двигайте стрелками. Список живёт до перезагрузки страницы — сохранение в браузере появится в третьем спринте.</p>
+      <p class="sr-only" id="watch-live" role="status" aria-live="polite"></p>
+
+      <div class="toolbar" role="group" aria-label="Действия со списком">
+        <button class="btn btn-ghost btn-sm" type="button" id="select-all">Выбрать все</button>
+        <button class="btn btn-danger btn-sm" type="button" id="delete-selected" disabled>
+          <svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg><span>Удалить выбранные</span>
+        </button>
+        <button class="btn btn-ghost btn-sm" type="button" id="clear-watch">Очистить</button>
+        <button class="btn btn-ghost btn-sm" type="button" id="export-btn">
+          <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg><span>Скачать JSON</span>
+        </button>
+        <button class="btn btn-ghost btn-sm" type="button" id="copy-btn">
+          <svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg><span>Скопировать</span>
+        </button>
+        <span class="selected-info" id="selected-info"></span>
+      </div>
+
+      <!-- Список «Посмотрим»: карточки рисует script.js -->
+      <ul class="list" id="list2"></ul>
+    </section>
+
+    <!-- Панель: живые счётчики и две диаграммы -->
+    <section class="panel" id="stats" aria-labelledby="stats-title">
+      <div class="section-head">
+        <h2 id="stats-title">Панель</h2>
+        <span class="badge">считается на лету</span>
+      </div>
+
+      <div class="stats">
+        <article class="stat" data-hue="0"><p class="stat-label">Найдено сейчас</p><p class="stat-value" id="stat-found">0</p><p class="stat-note">после фильтров</p></article>
+        <article class="stat" data-hue="1"><p class="stat-label">В «Посмотрим»</p><p class="stat-value" id="stat-saved">0</p><p class="stat-note">фильмов отобрано</p></article>
+        <article class="stat" data-hue="3"><p class="stat-label">Часов на просмотр</p><p class="stat-value" id="stat-hours">0</p><p class="stat-note">весь список целиком</p></article>
+        <article class="stat" data-hue="4"><p class="stat-label">Средний рейтинг</p><p class="stat-value" id="stat-rating">—</p><p class="stat-note">по текущей выдаче</p></article>
+      </div>
+
+      <div class="charts">
+        <div class="chart-box">
+          <div class="chart-head"><svg class="icon" aria-hidden="true"><use href="#i-chart"></use></svg><h3 class="chart-title" id="genre-note">Жанры выдачи</h3></div>
+          <div class="chart" id="chart-genres" role="img" aria-labelledby="genre-note"></div>
+        </div>
+        <div class="chart-box">
+          <div class="chart-head"><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg><h3 class="chart-title" id="decade-note">Фильмы по десятилетиям</h3></div>
+          <div class="chart" id="chart-decades" role="img" aria-labelledby="decade-note"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>Диванный зал — учебный проект для семейного киноклуба. Данные: API ПоискКино (Кинопоиск, TMDb, IMDb) и встроенный каталог-фолбэк.</p>
+    <p class="footer-meta"><span id="year">2026</span> · Учебная работа · <a href="https://github.com/serglukovnikov/divanny-zal" target="_blank" rel="noopener noreferrer">Исходный код</a></p>
+  </footer>
+
+  <div class="scrim" id="scrim" hidden></div>
+
+  <!-- Панель подробностей -->
+  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
+    <div class="drawer-head">
+      <h2 class="drawer-title" id="drawer-title">О фильме</h2>
+      <button class="icon-btn" type="button" id="drawer-close" aria-label="Закрыть подробности">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+      </button>
+    </div>
+    <div class="drawer-body" id="drawer-body"></div>
+    <div class="drawer-actions" id="drawer-actions"></div>
+  </aside>
+
+  <!-- Рулетка «Мне повезёт» -->
+  <div class="roulette" id="roulette" hidden>
+    <p class="roulette-label">Подбираем фильм на вечер…</p>
+    <p class="roulette-title" id="roulette-title">—</p>
+  </div>
+
+  <!-- Сообщение с отменой -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden>
+    <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
+    <p class="toast-text" id="toast-text"></p>
+    <button class="btn btn-ghost btn-sm" type="button" id="toast-undo" hidden>
+      <svg class="icon" aria-hidden="true"><use href="#i-undo"></use></svg><span>Вернуть</span>
+    </button>
+    <button class="icon-btn icon-btn-sm" type="button" id="toast-close" aria-label="Скрыть сообщение">
+      <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+    </button>
+  </div>
+
+  <script src="catalog.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
