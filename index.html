@@ -4,50 +4,64 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f7f3ec">
-<title>Диванный зал — семейный киноклуб</title>
+<meta name="theme-color" content="#f7f2e9">
+<title>Диванный зал — 100 фильмов для семейного киноклуба</title>
 <style>
 *,*::before,*::after{box-sizing:border-box}
-:root{color-scheme:light;
---bg:#f7f3ec;--bg2:#efe8dc;--surface:#fffdf8;--surface2:#f4ede2;--line:#ded3c2;
---ink:#231c14;--muted:#6c6053;--amber:#b0500a;--amber2:#c2410c;--on:#fff;
---crimson:#c31d4e;--violet:#6b3ad4;--cyan:#0d7490;--lime:#4c7c0f;--blue:#1d4ed8;--green:#0e7a4c;
---ok:#0e7a4c;--warn:#b0500a;--bad:#bf2540;
---g1:rgba(176,80,10,.16);--g2:rgba(13,116,144,.16);--g3:rgba(195,29,78,.12);--g4:rgba(107,58,212,.12);
---scrim:rgba(35,26,16,.46);--shadow:0 14px 34px rgba(70,48,24,.16);
---r:16px;--rs:10px;--gap:16px;--head:60px;
---serif:Georgia,"Times New Roman",serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--mono:ui-monospace,Consolas,monospace}
-html[data-theme=dark]{color-scheme:dark;
---bg:#0a0812;--bg2:#110e1e;--surface:#16122a;--surface2:#1e1938;--line:#2f2755;
---ink:#f6f0e4;--muted:#a9a0c8;--amber:#ffb02e;--amber2:#ff8a3d;--on:#241505;
---crimson:#ff3d68;--violet:#9d6bff;--cyan:#35d6ff;--lime:#c6f24e;--blue:#58a6ff;--green:#34d399;
---ok:#34d399;--warn:#ffb02e;--bad:#ff4d6d;
---g1:rgba(255,176,46,.2);--g2:rgba(53,214,255,.22);--g3:rgba(255,61,104,.2);--g4:rgba(157,107,255,.3);
---scrim:rgba(4,3,9,.76);--shadow:0 22px 50px rgba(0,0,0,.58)}
+
+/* Палитра кинозала: тёплая бумага днём, полуночный зал вечером */
+:root{
+  color-scheme:light;
+  --bg:#f7f2e9;--bg2:#efe7da;--surface:#fffdf8;--surface2:#f4ecdf;--line:#ddd1bd;
+  --ink:#241d13;--muted:#6d6051;
+  --amber:#b0500a;--amber2:#c2410c;--on:#fff;
+  --crimson:#c31d4e;--violet:#6b3ad4;--cyan:#0d7490;--lime:#4c7c0f;--blue:#1d4ed8;--green:#0e7a4c;
+  --ok:#0e7a4c;--bad:#bf2540;--warn:#b0500a;
+  --g1:rgba(176,80,10,.16);--g2:rgba(13,116,144,.16);--g3:rgba(195,29,78,.12);--g4:rgba(107,58,212,.12);
+  --scrim:rgba(36,26,14,.5);--shadow:0 14px 34px rgba(70,48,24,.16);
+  --r:16px;--rs:10px;--gap:16px;--head:60px;
+  --serif:Georgia,"Times New Roman",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --mono:ui-monospace,Consolas,monospace;
+}
+html[data-theme=dark]{
+  color-scheme:dark;
+  --bg:#0a0812;--bg2:#110e1e;--surface:#16122a;--surface2:#1e1938;--line:#302856;
+  --ink:#f6f0e4;--muted:#a9a0c8;
+  --amber:#ffb02e;--amber2:#ff8a3d;--on:#241505;
+  --crimson:#ff3d68;--violet:#9d6bff;--cyan:#35d6ff;--lime:#c6f24e;--blue:#58a6ff;--green:#34d399;
+  --ok:#34d399;--bad:#ff4d6d;--warn:#ffb02e;
+  --g1:rgba(255,176,46,.2);--g2:rgba(53,214,255,.22);--g3:rgba(255,61,104,.2);--g4:rgba(157,107,255,.3);
+  --scrim:rgba(4,3,9,.78);--shadow:0 22px 50px rgba(0,0,0,.6);
+}
 [data-hue="0"]{--hue:var(--amber)}[data-hue="1"]{--hue:var(--cyan)}[data-hue="2"]{--hue:var(--crimson)}
 [data-hue="3"]{--hue:var(--violet)}[data-hue="4"]{--hue:var(--lime)}[data-hue="5"]{--hue:var(--green)}
 [data-hue="6"]{--hue:var(--blue)}[data-hue="7"]{--hue:var(--amber2)}
+
 html{background:var(--bg);scroll-behavior:smooth}
 body{margin:0;padding-top:var(--head);min-height:100vh;color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;overflow-x:hidden}
 body::before{content:"";position:fixed;inset:-25%;z-index:-2;pointer-events:none;filter:blur(28px);
-background:radial-gradient(38% 34% at 12% 8%,var(--g4),transparent 62%),radial-gradient(34% 30% at 88% 4%,var(--g2),transparent 62%),radial-gradient(44% 38% at 76% 88%,var(--g3),transparent 62%),radial-gradient(34% 34% at 18% 94%,var(--g1),transparent 62%);
-animation:drift 32s ease-in-out infinite alternate}
-@keyframes drift{from{transform:translate3d(-2%,-1%,0) scale(1)}to{transform:translate3d(3%,2%,0) scale(1.08)}}
+ background:radial-gradient(38% 34% at 12% 8%,var(--g4),transparent 62%),radial-gradient(34% 30% at 88% 6%,var(--g2),transparent 62%),radial-gradient(44% 38% at 76% 88%,var(--g3),transparent 62%),radial-gradient(34% 34% at 18% 94%,var(--g1),transparent 62%);
+ animation:drift 30s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translate3d(-2%,-1%,0) scale(1)}to{transform:translate3d(3%,2%,0) scale(1.07)}}
 body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.05;
-background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='130' height='130'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='130' height='130' filter='url(%23n)'/%3E%3C/svg%3E")}
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E")}
+
 *{scrollbar-width:thin;scrollbar-color:var(--violet) var(--bg2)}
 ::-webkit-scrollbar{width:12px;height:10px}
 ::-webkit-scrollbar-track{background:var(--bg2)}
 ::-webkit-scrollbar-thumb{background:linear-gradient(var(--violet),var(--crimson));border:3px solid var(--bg2);border-radius:99px}
 ::-webkit-scrollbar-thumb:hover{background:linear-gradient(var(--cyan),var(--violet))}
+
 :focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:6px}
 .sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.skip{position:fixed;top:8px;left:8px;z-index:130;padding:10px 16px;background:var(--amber);color:var(--on);border-radius:var(--rs);font-weight:700;text-decoration:none;transform:translateY(-190%);transition:transform .2s}
+.skip{position:fixed;top:8px;left:8px;z-index:200;padding:10px 16px;background:var(--amber);color:var(--on);border-radius:var(--rs);font-weight:700;text-decoration:none;transform:translateY(-200%);transition:transform .2s}
 .skip:focus-visible{transform:none}
 .ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .ic-l{width:26px;height:26px}
+
 .top{position:fixed;inset:0 0 auto 0;height:var(--head);z-index:60;display:flex;align-items:center;gap:8px;padding:0 12px;background:var(--surface);border-bottom:1px solid var(--line)}
-.top::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,var(--amber),var(--crimson),var(--violet),var(--cyan))}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;pointer-events:none;background:linear-gradient(90deg,var(--amber),var(--crimson),var(--violet),var(--cyan))}
 .nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
 .nav::-webkit-scrollbar{height:0}
 .nav a{padding:8px 12px;border-radius:99px;color:var(--muted);text-decoration:none;font-size:14px;white-space:nowrap;transition:.2s}
@@ -57,23 +71,23 @@ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
 .pill{display:flex;align-items:center;gap:6px;flex:none;padding:7px 12px;border:1px solid var(--line);border-radius:99px;background:var(--surface2);color:var(--amber);text-decoration:none;transition:.2s}
 .pill:hover{border-color:var(--amber);transform:translateY(-1px)}
 .pill b{font-family:var(--mono)}
-.live{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);padding:5px 10px;border:1px solid var(--line);border-radius:99px;background:var(--surface2)}
-.live i{width:8px;height:8px;border-radius:50%;background:var(--ok);animation:pulse 2s ease-in-out infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
-main{width:min(1340px,100%);margin:0 auto;padding:20px 14px 40px;display:flex;flex-direction:column;gap:22px}
+
+main{width:min(1320px,100%);margin:0 auto;padding:20px 14px 40px;display:flex;flex-direction:column;gap:22px}
 section{scroll-margin-top:calc(var(--head) + 14px)}
+
 .hero{position:relative;padding:26px 18px;border:1px solid var(--line);border-radius:22px;background:var(--surface);box-shadow:var(--shadow);overflow:hidden;text-align:center}
-.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:9px;background:repeating-linear-gradient(90deg,var(--line) 0 9px,transparent 9px 24px)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:9px;pointer-events:none;background:repeating-linear-gradient(90deg,var(--line) 0 9px,transparent 9px 24px)}
 .bulbs{display:flex;justify-content:space-between;gap:5px;margin-bottom:16px}
 .bulbs i{width:8px;height:8px;border-radius:50%;background:var(--amber);animation:blink 2.4s ease-in-out infinite}
 .bulbs i:nth-child(2n){animation-delay:.3s;background:var(--crimson)}
 .bulbs i:nth-child(3n){animation-delay:.6s;background:var(--cyan)}
 .bulbs i:nth-child(5n){animation-delay:.9s;background:var(--violet)}
-@keyframes blink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.32;transform:scale(.8)}}
+@keyframes blink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.8)}}
 .eyebrow{margin:0 0 8px;color:var(--amber);font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:700}
 h1{margin:0 auto 12px;font-family:var(--serif);font-size:clamp(38px,10vw,74px);line-height:1;letter-spacing:-1px;max-width:16ch;
-background:linear-gradient(100deg,var(--amber),var(--crimson) 45%,var(--violet) 75%,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
-.sub{margin:0 auto 16px;max-width:60ch;color:var(--muted)}
+ background:linear-gradient(100deg,var(--amber),var(--crimson) 45%,var(--violet) 75%,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{margin:0 auto 18px;max-width:60ch;color:var(--muted)}
+
 .search{position:relative;max-width:720px;margin:0 auto;text-align:left}
 .sbox{display:flex;align-items:center;gap:8px;padding:6px;border:1px solid var(--line);border-radius:14px;background:var(--surface2);transition:.2s}
 .sbox:focus-within{border-color:var(--cyan);box-shadow:0 0 0 4px var(--g2)}
@@ -82,16 +96,17 @@ input[type=search]{flex:1;min-width:0;min-height:46px;padding:8px;border:0;backg
 input[type=search]:focus{outline:none}
 input::placeholder{color:var(--muted);opacity:.85}
 .sug{position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:45;margin:0;padding:6px;list-style:none;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:var(--shadow);max-height:300px;overflow-y:auto}
-.sug[hidden]{display:none}
 .sug li{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;cursor:pointer}
 .sug li:hover,.sug li.on{background:var(--surface2)}
 .sug span{flex:1;overflow-wrap:anywhere}
 .sug em{color:var(--muted);font-family:var(--mono);font-size:13px;font-style:normal;flex:none}
 .hint{margin:8px 0 0;color:var(--muted);font-size:13px}
-.presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;justify-content:center}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;justify-content:center}
 .strip{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);justify-content:center}
 .strip span{padding:5px 11px;border:1px solid var(--line);border-radius:99px;background:var(--surface2);color:var(--muted);font-size:13px}
 .strip b{color:var(--amber);font-family:var(--mono)}
+.strip .live{color:var(--on);background:linear-gradient(120deg,var(--amber),var(--amber2));border-color:transparent;font-weight:700}
+
 .panel{padding:18px 16px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);box-shadow:var(--shadow)}
 h2{margin:0;font-family:var(--serif);font-size:24px}
 h3{margin:0;font-size:15px}
@@ -103,6 +118,7 @@ h3{margin:0;font-size:15px}
 .notice p{margin:0;flex:1 1 220px;font-size:14px}
 .notice .ic-l{color:var(--warn)}
 .notice[hidden]{display:none}
+
 .layout{display:grid;grid-template-columns:1fr;gap:18px}
 .rail{display:flex;flex-direction:column;gap:14px;padding:16px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface2);align-self:start}
 .rhead{display:flex;align-items:center;gap:8px;color:var(--cyan);padding-bottom:10px;border-bottom:1px dashed var(--line)}
@@ -115,24 +131,18 @@ h3{margin:0;font-size:15px}
 .views{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
 .vbtn{min-height:40px;padding:7px 9px;border:1px solid var(--line);border-radius:var(--rs);background:var(--surface);color:var(--muted);font:inherit;font-size:13px;cursor:pointer;transition:.16s}
 .vbtn:hover{color:var(--ink);border-color:var(--lime);transform:translateY(-2px)}
-.saverow{display:flex;gap:6px}
-.saverow input{flex:1;min-width:0;min-height:40px;padding:8px 10px;border:1px solid var(--line);border-radius:var(--rs);background:var(--surface);color:var(--ink);font:inherit;font-size:14px}
-.saved{display:flex;flex-wrap:wrap;gap:6px}
-.sview{display:inline-flex;align-items:center;gap:6px;padding:5px 6px 5px 11px;border:1px solid var(--violet);border-radius:99px;background:var(--surface);font-size:13px}
-.sview b{cursor:pointer;font-weight:600}
-.sview button{width:22px;height:22px;display:flex;align-items:center;justify-content:center;border:0;border-radius:50%;background:var(--surface2);color:var(--muted);cursor:pointer}
-.sview button:hover{background:var(--bad);color:#fff}
-select,input[type=text],input[type=number],textarea{width:100%;min-height:44px;padding:9px 12px;border:1px solid var(--line);border-radius:var(--rs);background:var(--surface);color:var(--ink);font:inherit;font-size:15px}
-textarea{min-height:96px;font-family:var(--mono);font-size:12px;resize:vertical}
+.vbtn:active{transform:scale(.96)}
+select,input[type=text],input[type=number]{width:100%;min-height:44px;padding:9px 12px;border:1px solid var(--line);border-radius:var(--rs);background:var(--surface);color:var(--ink);font:inherit;font-size:15px}
 select:hover,input[type=text]:hover,input[type=number]:hover{border-color:var(--violet)}
 input[aria-invalid=true]{border-color:var(--bad);box-shadow:0 0 0 3px rgba(191,37,64,.14)}
-.err{margin:2px 0 0;min-height:17px;color:var(--bad);font-size:13px}
-input[type=range]{--fill:0%;width:100%;height:26px;margin:0;background:transparent;appearance:none;cursor:pointer}
+.err{margin:2px 0 0;min-height:16px;color:var(--bad);font-size:13px}
+
+input[type=range]{--fill:0%;width:100%;height:26px;margin:0;background:transparent;appearance:none;-webkit-appearance:none;cursor:pointer}
 input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:99px;background:linear-gradient(90deg,var(--amber) var(--fill),var(--line) var(--fill))}
-input[type=range]::-webkit-slider-thumb{appearance:none;width:22px;height:22px;margin-top:-7px;border-radius:50%;background:var(--amber);border:3px solid var(--surface);box-shadow:0 0 0 1px var(--amber);transition:transform .15s}
-input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.16)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:22px;height:22px;margin-top:-7px;border-radius:50%;background:var(--amber);border:3px solid var(--surface);box-shadow:0 0 0 1px var(--amber)}
 input[type=range]::-moz-range-track{height:8px;border-radius:99px;background:linear-gradient(90deg,var(--amber) var(--fill),var(--line) var(--fill))}
 input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--amber);border:3px solid var(--surface)}
+
 .sw{display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px;color:var(--muted)}
 .sw input{position:absolute;opacity:0;width:1px;height:1px}
 .track{width:46px;height:26px;flex:none;border-radius:99px;background:var(--surface);border:1px solid var(--line);display:flex;align-items:center;padding:3px;transition:.2s}
@@ -140,6 +150,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 .sw input:checked + .track{background:linear-gradient(120deg,var(--violet),var(--crimson));border-color:transparent}
 .sw input:checked + .track .dot{transform:translateX(20px);background:#fff}
 .sw input:focus-visible + .track{outline:3px solid var(--amber);outline-offset:2px}
+
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 16px;border:1px solid var(--line);border-radius:var(--rs);background:var(--surface);color:var(--ink);font:inherit;font-size:15px;font-weight:600;cursor:pointer;text-decoration:none;transition:transform .16s,box-shadow .2s,border-color .2s,opacity .2s}
 .btn:hover{transform:translateY(-2px);border-color:var(--violet)}
 .btn:active{transform:scale(.97)}
@@ -149,7 +160,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 .acc{background:linear-gradient(120deg,var(--amber),var(--amber2));border-color:transparent;color:var(--on)}
 .acc:hover{box-shadow:0 10px 24px rgba(176,80,10,.28)}
 .magic{background:linear-gradient(120deg,var(--violet),var(--cyan));border-color:transparent;color:#fff}
-.saved-btn{background:var(--surface2);border-color:var(--ok);color:var(--ok)}
+.savedbtn{background:var(--surface2);border-color:var(--ok);color:var(--ok)}
 .danger{background:var(--surface2);border-color:var(--bad);color:var(--bad)}
 .ghost{background:var(--surface2)}
 .ib{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;flex:none;border:1px solid var(--line);border-radius:var(--rs);background:var(--surface2);color:var(--ink);cursor:pointer;transition:.16s}
@@ -161,20 +172,20 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 .chip{min-height:36px;padding:6px 12px;border:1px solid var(--line);border-radius:99px;background:var(--surface2);color:var(--muted);font:inherit;font-size:13px;cursor:pointer;transition:.16s}
 .chip:hover{color:var(--ink);border-color:var(--cyan);transform:translateY(-2px)}
 .chip[aria-pressed=true]{background:linear-gradient(120deg,var(--violet),var(--crimson));border-color:transparent;color:#fff;font-weight:700}
+
 .bar{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px;margin-bottom:14px}
 .vtoggle{display:flex;gap:6px;margin-left:auto}
 .selinfo{color:var(--amber);font-size:14px;font-family:var(--mono)}
 .list{display:grid;grid-template-columns:1fr;gap:var(--gap);margin:0;padding:0;list-style:none}
-.card{position:relative;display:flex;flex-direction:column;min-width:0;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);overflow:hidden;animation:rise .4s ease both;transition:transform .24s,border-color .24s,box-shadow .24s}
+.card{position:relative;display:flex;flex-direction:column;min-width:0;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);overflow:hidden;animation:rise .35s ease both;transition:transform .22s,border-color .22s,box-shadow .22s}
 .card:hover{transform:translateY(-4px);border-color:var(--amber);box-shadow:var(--shadow)}
-.card:nth-child(2){animation-delay:.04s}.card:nth-child(3){animation-delay:.08s}.card:nth-child(4){animation-delay:.12s}
-@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .open{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;text-align:left}
 .poster{position:relative;display:block;aspect-ratio:2/3;overflow:hidden;background:var(--surface2)}
 .poster svg{display:block;width:100%;height:100%;transition:transform .4s}
-.open:hover .poster svg{transform:scale(1.04)}
-.stamp{position:absolute;top:10px;right:10px;z-index:3;padding:4px 9px;border-radius:99px;background:var(--surface);border:1px solid var(--amber);color:var(--amber);font-family:var(--mono);font-size:13px;font-weight:700}
-.tag{position:absolute;left:10px;top:10px;z-index:3;padding:3px 8px;border-radius:99px;background:var(--surface);border:1px solid var(--cyan);color:var(--cyan);font-size:11px;font-weight:700}
+.open:hover .poster svg{transform:scale(1.05)}
+.stamp{position:absolute;top:10px;right:10px;padding:4px 9px;border-radius:99px;background:var(--surface);border:1px solid var(--amber);color:var(--amber);font-family:var(--mono);font-size:13px;font-weight:700}
+.tag{position:absolute;left:10px;top:10px;padding:3px 8px;border-radius:99px;background:var(--surface);border:1px solid var(--cyan);color:var(--cyan);font-size:11px;font-weight:700}
 .body{display:flex;flex-direction:column;gap:6px;padding:12px;flex:1}
 .title{margin:0;font-family:var(--serif);font-size:18px;line-height:1.25;overflow-wrap:anywhere}
 .title mark{background:var(--g1);color:var(--amber);border-radius:3px;padding:0 2px}
@@ -185,31 +196,31 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 .acts .btn{flex:1 1 108px}
 .list.rows{grid-template-columns:1fr}
 .list.rows .card{flex-direction:row}
-.list.rows .open{width:94px;flex:none}
+.list.rows .open{width:92px;flex:none}
 .list.rows .poster{height:100%}
 .list.rows .tag{display:none}
 .wtop{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid var(--line);background:var(--surface2)}
 .pick{width:20px;height:20px;accent-color:var(--amber);cursor:pointer}
 .order{font-family:var(--mono);font-size:13px;color:var(--on);background:var(--amber);border-radius:6px;padding:1px 7px;font-weight:700}
 .grip{margin-left:auto;color:var(--muted);display:flex;cursor:grab}
-.card.w{cursor:grab}.card.w.drag{opacity:.4}
+.card.w{cursor:grab}
+.card.w.drag{opacity:.4}
 .card.w.over{border-color:var(--cyan);box-shadow:0 0 0 3px var(--g2)}
 .mov{display:flex;gap:6px}
 .list.rows .wtop{flex-direction:column;justify-content:center;border-bottom:0;border-right:1px solid var(--line)}
 .list.rows .grip{margin-left:0}
-.empty{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;gap:10px;padding:38px 20px;text-align:center;border:1px dashed var(--line);border-radius:var(--r);background:var(--surface2)}
+.empty{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;gap:10px;padding:36px 20px;text-align:center;border:1px dashed var(--line);border-radius:var(--r);background:var(--surface2)}
 .empty .ic-l{color:var(--violet)}
 .empty b{font-family:var(--serif);font-size:20px;font-weight:400}
 .empty p{margin:0;color:var(--muted);max-width:46ch}
+
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .stat{position:relative;padding:14px;border:1px solid var(--line);border-radius:var(--rs);background:var(--surface2);overflow:hidden}
-.stat::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--hue)}
+.stat::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;pointer-events:none;background:var(--hue)}
 .stat p{margin:0}
 .sl{color:var(--muted);font-size:13px}
 .sv{font-family:var(--mono);font-size:29px;font-weight:700;color:var(--hue)}
 .sn{color:var(--muted);font-size:12px}
-.bump{animation:bump .35s ease}
-@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.15)}100%{transform:scale(1)}}
 .charts{display:grid;grid-template-columns:1fr;gap:14px;margin-top:16px}
 .cbox{padding:14px;border:1px solid var(--line);border-radius:var(--rs);background:var(--surface2)}
 .chead{display:flex;align-items:center;gap:8px;margin-bottom:12px;color:var(--cyan)}
@@ -217,14 +228,17 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 .crow{display:grid;grid-template-columns:minmax(80px,34%) 1fr 34px;align-items:center;gap:10px}
 .cl{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
 .ct{height:14px;border-radius:99px;background:var(--line);overflow:hidden}
-.cb{height:100%;border-radius:99px;background:var(--hue);transform-origin:left;animation:grow .55s cubic-bezier(.22,.8,.28,1) both}
+.cb{height:100%;border-radius:99px;background:var(--hue);transform-origin:left;animation:grow .5s ease both}
 @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .cv{font-family:var(--mono);font-size:13px;text-align:right}
-.foot{width:min(1340px,100%);margin:0 auto;padding:22px 16px 40px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;text-align:center}
+
+.foot{width:min(1320px,100%);margin:0 auto;padding:22px 16px 40px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;text-align:center}
 .scrim{position:fixed;inset:0;z-index:70;background:var(--scrim);opacity:0;transition:opacity .25s}
-.scrim.on{opacity:1}.scrim[hidden]{display:none}
+.scrim.on{opacity:1}
+.scrim[hidden]{display:none}
 .drawer{position:fixed;top:0;right:0;width:min(460px,100%);height:100%;z-index:80;display:flex;flex-direction:column;background:var(--surface);border-left:1px solid var(--line);box-shadow:var(--shadow);transform:translateX(102%);transition:transform .28s cubic-bezier(.22,.8,.28,1);overflow-y:auto}
-.drawer.on{transform:none}.drawer[hidden]{display:none}
+.drawer.on{transform:none}
+.drawer[hidden]{display:none}
 .dhead{position:sticky;top:0;z-index:2;display:flex;align-items:flex-start;gap:12px;padding:14px;background:var(--surface);border-bottom:1px solid var(--line)}
 .dhead h2{flex:1;font-size:21px;overflow-wrap:anywhere}
 .dbody{padding:14px;display:flex;flex-direction:column;gap:14px}
@@ -235,9 +249,10 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 .fact dt{color:var(--muted);font-size:12px}
 .fact dd{margin:2px 0 0;font-family:var(--mono);font-size:15px;overflow-wrap:anywhere}
 .dg{margin:0;color:var(--amber);font-size:14px}
-.dsub{font-size:15px}.dtext{margin:0;color:var(--muted)}
+.dsub{font-size:15px}
+.dtext{margin:0;color:var(--muted)}
 .dacts{position:sticky;bottom:0;display:flex;flex-wrap:wrap;gap:8px;padding:14px;background:var(--surface);border-top:1px solid var(--line)}
-.dacts .btn{flex:1 1 140px}
+.dacts .btn{flex:1 1 138px}
 .modal{position:fixed;left:50%;top:50%;z-index:90;width:min(560px,calc(100% - 24px));max-height:calc(100vh - 40px);overflow-y:auto;transform:translate(-50%,-46%) scale(.97);opacity:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);transition:.24s}
 .modal.on{transform:translate(-50%,-50%) scale(1);opacity:1}
 .modal[hidden]{display:none}
@@ -252,26 +267,32 @@ body.lock{overflow:hidden}
 .toast[hidden]{display:none}
 .toast p{margin:0;flex:1;font-size:14px;overflow-wrap:anywhere}
 .toast .ic{color:var(--cyan)}
+.sug[hidden]{display:none}
+
 @media(min-width:640px){
-:root{--head:64px;--gap:18px}
-main{padding:26px 20px 48px}
-.list{grid-template-columns:repeat(2,1fr)}
-.list.rows{grid-template-columns:1fr}
-.stats{grid-template-columns:repeat(4,1fr)}
-.charts{grid-template-columns:repeat(2,1fr)}
-.panel{padding:22px}
-.mbody{grid-template-columns:repeat(2,1fr)}
-.mbody .wide{grid-column:1/-1}}
+ :root{--head:64px;--gap:18px}
+ main{padding:26px 20px 48px}
+ .list{grid-template-columns:repeat(2,1fr)}
+ .list.rows{grid-template-columns:1fr}
+ .stats{grid-template-columns:repeat(4,1fr)}
+ .charts{grid-template-columns:repeat(2,1fr)}
+ .panel{padding:22px}
+ .mbody{grid-template-columns:repeat(2,1fr)}
+ .mbody .wide{grid-column:1/-1}
+}
 @media(min-width:1024px){
-.layout{grid-template-columns:300px 1fr;align-items:start}
-.rail{position:sticky;top:calc(var(--head) + 16px);max-height:calc(100vh - var(--head) - 32px);overflow-y:auto}
-.hero{padding:38px 28px}
-.nav a{font-size:15px;padding:8px 14px}}
+ .layout{grid-template-columns:296px 1fr;align-items:start}
+ .rail{position:sticky;top:calc(var(--head) + 16px);max-height:calc(100vh - var(--head) - 32px);overflow-y:auto}
+ .hero{padding:38px 28px}
+ .list{grid-template-columns:repeat(3,1fr)}
+ .list.rows{grid-template-columns:1fr}
+}
 @media(min-width:1280px){.list{grid-template-columns:repeat(4,1fr)}.list.rows{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
+
 <svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
 <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.7-3.7"/></symbol>
 <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
@@ -287,6 +308,7 @@ main{padding:26px 20px 48px}
 <symbol id="i-rows" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
 <symbol id="i-slid" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></symbol>
 <symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M4 20h16"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 007 0l2-2a5 5 0 00-7-7l-1 1"/><path d="M14 11a5 5 0 00-7 0l-2 2a5 5 0 007 7l1-1"/></symbol>
 <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></symbol>
 <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
 <symbol id="i-undo" viewBox="0 0 24 24"><path d="M4 9h11a5 5 0 010 10h-6M4 9l4-4M4 9l4 4"/></symbol>
@@ -294,8 +316,6 @@ main{padding:26px 20px 48px}
 <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
 <symbol id="i-mark" viewBox="0 0 24 24"><path d="M6 4h12v17l-6-4-6 4z"/></symbol>
 <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4l10-10-4-4L4 16z"/><path d="M14 6l4 4"/></symbol>
-<symbol id="i-save" viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v6h8V4M8 20v-6h8v6"/></symbol>
-<symbol id="i-sync" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0113.7-5.7M20 12a8 8 0 01-13.7 5.7"/><path d="M18 3v4h-4M6 21v-4h4"/></symbol>
 <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.6M12 19.4V22M2 12h2.6M19.4 12H22M4.9 4.9l1.9 1.9M17.2 17.2l1.9 1.9M19.1 4.9l-1.9 1.9M6.8 17.2l-1.9 1.9"/></symbol>
 <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 019.5 4a8.5 8.5 0 1010.5 10.5z"/></symbol>
 </defs></svg>
@@ -303,29 +323,34 @@ main{padding:26px 20px 48px}
 <a class="skip" href="#main">Перейти к содержимому</a>
 
 <header class="top">
- <nav class="nav" aria-label="Разделы"><a href="#hero">Поиск</a><a href="#catalog">Каталог</a><a href="#watch">Посмотрим</a><a href="#dash">Панель</a></nav>
+ <nav class="nav" aria-label="Разделы">
+  <a href="#catalog">Каталог</a><a href="#watch">Посмотрим</a><a href="#dash">Панель</a>
+ </nav>
  <span class="spacer"></span>
- <span class="live" id="livebadge"><i></i><span id="livetext">сохранено</span></span>
- <button class="ib" id="syncbtn" type="button" aria-label="Синхронизация списка"><svg class="ic"><use href="#i-sync"/></svg></button>
- <a class="pill" href="#watch"><svg class="ic"><use href="#i-mark"/></svg><b id="topcount">0</b><span class="sr">фильмов в списке</span></a>
- <button class="ib" id="theme" type="button" aria-pressed="false" aria-label="Включить тёмную тему"><svg class="ic"><use href="#i-moon"/></svg></button>
+ <a class="pill" href="#watch"><svg class="ic"><use href="#i-mark"/></svg><b id="pillCount">0</b><span class="sr">фильмов в списке</span></a>
+ <button class="ib" id="themeBtn" type="button" aria-pressed="false" aria-label="Включить тёмную тему"><svg class="ic"><use href="#i-moon"/></svg></button>
 </header>
 
 <main id="main">
+
 <section class="hero" id="hero">
  <span class="bulbs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
- <p class="eyebrow">Семейный киноклуб</p>
+ <p class="eyebrow">Семейный киноклуб · 100 фильмов</p>
  <h1>Диванный зал</h1>
- <p class="sub">Что смотрим сегодня вечером? Поиск по названию, режиссёру, актёру, жанру, стране и году. Список «Посмотрим» сохраняется сразу и переносится на другое устройство по ссылке.</p>
- <form class="search" id="form" role="search" novalidate>
+ <p class="lede">Что смотрим сегодня вечером? Поиск по названию, режиссёру, актёру, жанру, стране и году. Понимает опечатки и работает без интернета.</p>
+
+ <form class="search" id="searchForm" role="search" novalidate>
   <label class="sr" for="q">Название фильма, режиссёр или актёр</label>
-  <div class="sbox"><svg class="ic"><use href="#i-search"/></svg>
+  <div class="sbox">
+   <svg class="ic"><use href="#i-search"/></svg>
    <input type="search" id="q" placeholder="нолан, интерстелар, 1994, комедия, гайдай…" autocomplete="off" aria-describedby="qh">
-   <button class="btn acc" type="submit">Найти</button></div>
+   <button class="btn acc" type="submit">Найти</button>
+  </div>
   <ul class="sug" id="sug" hidden></ul>
-  <p class="hint" id="qh">Пустой запрос показывает весь каталог. Escape закрывает подсказки.</p>
+  <p class="hint" id="qh">Пустой запрос показывает все 100 фильмов. Escape закрывает подсказки.</p>
  </form>
- <div class="presets" id="quick" role="group" aria-label="Быстрые запросы">
+
+ <div class="quick" id="quick">
   <button class="chip" type="button" data-q="нолан">Нолан</button>
   <button class="chip" type="button" data-q="миядзаки">Миядзаки</button>
   <button class="chip" type="button" data-q="тарантино">Тарантино</button>
@@ -335,1225 +360,1558 @@ main{padding:26px 20px 48px}
   <button class="chip" type="button" data-q="япония">Япония</button>
   <button class="chip" type="button" data-q="ссср">СССР</button>
  </div>
+
  <div class="strip">
-  <span><b id="hfound">0</b> найдено</span><span><b id="htotal">0</b> в каталоге</span><span><b id="hms">0</b> мс</span>
+  <span><b id="statFound">0</b> найдено</span>
+  <span><b id="statTotal">0</b> в каталоге</span>
+  <span><b id="statMs">0</b> мс</span>
+  <span class="live">всё работает офлайн</span>
  </div>
 </section>
 
 <section class="panel" id="catalog">
- <div class="head"><h2>Каталог</h2><span class="badge"><span id="count">0</span> карточек</span></div>
- <p class="status" id="status" role="status" aria-live="polite">Каталог готов.</p>
- <div class="notice" id="notice" hidden><svg class="ic ic-l"><use href="#i-info"/></svg><p id="noticetext"></p></div>
+ <div class="head"><h2>Каталог</h2><span class="badge"><span id="resultCount">0</span> карточек</span></div>
+ <p class="status" id="statusText" role="status" aria-live="polite">Каталог готов.</p>
+ <div class="notice" id="notice" hidden>
+  <svg class="ic ic-l"><use href="#i-info"/></svg>
+  <p id="noticeText"></p>
+  <button class="btn ghost sm" type="button" id="noticeBtn">Показать все</button>
+ </div>
+
  <div class="layout">
   <aside class="rail" aria-label="Настройка выдачи">
    <div class="rhead"><svg class="ic"><use href="#i-slid"/></svg><h3>Настройка выдачи</h3></div>
-   <div class="ctrl"><span class="lbl">Готовые подборки</span>
-    <div class="views" id="presets" role="group" aria-label="Подборки">
+
+   <div class="ctrl">
+    <span class="lbl">Готовые подборки</span>
+    <div class="views" id="presets">
      <button class="vbtn" type="button" data-view="family">Вечер с семьёй</button>
      <button class="vbtn" type="button" data-view="short">До 100 минут</button>
      <button class="vbtn" type="button" data-view="ussr">Классика СССР</button>
      <button class="vbtn" type="button" data-view="top">Топ рейтинга</button>
-    </div></div>
-   <div class="ctrl"><label for="viewname">Сохранить текущий вид</label>
-    <div class="saverow"><input type="text" id="viewname" placeholder="Например: пятница" autocomplete="off">
-     <button class="btn ghost sm" type="button" id="saveview" aria-label="Сохранить вид"><svg class="ic"><use href="#i-save"/></svg></button></div>
-    <p class="err" id="viewerr" role="alert"></p><div class="saved" id="savedviews"></div></div>
-   <div class="ctrl"><span class="lbl" id="gl">Жанры</span><div class="chips" id="genres" role="group" aria-labelledby="gl"></div></div>
-   <div class="ctrl"><label for="y1">Год от <b class="num" id="y1v">1920</b></label><input type="range" id="y1" min="1920" max="2026" step="1" value="1920"></div>
-   <div class="ctrl"><label for="y2">Год до <b class="num" id="y2v">2026</b></label><input type="range" id="y2" min="1920" max="2026" step="1" value="2026"></div>
-   <div class="ctrl"><label for="rt">Рейтинг не ниже <b class="num" id="rtv">0.0</b></label><input type="range" id="rt" min="0" max="9.5" step="0.1" value="0"></div>
-   <div class="ctrl"><label for="dur">Длительность до <b class="num" id="durv">300</b> мин</label><input type="range" id="dur" min="10" max="300" step="5" value="300"></div>
-   <div class="ctrl"><label for="country">Страна</label><select id="country"><option value="Все">Все страны</option></select></div>
-   <label class="sw" for="only"><input type="checkbox" id="only"><span class="track" aria-hidden="true"><span class="dot"></span></span><span>Только «Посмотрим»</span></label>
-   <div class="ract">
-    <button class="btn ghost sm" type="button" id="reset">Сбросить всё</button>
-    <button class="btn magic sm" type="button" id="lucky"><svg class="ic"><use href="#i-dice"/></svg><span>Мне повезёт</span></button>
-    <button class="btn acc sm" type="button" id="addfilm"><svg class="ic"><use href="#i-plus"/></svg><span>Свой фильм</span></button>
-    <button class="btn ghost sm" type="button" id="exp"><svg class="ic"><use href="#i-dl"/></svg><span>Скачать список</span></button>
-   </div>
-  </aside>
-  <div>
-   <div class="bar">
-    <div class="ctrl" style="flex:1 1 210px"><label for="sort">Сортировка</label>
-     <select id="sort"><option value="rel">По совпадению</option><option value="rating">Рейтинг: высокий</option>
-      <option value="new">Год: новые</option><option value="old">Год: старые</option>
-      <option value="az">Название А → Я</option><option value="short">Короткие сначала</option></select></div>
-    <div class="vtoggle" role="group" aria-label="Вид выдачи">
-     <button class="ib sm on" type="button" id="vgrid" aria-pressed="true" aria-label="Плитка"><svg class="ic"><use href="#i-grid"/></svg></button>
-     <button class="ib sm" type="button" id="vrows" aria-pressed="false" aria-label="Список"><svg class="ic"><use href="#i-rows"/></svg></button>
     </div>
    </div>
-   <ul class="list" id="list"></ul>
+
+   <div class="ctrl"><span class="lbl" id="gl">Жанры</span><div class="chips" id="genreChips" role="group" aria-labelledby="gl"></div></div>
+
+   <div class="ctrl"><label for="yearFrom">Год от <b class="num" id="yearFromVal">1950</b></label><input type="range" id="yearFrom" min="1950" max="2026" step="1" value="1950"></div>
+   <div class="ctrl"><label for="yearTo">Год до <b class="num" id="yearToVal">2026</b></label><input type="range" id="yearTo" min="1950" max="2026" step="1" value="2026"></div>
+   <div class="ctrl"><label for="ratingMin">Рейтинг не ниже <b class="num" id="ratingMinVal">0.0</b></label><input type="range" id="ratingMin" min="0" max="9.5" step="0.1" value="0"></div>
+   <div class="ctrl"><label for="durMax">Длительность до <b class="num" id="durMaxVal">250</b> мин</label><input type="range" id="durMax" min="60" max="250" step="5" value="250"></div>
+   <div class="ctrl"><label for="countrySelect">Страна</label><select id="countrySelect"><option value="Все">Все страны</option></select></div>
+
+   <label class="sw" for="onlySaved"><input type="checkbox" id="onlySaved"><span class="track" aria-hidden="true"><span class="dot"></span></span><span>Только «Посмотрим»</span></label>
+
+   <div class="ract">
+    <button class="btn ghost sm" type="button" id="resetBtn">Сбросить всё</button>
+    <button class="btn magic sm" type="button" id="randomBtn"><svg class="ic"><use href="#i-dice"/></svg><span>Мне повезёт</span></button>
+    <button class="btn acc sm" type="button" id="addBtn"><svg class="ic"><use href="#i-plus"/></svg><span>Свой фильм</span></button>
+    <button class="btn ghost sm" type="button" id="restoreBtn">Вернуть 100 фильмов</button>
+   </div>
+  </aside>
+
+  <div>
+   <div class="bar">
+    <div class="ctrl" style="flex:1 1 210px">
+     <label for="sortSelect">Сортировка</label>
+     <select id="sortSelect">
+      <option value="match">По совпадению</option>
+      <option value="rating">Рейтинг: высокий</option>
+      <option value="new">Год: новые</option>
+      <option value="old">Год: старые</option>
+      <option value="az">Название А → Я</option>
+      <option value="short">Короткие сначала</option>
+     </select>
+    </div>
+    <div class="vtoggle">
+     <button class="ib sm on" type="button" id="gridBtn" aria-pressed="true" aria-label="Плитка"><svg class="ic"><use href="#i-grid"/></svg></button>
+     <button class="ib sm" type="button" id="rowsBtn" aria-pressed="false" aria-label="Список"><svg class="ic"><use href="#i-rows"/></svg></button>
+    </div>
+   </div>
+   <ul class="list" id="resultList"></ul>
   </div>
  </div>
 </section>
 
 <section class="panel" id="watch">
- <div class="head"><h2>Посмотрим</h2><span class="badge acc"><span id="wcount">0</span> в списке</span><span class="badge" id="whours">0 ч</span></div>
- <p class="hint">Список сохраняется автоматически и обновляется во всех открытых вкладках. Кнопка синхронизации в шапке даёт ссылку для другого устройства.</p>
- <p class="sr" id="live" role="status" aria-live="polite"></p>
- <div class="bar" role="group" aria-label="Действия со списком">
-  <button class="btn ghost sm" type="button" id="selall">Выбрать все</button>
-  <button class="btn danger sm" type="button" id="delSel" disabled><svg class="ic"><use href="#i-trash"/></svg><span>Удалить выбранные</span></button>
-  <button class="btn ghost sm" type="button" id="clear">Очистить</button>
-  <span class="selinfo" id="selinfo"></span>
+ <div class="head"><h2>Посмотрим</h2><span class="badge acc"><span id="watchCount">0</span> в списке</span><span class="badge" id="watchTime">0 ч</span></div>
+ <p class="hint">Список сохраняется в браузере автоматически. Кнопка «Ссылка на список» перенесёт его на другое устройство. Карточки можно перетаскивать мышью.</p>
+ <p class="sr" id="liveRegion" role="status" aria-live="polite"></p>
+ <div class="bar">
+  <button class="btn ghost sm" type="button" id="selectAllBtn">Выбрать все</button>
+  <button class="btn danger sm" type="button" id="deletePickedBtn" disabled><svg class="ic"><use href="#i-trash"/></svg><span>Удалить выбранные</span></button>
+  <button class="btn ghost sm" type="button" id="clearBtn">Очистить</button>
+  <button class="btn ghost sm" type="button" id="exportBtn"><svg class="ic"><use href="#i-dl"/></svg><span>Скачать JSON</span></button>
+  <button class="btn ghost sm" type="button" id="linkBtn"><svg class="ic"><use href="#i-link"/></svg><span>Ссылка на список</span></button>
+  <span class="selinfo" id="pickedInfo"></span>
  </div>
- <ul class="list" id="list2"></ul>
+ <ul class="list" id="watchList"></ul>
 </section>
 
 <section class="panel" id="dash">
  <div class="head"><h2>Панель</h2><span class="badge">считается на лету</span></div>
  <div class="stats">
-  <article class="stat" data-hue="0"><p class="sl">Найдено сейчас</p><p class="sv" id="st1">0</p><p class="sn">после фильтров</p></article>
-  <article class="stat" data-hue="1"><p class="sl">В «Посмотрим»</p><p class="sv" id="st2">0</p><p class="sn">фильмов отобрано</p></article>
-  <article class="stat" data-hue="3"><p class="sl">Часов на просмотр</p><p class="sv" id="st3">0</p><p class="sn">весь список целиком</p></article>
-  <article class="stat" data-hue="4"><p class="sl">Средний рейтинг</p><p class="sv" id="st4">—</p><p class="sn">по текущей выдаче</p></article>
+  <article class="stat" data-hue="0"><p class="sl">Найдено сейчас</p><p class="sv" id="tileFound">0</p><p class="sn">после фильтров</p></article>
+  <article class="stat" data-hue="1"><p class="sl">В «Посмотрим»</p><p class="sv" id="tileSaved">0</p><p class="sn">фильмов отобрано</p></article>
+  <article class="stat" data-hue="3"><p class="sl">Часов на просмотр</p><p class="sv" id="tileHours">0</p><p class="sn">весь список целиком</p></article>
+  <article class="stat" data-hue="4"><p class="sl">Средний рейтинг</p><p class="sv" id="tileRating">—</p><p class="sn">по текущей выдаче</p></article>
  </div>
  <div class="charts">
-  <div class="cbox"><div class="chead"><svg class="ic"><use href="#i-chart"/></svg><h3 id="gn">Жанры выдачи</h3></div><div class="chart" id="chart1" role="img" aria-labelledby="gn"></div></div>
-  <div class="cbox"><div class="chead"><svg class="ic"><use href="#i-clock"/></svg><h3 id="dn">Фильмы по десятилетиям</h3></div><div class="chart" id="chart2" role="img" aria-labelledby="dn"></div></div>
+  <div class="cbox"><div class="chead"><svg class="ic"><use href="#i-chart"/></svg><h3 id="gn">Жанры выдачи</h3></div><div class="chart" id="genreChart" role="img" aria-labelledby="gn"></div></div>
+  <div class="cbox"><div class="chead"><svg class="ic"><use href="#i-clock"/></svg><h3 id="dn">Фильмы по десятилетиям</h3></div><div class="chart" id="decadeChart" role="img" aria-labelledby="dn"></div></div>
  </div>
 </section>
+
 </main>
 
-<footer class="foot"><p>Диванный зал — учебный проект. Каталог собран вручную, рейтинги приближённые.</p><p><span id="year">2026</span> · Учебная работа</p></footer>
+<footer class="foot">
+ <p>Диванный зал — учебный проект. Каталог из 100 фильмов собран вручную, рейтинги приближённые.</p>
+ <p><span id="yearNow">2026</span> · Учебная работа</p>
+</footer>
 
 <div class="scrim" id="scrim" hidden></div>
-<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dtitle" hidden>
- <div class="dhead"><h2 id="dtitle">О фильме</h2><button class="ib" type="button" id="dclose" aria-label="Закрыть"><svg class="ic"><use href="#i-x"/></svg></button></div>
- <div class="dbody" id="dbody"></div><div class="dacts" id="dacts"></div>
+
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
+ <div class="dhead"><h2 id="drawerTitle">О фильме</h2><button class="ib" type="button" id="drawerClose" aria-label="Закрыть"><svg class="ic"><use href="#i-x"/></svg></button></div>
+ <div class="dbody" id="drawerBody"></div>
+ <div class="dacts" id="drawerActions"></div>
 </aside>
 
-<div class="modal" id="syncmodal" role="dialog" aria-modal="true" aria-labelledby="stitle" hidden>
- <div class="mhead"><h2 id="stitle">Синхронизация списка</h2><button class="ib" type="button" id="sclose" aria-label="Закрыть"><svg class="ic"><use href="#i-x"/></svg></button></div>
- <div class="mbody">
-  <div class="ctrl wide"><label for="synclink">Ссылка на текущий список — откройте её на другом устройстве</label>
-   <textarea id="synclink" readonly></textarea></div>
-  <div class="ctrl wide"><label for="synccode">Код списка — вставьте код с другого устройства и нажмите «Принять»</label>
-   <textarea id="synccode" placeholder="Вставьте код сюда"></textarea>
-   <p class="err" id="syncerr" role="alert"></p></div>
- </div>
- <div class="macts">
-  <button class="btn acc" type="button" id="copylink">Скопировать ссылку</button>
-  <button class="btn ghost" type="button" id="copycode">Скопировать код</button>
-  <button class="btn magic" type="button" id="applycode">Принять код</button>
- </div>
-</div>
-
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mtitle" hidden>
- <div class="mhead"><h2 id="mtitle">Свой фильм</h2><button class="ib" type="button" id="mclose" aria-label="Закрыть форму"><svg class="ic"><use href="#i-x"/></svg></button></div>
- <form id="filmform" novalidate>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+ <div class="mhead"><h2 id="modalTitle">Свой фильм</h2><button class="ib" type="button" id="modalClose" aria-label="Закрыть форму"><svg class="ic"><use href="#i-x"/></svg></button></div>
+ <form id="filmForm" novalidate>
   <div class="mbody">
-   <div class="ctrl wide"><label for="f-title">Название</label><input type="text" id="f-title" autocomplete="off"><p class="err" id="e-title" role="alert"></p></div>
-   <div class="ctrl"><label for="f-year">Год</label><input type="number" id="f-year" min="1888" max="2030" step="1"><p class="err" id="e-year" role="alert"></p></div>
-   <div class="ctrl"><label for="f-min">Длительность, мин</label><input type="number" id="f-min" min="1" max="600" step="1"><p class="err" id="e-min" role="alert"></p></div>
-   <div class="ctrl wide"><label for="f-genres">Жанры через запятую</label><input type="text" id="f-genres" placeholder="Драма, Комедия" autocomplete="off"><p class="err" id="e-genres" role="alert"></p></div>
-   <div class="ctrl"><label for="f-country">Страна</label><input type="text" id="f-country" autocomplete="off"></div>
-   <div class="ctrl"><label for="f-rating">Рейтинг 0–10</label><input type="number" id="f-rating" min="0" max="10" step="0.1"><p class="err" id="e-rating" role="alert"></p></div>
-   <div class="ctrl wide"><label for="f-director">Режиссёр</label><input type="text" id="f-director" autocomplete="off"></div>
-   <div class="ctrl wide"><label for="f-cast">Актёры через запятую</label><input type="text" id="f-cast" autocomplete="off"></div>
+   <div class="ctrl wide"><label for="fTitle">Название</label><input type="text" id="fTitle" autocomplete="off"><p class="err" id="eTitle"></p></div>
+   <div class="ctrl"><label for="fYear">Год</label><input type="number" id="fYear" min="1888" max="2030" step="1"><p class="err" id="eYear"></p></div>
+   <div class="ctrl"><label for="fMin">Длительность, мин</label><input type="number" id="fMin" min="1" max="600" step="1"><p class="err" id="eMin"></p></div>
+   <div class="ctrl wide"><label for="fGenres">Жанры через запятую</label><input type="text" id="fGenres" placeholder="Драма, Комедия" autocomplete="off"><p class="err" id="eGenres"></p></div>
+   <div class="ctrl"><label for="fCountry">Страна</label><input type="text" id="fCountry" autocomplete="off"></div>
+   <div class="ctrl"><label for="fRating">Рейтинг 0–10</label><input type="number" id="fRating" min="0" max="10" step="0.1"><p class="err" id="eRating"></p></div>
+   <div class="ctrl wide"><label for="fDirector">Режиссёр</label><input type="text" id="fDirector" autocomplete="off"></div>
+   <div class="ctrl wide"><label for="fCast">Актёры через запятую</label><input type="text" id="fCast" autocomplete="off"></div>
   </div>
-  <div class="macts"><button class="btn acc" type="submit">Сохранить</button><button class="btn ghost" type="button" id="mcancel">Отмена</button></div>
+  <div class="macts"><button class="btn acc" type="submit">Сохранить</button><button class="btn ghost" type="button" id="modalCancel">Отмена</button></div>
  </form>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden>
- <svg class="ic"><use href="#i-info"/></svg><p id="toasttext"></p>
- <button class="btn ghost sm" type="button" id="undo" hidden><svg class="ic"><use href="#i-undo"/></svg><span>Вернуть</span></button>
- <button class="ib sm" type="button" id="tclose" aria-label="Скрыть"><svg class="ic"><use href="#i-x"/></svg></button>
+ <svg class="ic"><use href="#i-info"/></svg><p id="toastText"></p>
+ <button class="btn ghost sm" type="button" id="undoBtn" hidden><svg class="ic"><use href="#i-undo"/></svg><span>Вернуть</span></button>
+ <button class="ib sm" type="button" id="toastClose" aria-label="Скрыть"><svg class="ic"><use href="#i-x"/></svg></button>
 </div>
 
 <script>
 "use strict";
-var ROWS=[
+
+/* ---------- Каталог: 100 фильмов ----------
+   Строка: название, год, жанры, страна, режиссёр, актёры, минуты, рейтинг */
+const DATA = [
+["Интерстеллар",2014,"Фантастика,Драма","США","Кристофер Нолан","Мэттью Макконахи,Энн Хэтэуэй",169,8.7],
+["Начало",2010,"Фантастика,Боевик","США","Кристофер Нолан","Леонардо ДиКаприо",148,8.7],
+["Тёмный рыцарь",2008,"Боевик,Триллер","США","Кристофер Нолан","Кристиан Бэйл,Хит Леджер",152,8.5],
+["Престиж",2006,"Триллер,Драма","США","Кристофер Нолан","Хью Джекман,Кристиан Бэйл",130,8.3],
+["Оппенгеймер",2023,"Драма,История","США","Кристофер Нолан","Киллиан Мёрфи",180,8.1],
+["Помни",2000,"Триллер,Детектив","США","Кристофер Нолан","Гай Пирс",113,8.0],
+["Дюнкерк",2017,"Военный,Драма","Великобритания","Кристофер Нолан","Фионн Уайтхед",106,7.4],
 ["Побег из Шоушенка",1994,"Драма","США","Фрэнк Дарабонт","Тим Роббинс,Морган Фримен",142,9.1],
 ["Зелёная миля",1999,"Драма,Фэнтези","США","Фрэнк Дарабонт","Том Хэнкс",189,9.1],
 ["Форрест Гамп",1994,"Драма,Мелодрама","США","Роберт Земекис","Том Хэнкс",142,8.9],
 ["Список Шиндлера",1993,"Драма,История","США","Стивен Спилберг","Лиам Нисон",195,8.8],
-["Крёстный отец",1972,"Драма,Криминал","США","Фрэнсис Форд Коппола","Марлон Брандо",175,8.7],
+["Крёстный отец",1972,"Драма,Криминал","США","Фрэнсис Форд Коппола","Марлон Брандо,Аль Пачино",175,8.7],
 ["Крёстный отец 2",1974,"Драма,Криминал","США","Фрэнсис Форд Коппола","Аль Пачино",202,8.6],
 ["12 разгневанных мужчин",1957,"Драма,Детектив","США","Сидни Люмет","Генри Фонда",96,8.5],
 ["Пролетая над гнездом кукушки",1975,"Драма","США","Милош Форман","Джек Николсон",133,8.5],
 ["Хорошие парни",1990,"Драма,Криминал","США","Мартин Скорсезе","Роберт Де Ниро",145,8.1],
 ["Молчание ягнят",1991,"Триллер,Детектив","США","Джонатан Демми","Джоди Фостер",118,8.3],
 ["Семь",1995,"Триллер,Детектив","США","Дэвид Финчер","Брэд Питт",127,8.3],
-["Бойцовский клуб",1999,"Триллер,Драма","США","Дэвид Финчер","Брэд Питт",139,8.6],
-["Американская история Икс",1998,"Драма","США","Тони Кэй","Эдвард Нортон",119,8.3],
+["Бойцовский клуб",1999,"Триллер,Драма","США","Дэвид Финчер","Брэд Питт,Эдвард Нортон",139,8.6],
+["Исчезнувшая",2014,"Триллер,Детектив","США","Дэвид Финчер","Бен Аффлек",149,7.9],
+["Социальная сеть",2010,"Драма,Биография","США","Дэвид Финчер","Джесси Айзенберг",120,7.6],
 ["Реквием по мечте",2000,"Драма","США","Даррен Аронофски","Дженнифер Коннелли",102,8.0],
 ["Пианист",2002,"Драма,История","Франция","Роман Полански","Эдриен Броуди",150,8.5],
 ["Общество мёртвых поэтов",1989,"Драма","США","Питер Уир","Робин Уильямс",128,8.2],
 ["Умница Уилл Хантинг",1997,"Драма","США","Гас Ван Сент","Мэтт Дэймон",126,8.1],
-["Красота по-американски",1999,"Драма","США","Сэм Мендес","Кевин Спейси",122,8.0],
 ["Игры разума",2001,"Драма,Биография","США","Рон Ховард","Расселл Кроу",135,8.4],
 ["В погоне за счастьем",2006,"Драма,Биография","США","Габриэле Муччино","Уилл Смит",117,8.3],
 ["Достучаться до небес",1997,"Драма,Комедия","Германия","Томас Ян","Тиль Швайгер",87,8.6],
 ["Жизнь прекрасна",1997,"Драма,Комедия","Италия","Роберто Бениньи","Роберто Бениньи",116,8.2],
-["Хатико",2009,"Драма,Семейный","США","Лассе Халльстрём","Ричард Гир",93,8.4],
 ["Зелёная книга",2018,"Драма,Комедия","США","Питер Фаррелли","Вигго Мортенсен",130,8.4],
 ["1+1",2011,"Комедия,Драма","Франция","Оливье Накаш","Омар Си",112,8.8],
-["Интерстеллар",2014,"Фантастика,Драма","США","Кристофер Нолан","Мэттью Макконахи",169,8.7],
-["Начало",2010,"Фантастика,Боевик","США","Кристофер Нолан","Леонардо ДиКаприо",148,8.7],
 ["Матрица",1999,"Фантастика,Боевик","США","Лана Вачовски","Киану Ривз",136,8.5],
 ["Терминатор 2",1991,"Фантастика,Боевик","США","Джеймс Кэмерон","Арнольд Шварценеггер",137,8.4],
 ["Чужой",1979,"Фантастика,Ужасы","США","Ридли Скотт","Сигурни Уивер",117,8.1],
 ["Чужие",1986,"Фантастика,Боевик","США","Джеймс Кэмерон","Сигурни Уивер",137,8.0],
-["Бегущий по лезвию",1982,"Фантастика,Триллер","США","Ридли Скотт","Харрисон Форд",117,7.8],
 ["Бегущий по лезвию 2049",2017,"Фантастика,Триллер","США","Дени Вильнёв","Райан Гослинг",164,7.8],
 ["Прибытие",2016,"Фантастика,Драма","США","Дени Вильнёв","Эми Адамс",116,7.6],
 ["Дюна",2021,"Фантастика,Приключения","США","Дени Вильнёв","Тимоти Шаламе",155,7.7],
-["Дюна: Часть вторая",2024,"Фантастика,Приключения","США","Дени Вильнёв","Тимоти Шаламе",166,8.2],
+["Дюна: Часть вторая",2024,"Фантастика,Приключения","США","Дени Вильнёв","Тимоти Шаламе,Зендея",166,8.2],
 ["Марсианин",2015,"Фантастика,Приключения","США","Ридли Скотт","Мэтт Дэймон",144,7.8],
+["Гладиатор",2000,"Боевик,Драма","США","Ридли Скотт","Расселл Кроу",155,8.6],
 ["Гравитация",2013,"Фантастика,Триллер","США","Альфонсо Куарон","Сандра Буллок",91,7.4],
 ["2001 год: Космическая одиссея",1968,"Фантастика,Приключения","США","Стэнли Кубрик","Кир Дулли",149,7.9],
-["Контакт",1997,"Фантастика,Драма","США","Роберт Земекис","Джоди Фостер",150,7.9],
-["Прометей",2012,"Фантастика,Ужасы","США","Ридли Скотт","Нуми Рапас",124,7.0],
-["Луна 2112",2009,"Фантастика,Драма","Великобритания","Дункан Джонс","Сэм Рокуэлл",97,7.6],
-["Пекло",2007,"Фантастика,Триллер","Великобритания","Дэнни Бойл","Киллиан Мёрфи",107,7.3],
-["Район номер 9",2009,"Фантастика,Боевик","ЮАР","Нил Бломкамп","Шарлто Копли",112,7.8],
-["Грань будущего",2014,"Фантастика,Боевик","США","Даг Лайман","Том Круз",113,7.9],
-["Пятый элемент",1997,"Фантастика,Боевик","Франция","Люк Бессон","Брюс Уиллис",126,8.1],
+["Сияние",1980,"Ужасы,Драма","США","Стэнли Кубрик","Джек Николсон",146,7.9],
 ["Назад в будущее",1985,"Фантастика,Комедия","США","Роберт Земекис","Майкл Джей Фокс",116,8.6],
-["Назад в будущее 2",1989,"Фантастика,Комедия","США","Роберт Земекис","Майкл Джей Фокс",108,8.2],
-["Назад в будущее 3",1990,"Фантастика,Приключения","США","Роберт Земекис","Майкл Джей Фокс",118,8.0],
 ["Парк юрского периода",1993,"Фантастика,Приключения","США","Стивен Спилберг","Сэм Нилл",127,8.1],
-["Тёмный рыцарь",2008,"Боевик,Триллер","США","Кристофер Нолан","Кристиан Бэйл",152,8.5],
-["Бэтмен: Начало",2005,"Боевик,Триллер","США","Кристофер Нолан","Кристиан Бэйл",140,7.9],
-["Гладиатор",2000,"Боевик,Драма","США","Ридли Скотт","Расселл Кроу",155,8.6],
-["Храброе сердце",1995,"Боевик,История","США","Мэл Гибсон","Мэл Гибсон",178,8.2],
-["Властелин колец: Братство кольца",2001,"Фэнтези,Приключения","Новая Зеландия","Питер Джексон","Элайджа Вуд",178,8.6],
-["Властелин колец: Две крепости",2002,"Фэнтези,Приключения","Новая Зеландия","Питер Джексон","Элайджа Вуд",179,8.5],
-["Властелин колец: Возвращение короля",2003,"Фэнтези,Приключения","Новая Зеландия","Питер Джексон","Элайджа Вуд",201,8.6],
-["Хоббит: Нежданное путешествие",2012,"Фэнтези,Приключения","Новая Зеландия","Питер Джексон","Мартин Фримен",169,8.0],
-["Пираты Карибского моря",2003,"Фэнтези,Приключения","США","Гор Вербински","Джонни Депп",143,8.3],
 ["Индиана Джонс: В поисках ковчега",1981,"Приключения,Боевик","США","Стивен Спилберг","Харрисон Форд",115,8.0],
-["Индиана Джонс и последний крестовый поход",1989,"Приключения,Боевик","США","Стивен Спилберг","Харрисон Форд",127,8.1],
-["Крепкий орешек",1988,"Боевик,Триллер","США","Джон Мактирнан","Брюс Уиллис",132,8.0],
-["Миссия невыполнима: Последствия",2018,"Боевик,Триллер","США","Кристофер Маккуорри","Том Круз",147,7.8],
-["Безумный Макс: Дорога ярости",2015,"Боевик,Фантастика","Австралия","Джордж Миллер","Том Харди",120,7.9],
-["Джон Уик",2014,"Боевик,Триллер","США","Чад Стахелски","Киану Ривз",101,7.5],
-["Убить Билла",2003,"Боевик,Триллер","США","Квентин Тарантино","Ума Турман",111,7.9],
-["Джанго освобождённый",2012,"Драма,Вестерн","США","Квентин Тарантино","Джейми Фокс",165,8.3],
-["Омерзительная восьмёрка",2015,"Триллер,Вестерн","США","Квентин Тарантино","Сэмюэл Джексон",168,7.9],
-["Криминальное чтиво",1994,"Криминал,Драма","США","Квентин Тарантино","Джон Траволта",154,8.6],
-["Бешеные псы",1992,"Криминал,Триллер","США","Квентин Тарантино","Харви Кейтель",99,7.9],
+["Спасти рядового Райана",1998,"Военный,Драма","США","Стивен Спилберг","Том Хэнкс",169,8.3],
+["Поймай меня, если сможешь",2002,"Драма,Криминал","США","Стивен Спилберг","Леонардо ДиКаприо",141,8.3],
 ["Отступники",2006,"Триллер,Криминал","США","Мартин Скорсезе","Леонардо ДиКаприо",151,8.5],
 ["Остров проклятых",2010,"Триллер,Детектив","США","Мартин Скорсезе","Леонардо ДиКаприо",138,8.5],
 ["Волк с Уолл-стрит",2013,"Драма,Криминал","США","Мартин Скорсезе","Леонардо ДиКаприо",180,8.0],
-["Схватка",1995,"Триллер,Криминал","США","Майкл Манн","Аль Пачино",170,8.0],
+["Таксист",1976,"Драма,Криминал","США","Мартин Скорсезе","Роберт Де Ниро",114,7.9],
 ["Большой куш",2000,"Криминал,Комедия","Великобритания","Гай Ричи","Брэд Питт",104,8.5],
 ["Карты, деньги, два ствола",1998,"Криминал,Комедия","Великобритания","Гай Ричи","Джейсон Флеминг",107,8.2],
 ["Джентльмены",2019,"Криминал,Комедия","Великобритания","Гай Ричи","Мэттью Макконахи",113,8.5],
-["Залечь на дно в Брюгге",2008,"Драма,Комедия","Великобритания","Мартин Макдонах","Колин Фаррелл",107,7.9],
-["Три билборда",2017,"Драма,Криминал","США","Мартин Макдонах","Фрэнсис Макдорманд",115,8.1],
-["Фарго",1996,"Триллер,Криминал","США","Джоэл Коэн","Фрэнсис Макдорманд",98,7.9],
-["Старикам тут не место",2007,"Триллер,Криминал","США","Джоэл Коэн","Хавьер Бардем",122,7.8],
-["Большой Лебовски",1998,"Комедия,Криминал","США","Джоэл Коэн","Джефф Бриджес",117,7.8],
-["Подозрительные лица",1995,"Детектив,Триллер","США","Брайан Сингер","Кевин Спейси",106,8.0],
-["Поймай меня, если сможешь",2002,"Драма,Криминал","США","Стивен Спилберг","Леонардо ДиКаприо",141,8.3],
-["Одиннадцать друзей Оушена",2001,"Криминал,Комедия","США","Стивен Содерберг","Джордж Клуни",116,8.0],
-["Казино",1995,"Драма,Криминал","США","Мартин Скорсезе","Роберт Де Ниро",178,8.0],
-["Лицо со шрамом",1983,"Драма,Криминал","США","Брайан Де Пальма","Аль Пачино",170,8.2],
-["Однажды в Америке",1984,"Драма,Криминал","США","Серджо Леоне","Роберт Де Ниро",229,8.3],
-["Хороший, плохой, злой",1966,"Вестерн","Италия","Серджо Леоне","Клинт Иствуд",161,8.5],
-["Однажды на Диком Западе",1968,"Вестерн","Италия","Серджо Леоне","Генри Фонда",165,8.1],
+["Криминальное чтиво",1994,"Криминал,Драма","США","Квентин Тарантино","Джон Траволта",154,8.6],
+["Джанго освобождённый",2012,"Драма,Вестерн","США","Квентин Тарантино","Джейми Фокс",165,8.3],
+["Убить Билла",2003,"Боевик,Триллер","США","Квентин Тарантино","Ума Турман",111,7.9],
+["Властелин колец: Братство кольца",2001,"Фэнтези,Приключения","Новая Зеландия","Питер Джексон","Элайджа Вуд",178,8.6],
+["Властелин колец: Возвращение короля",2003,"Фэнтези,Приключения","Новая Зеландия","Питер Джексон","Элайджа Вуд",201,8.6],
+["Пираты Карибского моря",2003,"Фэнтези,Приключения","США","Гор Вербински","Джонни Депп",143,8.3],
+["Титаник",1997,"Мелодрама,Драма","США","Джеймс Кэмерон","Леонардо ДиКаприо",194,8.4],
+["Аватар",2009,"Фантастика,Приключения","США","Джеймс Кэмерон","Сэм Уортингтон",162,8.0],
 ["Джокер",2019,"Драма,Триллер","США","Тодд Филлипс","Хоакин Феникс",122,8.0],
 ["Паразиты",2019,"Триллер,Драма","Южная Корея","Пон Джун-хо","Сон Кан-хо",131,8.0],
-["Олдбой",2003,"Триллер,Драма","Южная Корея","Пак Чхан-ук","Чхве Мин-сик",120,7.9],
 ["Поезд в Пусан",2016,"Ужасы,Триллер","Южная Корея","Ён Сан-хо","Кон Ю",118,7.6],
-["Драйв",2011,"Драма,Криминал","США","Николас Рефн","Райан Гослинг",100,7.4],
+["Олдбой",2003,"Триллер,Драма","Южная Корея","Пак Чхан-ук","Чхве Мин-сик",120,7.9],
 ["Ла-Ла Ленд",2016,"Мюзикл,Мелодрама","США","Дамьен Шазелл","Райан Гослинг",128,7.9],
 ["Одержимость",2014,"Драма,Музыка","США","Дамьен Шазелл","Майлз Теллер",106,8.3],
-["Оппенгеймер",2023,"Драма,История","США","Кристофер Нолан","Киллиан Мёрфи",180,8.1],
-["Дюнкерк",2017,"Военный,Драма","Великобритания","Кристофер Нолан","Фионн Уайтхед",106,7.4],
-["Престиж",2006,"Триллер,Драма","США","Кристофер Нолан","Хью Джекман",130,8.3],
-["Помни",2000,"Триллер,Детектив","США","Кристофер Нолан","Гай Пирс",113,8.0],
-["Всё везде и сразу",2022,"Фантастика,Комедия","США","Дэниел Кван","Мишель Йео",139,7.5],
-["Форма воды",2017,"Фэнтези,Мелодрама","США","Гильермо дель Торо","Салли Хокинс",123,7.0],
-["Лабиринт фавна",2006,"Фэнтези,Драма","Мексика","Гильермо дель Торо","Ивана Бакеро",118,7.6],
 ["Отель Гранд Будапешт",2014,"Комедия,Приключения","США","Уэс Андерсон","Рэйф Файнс",99,7.9],
 ["Амели",2001,"Мелодрама,Комедия","Франция","Жан-Пьер Жёне","Одри Тоту",122,8.0],
-["Малхолланд Драйв",2001,"Триллер,Детектив","США","Дэвид Линч","Наоми Уоттс",147,7.7],
+["Леон",1994,"Боевик,Драма","Франция","Люк Бессон","Жан Рено",110,8.4],
+["Пятый элемент",1997,"Фантастика,Боевик","Франция","Люк Бессон","Брюс Уиллис",126,8.1],
 ["Вечное сияние чистого разума",2004,"Мелодрама,Фантастика","США","Мишель Гондри","Джим Керри",108,8.1],
-["Она",2013,"Мелодрама,Фантастика","США","Спайк Джонз","Хоакин Феникс",126,7.6],
 ["Шоу Трумана",1998,"Драма,Комедия","США","Питер Уир","Джим Керри",103,8.2],
-["Перед рассветом",1995,"Мелодрама,Драма","США","Ричард Линклейтер","Итан Хоук",101,7.9],
-["Школа рока",2003,"Комедия,Музыка","США","Ричард Линклейтер","Джек Блэк",109,7.4],
-["Дневник памяти",2004,"Мелодрама,Драма","США","Ник Кассаветис","Райан Гослинг",123,8.0],
-["500 дней лета",2009,"Мелодрама,Комедия","США","Марк Уэбб","Джозеф Гордон-Левитт",95,7.5],
-["Полночь в Париже",2011,"Мелодрама,Комедия","США","Вуди Аллен","Оуэн Уилсон",94,7.5],
-["Таксист",1976,"Драма,Криминал","США","Мартин Скорсезе","Роберт Де Ниро",114,7.9],
-["Бешеный бык",1980,"Драма,Спорт","США","Мартин Скорсезе","Роберт Де Ниро",129,7.8],
-["Ирландец",2019,"Драма,Криминал","США","Мартин Скорсезе","Роберт Де Ниро",209,7.6],
 ["Унесённые призраками",2001,"Аниме,Фэнтези","Япония","Хаяо Миядзаки","Руми Хиираги",125,8.5],
 ["Ходячий замок",2004,"Аниме,Фэнтези","Япония","Хаяо Миядзаки","Тиэко Байсё",119,8.3],
 ["Мой сосед Тоторо",1988,"Аниме,Семейный","Япония","Хаяо Миядзаки","Норико Хидака",86,8.2],
 ["Принцесса Мононоке",1997,"Аниме,Фэнтези","Япония","Хаяо Миядзаки","Ёдзи Мацуда",134,8.2],
-["Навсикая из Долины ветров",1984,"Аниме,Фантастика","Япония","Хаяо Миядзаки","Суми Симамото",117,8.0],
-["Ведьмина служба доставки",1989,"Аниме,Семейный","Япония","Хаяо Миядзаки","Минми Такаяма",103,8.0],
-["Ветер крепчает",2013,"Аниме,Драма","Япония","Хаяо Миядзаки","Хидэтоси Нисидзима",126,7.9],
-["Небесный замок Лапута",1986,"Аниме,Приключения","Япония","Хаяо Миядзаки","Кэйко Ёкодзава",125,8.0],
 ["Твоё имя",2016,"Аниме,Мелодрама","Япония","Макото Синкай","Рюноскэ Камики",106,8.3],
-["Дитя погоды",2019,"Аниме,Мелодрама","Япония","Макото Синкай","Котаро Дайго",112,7.9],
 ["Форма голоса",2016,"Аниме,Драма","Япония","Наоко Ямада","Мию Ирино",130,8.1],
 ["Акира",1988,"Аниме,Фантастика","Япония","Кацухиро Отомо","Мицуо Ивата",124,7.7],
-["Призрак в доспехах",1995,"Аниме,Фантастика","Япония","Мамору Осии","Ацуко Танака",83,7.8],
-["Паприка",2006,"Аниме,Фантастика","Япония","Сатоси Кон","Мэгуми Хаясибара",90,7.7],
 ["Тайна Коко",2017,"Мультфильм,Семейный","США","Ли Анкрич","Энтони Гонсалес",105,8.6],
 ["Головоломка",2015,"Мультфильм,Семейный","США","Пит Доктер","Эми Полер",95,8.1],
-["Головоломка 2",2024,"Мультфильм,Семейный","США","Келси Манн","Эми Полер",96,7.6],
 ["ВАЛЛ-И",2008,"Мультфильм,Фантастика","США","Эндрю Стэнтон","Бен Бертт",98,8.3],
-["Вверх",2009,"Мультфильм,Семейный","США","Пит Доктер","Эдвард Аснер",96,8.1],
-["В поисках Немо",2003,"Мультфильм,Семейный","США","Эндрю Стэнтон","Альберт Брукс",100,8.0],
-["Суперсемейка",2004,"Мультфильм,Боевик","США","Брэд Бёрд","Крэйг Нельсон",115,7.9],
-["Рататуй",2007,"Мультфильм,Комедия","США","Брэд Бёрд","Пэттон Освальт",111,8.0],
-["История игрушек",1995,"Мультфильм,Семейный","США","Джон Лассетер","Том Хэнкс",81,8.0],
-["Корпорация монстров",2001,"Мультфильм,Комедия","США","Пит Доктер","Джон Гудман",92,8.0],
-["Душа",2020,"Мультфильм,Драма","США","Пит Доктер","Джейми Фокс",100,8.0],
+["Король Лев",1994,"Мультфильм,Семейный","США","Роджер Аллерс","Мэттью Бродерик",88,8.4],
 ["Человек-паук: Через вселенные",2018,"Мультфильм,Боевик","США","Боб Персичетти","Шамеик Мур",117,8.1],
-["Человек-паук: Паутина вселенных",2023,"Мультфильм,Боевик","США","Жуакин Душ Сантуш","Шамеик Мур",140,8.2],
-["Клаус",2019,"Мультфильм,Семейный","Испания","Серхио Паблос","Джейсон Шварцман",96,8.2],
 ["Как приручить дракона",2010,"Мультфильм,Фэнтези","США","Дин Деблуа","Джей Барушель",98,8.1],
 ["Шрек",2001,"Мультфильм,Комедия","США","Эндрю Адамсон","Майк Майерс",90,8.0],
-["Король Лев",1994,"Мультфильм,Семейный","США","Роджер Аллерс","Мэттью Бродерик",88,8.4],
-["Холодное сердце",2013,"Мультфильм,Мюзикл","США","Крис Бак","Идина Мензел",102,7.5],
-["Зверополис",2016,"Мультфильм,Комедия","США","Байрон Ховард","Джиннифер Гудвин",108,8.0],
-["Моана",2016,"Мультфильм,Приключения","США","Рон Клементс","Аулии Кравальо",107,7.6],
-["Кунг-фу Панда",2008,"Мультфильм,Комедия","США","Марк Осборн","Джек Блэк",92,7.7],
-["Рапунцель",2010,"Мультфильм,Мюзикл","США","Байрон Ховард","Мэнди Мур",100,7.7],
-["Красавица и чудовище",1991,"Мультфильм,Мюзикл","США","Гэри Трусдейл","Пейдж ОХара",84,7.9],
-["Аладдин",1992,"Мультфильм,Мюзикл","США","Рон Клементс","Робин Уильямс",90,7.9],
-["Дикий робот",2024,"Мультфильм,Фантастика","США","Крис Сандерс","Лупита Нионго",102,8.0],
 ["Иван Васильевич меняет профессию",1973,"Комедия,Фантастика","СССР","Леонид Гайдай","Александр Демьяненко",88,8.8],
 ["Операция Ы",1965,"Комедия","СССР","Леонид Гайдай","Александр Демьяненко",95,8.7],
 ["Кавказская пленница",1966,"Комедия,Мелодрама","СССР","Леонид Гайдай","Наталья Варлей",82,8.6],
 ["Бриллиантовая рука",1968,"Комедия,Криминал","СССР","Леонид Гайдай","Юрий Никулин",94,8.6],
-["Двенадцать стульев",1971,"Комедия","СССР","Леонид Гайдай","Арчил Гомиашвили",153,8.2],
 ["Джентльмены удачи",1971,"Комедия,Криминал","СССР","Александр Серый","Евгений Леонов",84,8.5],
 ["Служебный роман",1977,"Мелодрама,Комедия","СССР","Эльдар Рязанов","Андрей Мягков",159,8.3],
 ["Ирония судьбы",1975,"Мелодрама,Комедия","СССР","Эльдар Рязанов","Андрей Мягков",184,8.2],
-["Гараж",1979,"Комедия,Драма","СССР","Эльдар Рязанов","Лия Ахеджакова",96,8.0],
-["Карнавальная ночь",1956,"Комедия,Мюзикл","СССР","Эльдар Рязанов","Людмила Гурченко",78,8.0],
-["Берегись автомобиля",1966,"Комедия,Криминал","СССР","Эльдар Рязанов","Иннокентий Смоктуновский",94,8.3],
 ["Москва слезам не верит",1979,"Драма,Мелодрама","СССР","Владимир Меньшов","Вера Алентова",150,8.4],
-["Любовь и голуби",1984,"Комедия,Мелодрама","СССР","Владимир Меньшов","Александр Михайлов",107,8.3],
-["Кин-дза-дза",1986,"Фантастика,Комедия","СССР","Георгий Данелия","Станислав Любшин",135,8.1],
-["Осенний марафон",1979,"Драма,Комедия","СССР","Георгий Данелия","Олег Басилашвили",90,8.0],
-["Мимино",1977,"Комедия","СССР","Георгий Данелия","Вахтанг Кикабидзе",92,8.1],
-["Афоня",1975,"Комедия,Драма","СССР","Георгий Данелия","Леонид Куравлёв",92,8.0],
-["Я шагаю по Москве",1963,"Комедия,Мелодрама","СССР","Георгий Данелия","Никита Михалков",78,8.0],
-["Сталкер",1979,"Фантастика,Драма","СССР","Андрей Тарковский","Александр Кайдановский",163,8.1],
-["Солярис",1972,"Фантастика,Драма","СССР","Андрей Тарковский","Донатас Банионис",167,7.9],
-["Андрей Рублёв",1966,"Драма,История","СССР","Андрей Тарковский","Анатолий Солоницын",205,8.0],
-["Зеркало",1974,"Драма","СССР","Андрей Тарковский","Маргарита Терехова",107,7.9],
-["Иваново детство",1962,"Драма,Военный","СССР","Андрей Тарковский","Николай Бурляев",95,7.9],
-["Иди и смотри",1985,"Драма,Военный","СССР","Элем Климов","Алексей Кравченко",142,8.4],
-["Летят журавли",1957,"Драма,Мелодрама","СССР","Михаил Калатозов","Татьяна Самойлова",97,8.3],
-["Баллада о солдате",1959,"Драма,Военный","СССР","Григорий Чухрай","Владимир Ивашов",88,8.2],
-["А зори здесь тихие",1972,"Драма,Военный","СССР","Станислав Ростоцкий","Андрей Мартынов",188,8.4],
-["В бой идут одни старики",1973,"Драма,Военный","СССР","Леонид Быков","Леонид Быков",92,8.5],
-["Белое солнце пустыни",1970,"Боевик,Приключения","СССР","Владимир Мотыль","Анатолий Кузнецов",84,8.1],
-["Собачье сердце",1988,"Драма,Фантастика","СССР","Владимир Бортко","Евгений Евстигнеев",100,8.4],
-["Тот самый Мюнхгаузен",1979,"Комедия,Фэнтези","СССР","Марк Захаров","Олег Янковский",134,8.4],
-["Обыкновенное чудо",1978,"Фэнтези,Мелодрама","СССР","Марк Захаров","Олег Янковский",137,8.3],
-["Формула любви",1984,"Комедия,Мелодрама","СССР","Марк Захаров","Нодар Мгалоблишвили",90,8.1],
-["Морозко",1964,"Фэнтези,Семейный","СССР","Александр Роу","Наталья Седых",84,8.0],
-["Приключения Буратино",1975,"Мюзикл,Семейный","СССР","Леонид Нечаев","Дима Иосифов",130,8.1],
-["Мэри Поппинс до свидания",1983,"Мюзикл,Семейный","СССР","Леонид Квинихидзе","Наталья Андрейченко",140,8.0],
-["Вам и не снилось",1980,"Мелодрама,Драма","СССР","Илья Фрэз","Татьяна Аксюта",86,8.1],
-["Чучело",1983,"Драма","СССР","Ролан Быков","Кристина Орбакайте",127,8.2],
-["Девчата",1961,"Комедия,Мелодрама","СССР","Юрий Чулюкин","Надежда Румянцева",92,8.2],
-["Тайна третьей планеты",1981,"Мультфильм,Фантастика","СССР","Роман Качанов","Ольга Громова",48,8.2],
-["Ёжик в тумане",1975,"Мультфильм,Фэнтези","СССР","Юрий Норштейн","Алексей Баталов",11,8.5],
-["Трое из Простоквашино",1978,"Мультфильм,Семейный","СССР","Владимир Попов","Олег Табаков",19,8.6],
-["Бременские музыканты",1969,"Мультфильм,Мюзикл","СССР","Инесса Ковалевская","Олег Анофриев",21,8.4],
-["Летучий корабль",1979,"Мультфильм,Мюзикл","СССР","Гарри Бардин","Михаил Боярский",19,8.4],
-["Падал прошлогодний снег",1983,"Мультфильм,Комедия","СССР","Александр Татарский","Станислав Садальский",19,8.5],
 ["Брат",1997,"Криминал,Драма","Россия","Алексей Балабанов","Сергей Бодров",100,8.3],
-["Брат 2",2000,"Криминал,Драма","Россия","Алексей Балабанов","Сергей Бодров",127,8.2],
-["Левиафан",2014,"Драма","Россия","Андрей Звягинцев","Алексей Серебряков",141,7.0],
-["Нелюбовь",2017,"Драма","Россия","Андрей Звягинцев","Марьяна Спивак",127,7.4],
-["Дурак",2014,"Драма","Россия","Юрий Быков","Артём Быстров",116,8.0],
-["Легенда номер 17",2013,"Спорт,Драма","Россия","Николай Лебедев","Данила Козловский",134,8.0],
-["Движение вверх",2017,"Спорт,Драма","Россия","Антон Мегердичев","Владимир Машков",133,7.6],
-["Холоп",2019,"Комедия","Россия","Клим Шипенко","Милош Бикович",109,7.3],
-["Остров",2006,"Драма","Россия","Павел Лунгин","Пётр Мамонов",112,8.0],
-["Кукушка",2002,"Драма,Комедия","Россия","Александр Рогожкин","Виктор Бычков",100,7.8],
-["Особенности национальной охоты",1995,"Комедия","Россия","Александр Рогожкин","Виктор Бычков",93,7.7],
-["Сибирский цирюльник",1998,"Драма,Мелодрама","Россия","Никита Михалков","Олег Меньшиков",180,7.4],
-["Чебурашка",2023,"Семейный,Комедия","Россия","Дмитрий Дьяченко","Сергей Гармаш",113,7.0],
-["Экипаж",2016,"Драма,Приключения","Россия","Николай Лебедев","Данила Козловский",138,7.3],
-["Время первых",2017,"Драма,История","Россия","Дмитрий Киселёв","Евгений Миронов",140,7.4],
-["О чём говорят мужчины",2010,"Комедия","Россия","Дмитрий Дьяченко","Леонид Барац",93,7.4],
-["Сияние",1980,"Ужасы,Драма","США","Стэнли Кубрик","Джек Николсон",146,7.9],
-["Психо",1960,"Ужасы,Триллер","США","Альфред Хичкок","Энтони Перкинс",109,8.0],
-["Головокружение",1958,"Детектив,Триллер","США","Альфред Хичкок","Джеймс Стюарт",128,7.9],
-["Окно во двор",1954,"Детектив,Триллер","США","Альфред Хичкок","Джеймс Стюарт",112,7.9],
-["Нечто",1982,"Ужасы,Фантастика","США","Джон Карпентер","Курт Рассел",109,7.9],
-["Оно",2017,"Ужасы","США","Андрес Мускетти","Билл Скарсгард",135,7.0],
-["Заклятие",2013,"Ужасы","США","Джеймс Ван","Вера Фармига",112,7.3],
-["Прочь",2017,"Ужасы,Триллер","США","Джордан Пил","Дэниел Калуя",104,7.3],
-["Тихое место",2018,"Ужасы,Фантастика","США","Джон Красински","Эмили Блант",90,7.0],
-["Наследственный",2018,"Ужасы,Драма","США","Ари Астер","Тони Коллетт",127,6.9],
-["28 дней спустя",2002,"Ужасы,Фантастика","Великобритания","Дэнни Бойл","Киллиан Мёрфи",113,7.2],
-["Мизери",1990,"Триллер,Ужасы","США","Роб Райнер","Кэти Бейтс",107,7.7],
-["Другие",2001,"Ужасы,Детектив","Испания","Алехандро Аменабар","Николь Кидман",104,7.6],
-["Пила",2004,"Ужасы,Триллер","США","Джеймс Ван","Кэри Элвес",103,7.4],
-["Новый кинотеатр Парадизо",1988,"Драма","Италия","Джузеппе Торнаторе","Филипп Нуаре",155,8.2],
-["Легенда о пианисте",1998,"Драма,Музыка","Италия","Джузеппе Торнаторе","Тим Рот",120,8.0],
-["Жизнь других",2006,"Драма,Триллер","Германия","Флориан Хенкель фон Доннерсмарк","Ульрих Мюэ",137,8.2],
-["До свидания Ленин",2003,"Комедия,Драма","Германия","Вольфганг Беккер","Даниэль Брюль",121,7.7],
-["Подводная лодка",1981,"Драма,Военный","Германия","Вольфганг Петерсен","Юрген Прохнов",149,8.1],
-["Беги Лола беги",1998,"Триллер,Драма","Германия","Том Тыквер","Франка Потенте",81,7.5],
-["Парфюмер",2006,"Триллер,Драма","Германия","Том Тыквер","Бен Уишоу",147,7.6],
-["Ещё по одной",2020,"Драма,Комедия","Дания","Томас Винтерберг","Мадс Миккельсен",117,7.7],
-["Охота",2012,"Драма","Дания","Томас Винтерберг","Мадс Миккельсен",115,8.0],
-["Седьмая печать",1957,"Драма,Фэнтези","Швеция","Ингмар Бергман","Макс фон Сюдов",96,7.9],
-["Город Бога",2002,"Криминал,Драма","Бразилия","Фернанду Мейреллиш","Алешандри Родригис",130,8.1],
-["Рома",2018,"Драма","Мексика","Альфонсо Куарон","Ялица Апарисио",135,7.4],
-["Выживший",2015,"Приключения,Драма","США","Алехандро Иньярриту","Леонардо ДиКаприо",156,7.8],
-["Бёрдмэн",2014,"Драма,Комедия","США","Алехандро Иньярриту","Майкл Китон",119,7.4],
-["Нефть",2007,"Драма","США","Пол Томас Андерсон","Дэниел Дэй-Льюис",158,7.9],
-["Кролик Джоджо",2019,"Комедия,Драма","Новая Зеландия","Тайка Вайтити","Роман Гриффин Дэвис",108,7.8],
-["Что мы делаем в тени",2014,"Комедия,Ужасы","Новая Зеландия","Тайка Вайтити","Тайка Вайтити",86,7.5],
-["Ганди",1982,"Драма,История","Великобритания","Ричард Аттенборо","Бен Кингсли",191,7.7],
-["Лоуренс Аравийский",1962,"Приключения,История","Великобритания","Дэвид Лин","Питер ОТул",218,7.9],
-["На игле",1996,"Драма","Великобритания","Дэнни Бойл","Юэн Макгрегор",93,7.7],
-["Миллионер из трущоб",2008,"Драма","Великобритания","Дэнни Бойл","Дев Патель",120,7.8],
-["127 часов",2010,"Приключения,Драма","США","Дэнни Бойл","Джеймс Франко",94,7.4],
-["Типа крутые легавые",2007,"Комедия,Боевик","Великобритания","Эдгар Райт","Саймон Пегг",121,7.6],
-["Зомби по имени Шон",2004,"Комедия,Ужасы","Великобритания","Эдгар Райт","Саймон Пегг",99,7.5],
-["Малыш на драйве",2017,"Боевик,Криминал","Великобритания","Эдгар Райт","Энсел Элгорт",113,7.5],
-["Достать ножи",2019,"Детектив,Комедия","США","Райан Джонсон","Дэниел Крейг",130,7.9],
-["Достать ножи: Стеклянная луковица",2022,"Детектив,Комедия","США","Райан Джонсон","Дэниел Крейг",139,7.1],
-["Барби",2023,"Комедия,Фэнтези","США","Грета Гервиг","Марго Робби",114,7.0],
-["Маленькие женщины",2019,"Драма,Мелодрама","США","Грета Гервиг","Сирша Ронан",135,7.8],
-["Титаник",1997,"Мелодрама,Драма","США","Джеймс Кэмерон","Леонардо ДиКаприо",194,8.4],
-["Аватар",2009,"Фантастика,Приключения","США","Джеймс Кэмерон","Сэм Уортингтон",162,8.0],
-["Леон",1994,"Боевик,Драма","Франция","Люк Бессон","Жан Рено",110,8.4],
-["Спасти рядового Райана",1998,"Военный,Драма","США","Стивен Спилберг","Том Хэнкс",169,8.3],
-["Инопланетянин",1982,"Фантастика,Семейный","США","Стивен Спилберг","Генри Томас",115,7.8],
-["Челюсти",1975,"Ужасы,Триллер","США","Стивен Спилберг","Рой Шайдер",124,7.6],
-["Один дома",1990,"Комедия,Семейный","США","Крис Коламбус","Маколей Калкин",103,8.2],
-["Маска",1994,"Комедия,Фэнтези","США","Чак Расселл","Джим Керри",101,7.6],
-["Мальчишник в Вегасе",2009,"Комедия","США","Тодд Филлипс","Брэдли Купер",100,7.5],
-["Гарри Поттер и философский камень",2001,"Фэнтези,Приключения","Великобритания","Крис Коламбус","Дэниел Рэдклифф",152,8.2],
-["Гарри Поттер и узник Азкабана",2004,"Фэнтези,Приключения","Великобритания","Альфонсо Куарон","Дэниел Рэдклифф",142,8.1],
-["Звёздные войны: Новая надежда",1977,"Фантастика,Приключения","США","Джордж Лукас","Марк Хэмилл",121,8.1],
-["Звёздные войны: Империя наносит ответный удар",1980,"Фантастика,Приключения","США","Ирвин Кершнер","Марк Хэмилл",124,8.2],
-["Мстители: Финал",2019,"Боевик,Фантастика","США","Энтони Руссо","Роберт Дауни-младший",181,8.0],
-["Железный человек",2008,"Боевик,Фантастика","США","Джон Фавро","Роберт Дауни-младший",126,7.9],
-["Стражи Галактики",2014,"Фантастика,Комедия","США","Джеймс Ганн","Крис Пратт",121,7.8],
-["Тор: Рагнарёк",2017,"Фантастика,Комедия","США","Тайка Вайтити","Крис Хемсворт",130,7.6],
-["Чёрная пантера",2018,"Боевик,Фантастика","США","Райан Куглер","Чедвик Боузман",134,7.0],
-["Логан",2017,"Боевик,Драма","США","Джеймс Мэнголд","Хью Джекман",137,7.7],
-["Дэдпул",2016,"Боевик,Комедия","США","Тим Миллер","Райан Рейнольдс",108,7.5],
-["Kingsman: Секретная служба",2014,"Боевик,Комедия","Великобритания","Мэттью Вон","Тэрон Эджертон",129,7.7],
-["Казино Рояль",2006,"Боевик,Триллер","Великобритания","Мартин Кэмпбелл","Дэниел Крейг",144,7.9],
-["007: Координаты Скайфолл",2012,"Боевик,Триллер","Великобритания","Сэм Мендес","Дэниел Крейг",143,7.7],
-["Топ Ган: Мэверик",2022,"Боевик,Драма","США","Джозеф Косински","Том Круз",130,7.8],
-["Человек дождя",1988,"Драма","США","Барри Левинсон","Дастин Хоффман",133,8.1],
-["Запах женщины",1992,"Драма","США","Мартин Брест","Аль Пачино",156,8.2],
-["Трасса 60",2002,"Приключения,Комедия","США","Боб Гейл","Джеймс Марсден",116,8.0],
-["Привидение",1990,"Мелодрама,Фэнтези","США","Джерри Цукер","Патрик Суэйзи",127,7.4],
-["Матильда",1996,"Комедия,Семейный","США","Дэнни Де Вито","Мара Уилсон",98,7.2],
-["Джуманджи",1995,"Приключения,Фэнтези","США","Джо Джонстон","Робин Уильямс",104,7.4],
-["Ночь в музее",2006,"Комедия,Приключения","США","Шон Леви","Бен Стиллер",108,7.0],
-["Хроники Нарнии",2005,"Фэнтези,Приключения","США","Эндрю Адамсон","Джорджи Хенли",143,7.2],
-["Мост в Терабитию",2007,"Фэнтези,Драма","США","Габор Чупо","Джош Хатчерсон",96,7.5],
-["Голодные игры",2012,"Фантастика,Боевик","США","Гэри Росс","Дженнифер Лоуренс",142,7.2],
-["Бегущий в лабиринте",2014,"Фантастика,Боевик","США","Уэс Болл","Дилан ОБрайен",113,6.8],
-["Первому игроку приготовиться",2018,"Фантастика,Приключения","США","Стивен Спилберг","Тай Шеридан",140,7.4],
-["Из машины",2014,"Фантастика,Драма","Великобритания","Алекс Гарленд","Алисия Викандер",108,7.3],
-["Исходный код",2011,"Фантастика,Триллер","США","Дункан Джонс","Джейк Джилленхол",93,7.5],
-["Облачный атлас",2012,"Фантастика,Драма","Германия","Том Тыквер","Том Хэнкс",172,7.4],
-["Социальная сеть",2010,"Драма,Биография","США","Дэвид Финчер","Джесси Айзенберг",120,7.6],
-["Исчезнувшая",2014,"Триллер,Детектив","США","Дэвид Финчер","Бен Аффлек",149,7.9],
-["Зодиак",2007,"Триллер,Детектив","США","Дэвид Финчер","Джейк Джилленхол",157,7.4],
-["Игра",1997,"Триллер,Детектив","США","Дэвид Финчер","Майкл Дуглас",129,7.8],
-["Побег из Алькатраса",1979,"Триллер,Криминал","США","Дон Сигел","Клинт Иствуд",112,7.6],
-["Мотылёк",1973,"Драма,Приключения","США","Франклин Шеффнер","Стив Маккуин",151,8.0],
-["На гребне волны",1991,"Боевик,Криминал","США","Кэтрин Бигелоу","Киану Ривз",122,7.3],
-["Повелитель бури",2008,"Военный,Драма","США","Кэтрин Бигелоу","Джереми Реннер",131,7.3],
-["Афера",1973,"Комедия,Криминал","США","Джордж Рой Хилл","Пол Ньюман",129,8.0],
-["Когда Гарри встретил Салли",1989,"Мелодрама,Комедия","США","Роб Райнер","Билли Кристал",96,7.6],
-["Принцесса-невеста",1987,"Приключения,Фэнтези","США","Роб Райнер","Кэри Элвес",98,7.8],
-["Останься со мной",1986,"Драма,Приключения","США","Роб Райнер","Уил Уитон",89,8.0],
-["Несколько хороших парней",1992,"Драма,Триллер","США","Роб Райнер","Том Круз",138,7.6],
-["Пока не сыграл в ящик",2007,"Комедия,Драма","США","Роб Райнер","Джек Николсон",97,7.5],
-["Гран Торино",2008,"Драма","США","Клинт Иствуд","Клинт Иствуд",116,8.0],
-["Малышка на миллион",2004,"Драма,Спорт","США","Клинт Иствуд","Хилари Суэнк",132,8.0],
-["Непрощённый",1992,"Вестерн,Драма","США","Клинт Иствуд","Клинт Иствуд",130,7.9],
-["Таинственная река",2003,"Триллер,Драма","США","Клинт Иствуд","Шон Пенн",138,7.7],
-["Письма с Иводзимы",2006,"Военный,Драма","США","Клинт Иствуд","Кэн Ватанабэ",141,7.7],
-["Чудо на Гудзоне",2016,"Драма,Биография","США","Клинт Иствуд","Том Хэнкс",96,7.4],
-["Мосты округа Мэдисон",1995,"Мелодрама,Драма","США","Клинт Иствуд","Мэрил Стрип",135,7.6],
-["Расёмон",1950,"Детектив,Драма","Япония","Акира Куросава","Тосиро Мифунэ",88,8.1],
-["Семь самураев",1954,"Драма,Боевик","Япония","Акира Куросава","Тосиро Мифунэ",207,8.4],
-["Телохранитель",1961,"Боевик,Драма","Япония","Акира Куросава","Тосиро Мифунэ",110,8.0],
-["Трон в крови",1957,"Драма,История","Япония","Акира Куросава","Тосиро Мифунэ",110,7.9],
-["Ран",1985,"Драма,Военный","Япония","Акира Куросава","Тацуя Накадай",162,8.1],
-["Жить",1952,"Драма","Япония","Акира Куросава","Такаси Симура",143,8.2],
-["Сладкая жизнь",1960,"Драма","Италия","Федерико Феллини","Марчелло Мастроянни",174,7.8],
-["Восемь с половиной",1963,"Драма,Фэнтези","Италия","Федерико Феллини","Марчелло Мастроянни",138,7.8],
-["Похитители велосипедов",1948,"Драма","Италия","Витторио Де Сика","Ламберто Маджорани",89,7.8],
-["Малена",2000,"Драма,Мелодрама","Италия","Джузеппе Торнаторе","Моника Беллуччи",108,7.6],
-["Идеальные незнакомцы",2016,"Комедия,Драма","Италия","Паоло Дженовезе","Джузеппе Баттистон",97,7.5],
-["Развод Надера и Симин",2011,"Драма","Иран","Асгар Фархади","Пейман Моаади",123,7.8],
-["Дети небес",1997,"Драма,Семейный","Иран","Маджид Маджиди","Мохаммад Амир Наджи",89,8.0],
-["Три цвета: Синий",1993,"Драма","Франция","Кшиштоф Кесьлёвский","Жюльет Бинош",98,7.7],
-["Три цвета: Красный",1994,"Драма,Детектив","Франция","Кшиштоф Кесьлёвский","Ирен Жакоб",99,8.0],
-["Ненависть",1995,"Драма,Криминал","Франция","Матьё Кассовиц","Венсан Кассель",98,8.0],
-["Артист",2011,"Драма,Комедия","Франция","Мишель Хазанавичус","Жан Дюжарден",100,7.5],
-["Хористы",2004,"Драма,Музыка","Франция","Кристоф Барратье","Жерар Жюньо",97,8.0],
-["Заложница",2008,"Боевик,Триллер","Франция","Пьер Морель","Лиам Нисон",93,7.7],
-["Такси",1998,"Комедия,Боевик","Франция","Жерар Пирес","Сами Насери",86,7.2],
-["Амели и Марсель",2001,"Комедия","Франция","Жан-Пьер Жёне","Одри Тоту",122,7.9]
+["Сталкер",1979,"Фантастика,Драма","СССР","Андрей Тарковский","Александр Кайдановский",163,8.1]
 ];
 
-var STORE="divanny-hall-v1";
-var YMIN=1920,YMAX=2026,DMAX=300,ALL="Все";
-var PAIR={"Фантастика":["#0d7490","#6b3ad4"],"Драма":["#6b3ad4","#0d7490"],"Боевик":["#c31d4e","#b0500a"],
-"Триллер":["#c2410c","#c31d4e"],"Криминал":["#c31d4e","#6b3ad4"],"Фэнтези":["#6b3ad4","#4c7c0f"],
-"Мелодрама":["#c31d4e","#e08a2e"],"Комедия":["#b0500a","#c31d4e"],"Аниме":["#0d7490","#4c7c0f"],
-"Мультфильм":["#4c7c0f","#0d7490"],"Семейный":["#e08a2e","#0e7a4c"],"Приключения":["#c2410c","#0d7490"],
-"Детектив":["#1d4ed8","#6b3ad4"],"История":["#b0500a","#1d4ed8"],"Ужасы":["#bf2540","#231c14"],
-"Военный":["#c2410c","#1d4ed8"],"Вестерн":["#b0500a","#c2410c"],"Биография":["#b0500a","#6b3ad4"],
-"Музыка":["#4c7c0f","#c31d4e"],"Мюзикл":["#e08a2e","#6b3ad4"],"Спорт":["#0e7a4c","#b0500a"]};
-var PRESETS={
-family:{genres:["Семейный","Мультфильм","Комедия"],y1:YMIN,y2:YMAX,min:7,dur:120,country:ALL,only:false,sort:"rating"},
-short:{genres:[],y1:YMIN,y2:YMAX,min:7,dur:100,country:ALL,only:false,sort:"short"},
-ussr:{genres:[],y1:YMIN,y2:YMAX,min:0,dur:DMAX,country:"СССР",only:false,sort:"rating"},
-top:{genres:[],y1:YMIN,y2:YMAX,min:8.4,dur:DMAX,country:ALL,only:false,sort:"rating"}};
+/* Настройки */
+const YEAR_MIN = 1950;
+const YEAR_MAX = 2026;
+const DUR_MAX = 250;
+const ALL = "Все";
+const CHART_MAX = 8;
+const SEED = ["Интерстеллар", "Тайна Коко", "Джентльмены"];
+const KEY_LIB = "dz100-library";
+const KEY_WATCH = "dz100-watch";
+const KEY_THEME = "dz100-theme";
 
-var library=[],tokens=[],matches=[],visible=[],watchlist=[],selected=[],savedViews=[];
-var filters={genres:[],y1:YMIN,y2:YMAX,min:0,dur:DMAX,country:ALL,only:false};
-var sortMode="rel",customCount=0,editId="",drawerId="",openModalId="";
-var lastFocus=null,panelTimer=null,toastTimer=null,undoFn=null,searchTimer=null,dragId=null,seq=0,lastMs=0;
-var saveTimer=null,storageOK=true;
+const PAIR = {
+ "Фантастика":["#0d7490","#6b3ad4"], "Драма":["#6b3ad4","#0d7490"],
+ "Боевик":["#c31d4e","#b0500a"], "Триллер":["#c2410c","#c31d4e"],
+ "Криминал":["#c31d4e","#6b3ad4"], "Фэнтези":["#6b3ad4","#4c7c0f"],
+ "Мелодрама":["#c31d4e","#e08a2e"], "Комедия":["#b0500a","#c31d4e"],
+ "Аниме":["#0d7490","#4c7c0f"], "Мультфильм":["#4c7c0f","#0d7490"],
+ "Семейный":["#e08a2e","#0e7a4c"], "Приключения":["#c2410c","#0d7490"],
+ "Детектив":["#1d4ed8","#6b3ad4"], "История":["#b0500a","#1d4ed8"],
+ "Ужасы":["#bf2540","#241d13"], "Военный":["#c2410c","#1d4ed8"],
+ "Вестерн":["#b0500a","#c2410c"], "Биография":["#b0500a","#6b3ad4"],
+ "Музыка":["#4c7c0f","#c31d4e"], "Мюзикл":["#e08a2e","#6b3ad4"]
+};
 
-function $(s){return document.querySelector(s)}
-function esc(v){return String(v).split("&").join("&amp;").split("<").join("&lt;").split(">").join("&gt;").split('"').join("&quot;").split("'").join("&#39;")}
-function norm(v){var t=String(v).toLowerCase(),o="",i,c,ok;
-for(i=0;i<t.length;i++){c=t[i];if(c==="ё")c="е";
-ok=(c>="a"&&c<="z")||(c>="а"&&c<="я")||(c>="0"&&c<="9");o=o+(ok?c:" ")}return o}
-function words(v){var p=norm(v).split(" "),o=[],i;for(i=0;i<p.length;i++)if(p[i]!=="")o.push(p[i]);return o}
-function splitList(v){var p=String(v).split(","),o=[],i,t;for(i=0;i<p.length;i++){t=p[i].trim();if(t!=="")o.push(t)}return o}
-function dist(a,b){var prev=[],cur=[],i,j,cost,best;
-for(j=0;j<=b.length;j++)prev.push(j);
-for(i=1;i<=a.length;i++){cur=[i];for(j=1;j<=b.length;j++){cost=a[i-1]===b[j-1]?0:1;
-best=prev[j]+1;if(cur[j-1]+1<best)best=cur[j-1]+1;if(prev[j-1]+cost<best)best=prev[j-1]+cost;cur.push(best)}prev=cur}
-return prev[b.length]}
-function hashText(v){var t=String(v),s=0,i;for(i=0;i<t.length;i++)s=s+t.charCodeAt(i)*(i+7);return s}
-function plural(n,a,b,c){var l=n%10,t=n%100;if(l===1&&t!==11)return a;if(l>=2&&l<=4&&(t<12||t>14))return b;return c}
-function hoursText(m){if(m<=0)return "0 ч";var h=Math.floor(m/60),r=m%60;
-if(h===0)return r+" мин";if(r===0)return h+" ч";return h+" ч "+r+" мин"}
-function indexOfId(arr,id){for(var i=0;i<arr.length;i++)if(arr[i].id===id)return i;return -1}
+const PRESETS = {
+ family:{genres:["Семейный","Мультфильм","Комедия"], y1:YEAR_MIN, y2:YEAR_MAX, rating:7, dur:120, country:ALL, only:false, sort:"rating"},
+ short:{genres:[], y1:YEAR_MIN, y2:YEAR_MAX, rating:7, dur:100, country:ALL, only:false, sort:"short"},
+ ussr:{genres:[], y1:YEAR_MIN, y2:YEAR_MAX, rating:0, dur:DUR_MAX, country:"СССР", only:false, sort:"rating"},
+ top:{genres:[], y1:YEAR_MIN, y2:YEAR_MAX, rating:8.4, dur:DUR_MAX, country:ALL, only:false, sort:"rating"}
+};
 
-function prepare(f){f._t=norm(f.title);f._tw=words(f.title);f._people=norm(f.director+" "+f.cast.join(" "));
-f._g=norm(f.genres.join(" "));f._c=norm(f.country);f._y=String(f.year)}
-function makeFilm(row,id){
-var f={id:id,title:row[0],year:Number(row[1]),genres:splitList(row[2]),country:row[3],director:row[4],
-cast:splitList(row[5]),min:Number(row[6]),rating:Number(row[7]),custom:false};
-prepare(f);return f}
-function buildLibrary(){library=[];for(var i=0;i<ROWS.length;i++)library.push(makeFilm(ROWS[i],"f"+(i+1)))}
-function copyFilm(f){return {id:f.id,title:f.title,year:f.year,genres:f.genres.slice(),country:f.country,
-director:f.director,cast:f.cast.slice(),min:f.min,rating:f.rating,custom:f.custom}}
+/* Состояние */
+let library = [];
+let found = [];
+let shown = [];
+let watchlist = [];
+let picked = [];
+let filters = {genres:[], y1:YEAR_MIN, y2:YEAR_MAX, rating:0, dur:DUR_MAX, country:ALL, only:false};
+let sortBy = "match";
+let queryWords = [];
+let lastMs = 0;
+let drawerId = "";
+let editId = "";
+let lastFocus = null;
+let hideTimer = null;
+let toastTimer = null;
+let undoFn = null;
+let searchTimer = null;
+let dragId = null;
+let posterSeq = 0;
+let customSeq = 0;
 
+/* Короткий помощник поиска элемента по id */
+function byId(id){ return document.getElementById(id); }
+
+/* ---------- Работа с текстом ---------- */
+function esc(v){
+  return String(v).split("&").join("&amp;").split("<").join("&lt;")
+    .split(">").join("&gt;").split('"').join("&quot;").split("'").join("&#39;");
+}
+function norm(v){
+  const t = String(v).toLowerCase();
+  let out = "";
+  for(let i = 0; i < t.length; i++){
+    let c = t[i];
+    if(c === "ё") c = "е";
+    const ok = (c >= "a" && c <= "z") || (c >= "а" && c <= "я") || (c >= "0" && c <= "9");
+    out = out + (ok ? c : " ");
+  }
+  return out;
+}
+function words(v){
+  const parts = norm(v).split(" ");
+  const out = [];
+  for(const p of parts) if(p !== "") out.push(p);
+  return out;
+}
+function splitList(v){
+  const parts = String(v).split(",");
+  const out = [];
+  for(const p of parts){
+    const t = p.trim();
+    if(t !== "" && out.indexOf(t) === -1) out.push(t);
+  }
+  return out;
+}
+/* Расстояние Левенштейна: сколько букв надо исправить */
+function dist(a, b){
+  let prev = [], cur = [];
+  for(let j = 0; j <= b.length; j++) prev.push(j);
+  for(let i = 1; i <= a.length; i++){
+    cur = [i];
+    for(let j = 1; j <= b.length; j++){
+      const cost = a[i-1] === b[j-1] ? 0 : 1;
+      let best = prev[j] + 1;
+      if(cur[j-1] + 1 < best) best = cur[j-1] + 1;
+      if(prev[j-1] + cost < best) best = prev[j-1] + cost;
+      cur.push(best);
+    }
+    prev = cur;
+  }
+  return prev[b.length];
+}
+function hashText(v){
+  const t = String(v);
+  let s = 0;
+  for(let i = 0; i < t.length; i++) s = s + t.charCodeAt(i) * (i + 7);
+  return s;
+}
+function plural(n, a, b, c){
+  const l = n % 10, t = n % 100;
+  if(l === 1 && t !== 11) return a;
+  if(l >= 2 && l <= 4 && (t < 12 || t > 14)) return b;
+  return c;
+}
+function timeText(m){
+  if(m <= 0) return "0 ч";
+  const h = Math.floor(m / 60), r = m % 60;
+  if(h === 0) return r + " мин";
+  if(r === 0) return h + " ч";
+  return h + " ч " + r + " мин";
+}
+
+/* ---------- Модель фильма ---------- */
+function makeFilm(id, title, year, genres, country, director, cast, min, rating, custom){
+  const g = splitList(genres);
+  if(g.length === 0) g.push("Драма");
+  const f = {
+    id: id, title: String(title), year: Number(year) || 0, genres: g,
+    country: String(country) || "Не указана", director: String(director) || "Не указан",
+    cast: splitList(cast), min: Number(min) || 0, rating: Number(rating) || 0,
+    custom: custom === true, score: 0, hits: 0
+  };
+  indexFilm(f);
+  return f;
+}
+function indexFilm(f){
+  f._title = norm(f.title);
+  f._tw = words(f.title);
+  f._people = norm(f.director + " " + f.cast.join(" "));
+  f._genres = norm(f.genres.join(" "));
+  f._country = norm(f.country);
+  f._year = String(f.year);
+}
+function toRow(f){
+  return [f.id, f.title, f.year, f.genres.join(","), f.country, f.director, f.cast.join(","), f.min, f.rating, f.custom ? 1 : 0];
+}
+function fromRow(r){
+  return makeFilm(r[0], r[1], r[2], r[3], r[4], r[5], r[6], r[7], r[8], r[9] === 1);
+}
+function copyFilm(f){
+  return makeFilm(f.id, f.title, f.year, f.genres.join(","), f.country, f.director, f.cast.join(","), f.min, f.rating, f.custom);
+}
+function buildBase(){
+  library = [];
+  for(let i = 0; i < DATA.length; i++){
+    const r = DATA[i];
+    library.push(makeFilm("f" + (i + 1), r[0], r[1], r[2], r[3], r[4], r[5], r[6], r[7], false));
+  }
+}
+function indexOfId(arr, id){
+  for(let i = 0; i < arr.length; i++) if(arr[i].id === id) return i;
+  return -1;
+}
+function findFilm(id){
+  const at = indexOfId(library, id);
+  if(at !== -1) return library[at];
+  const w = indexOfId(watchlist, id);
+  if(w !== -1) return watchlist[w];
+  return null;
+}
+
+/* ---------- Сохранение ---------- */
 function saveState(){
-clearTimeout(saveTimer);
-saveTimer=setTimeout(function(){
-  var data={w:watchlist,c:library.filter(function(f){return f.custom}),v:savedViews,t:document.documentElement.getAttribute("data-theme")};
-  try{localStorage.setItem(STORE,JSON.stringify(data));storageOK=true;$("#livetext").textContent="сохранено"}
-  catch(e){storageOK=false;$("#livetext").textContent="без сохранения"}
-},120);
+  try{
+    const rows = [];
+    for(const f of library) rows.push(toRow(f));
+    localStorage.setItem(KEY_LIB, JSON.stringify(rows));
+    const ids = [];
+    for(const f of watchlist) ids.push(f.id);
+    localStorage.setItem(KEY_WATCH, ids.join(","));
+    localStorage.setItem(KEY_THEME, document.documentElement.getAttribute("data-theme"));
+  }catch(e){}
+  saveHash();
 }
-function loadState(){
-var raw=null;
-try{raw=localStorage.getItem(STORE)}catch(e){storageOK=false}
-if(!raw)return false;
-var data;
-try{data=JSON.parse(raw)}catch(e){return false}
-if(!data||typeof data!=="object")return false;
-applyData(data);
-return true;
+function saveHash(){
+  try{
+    const ids = [];
+    for(const f of watchlist) ids.push(f.id);
+    history.replaceState(null, "", "#w=" + ids.join(","));
+  }catch(e){}
 }
-function applyData(data){
-var i,f,at;
-if(Array.isArray(data.c)){
-  for(i=0;i<data.c.length;i++){
-    f=data.c[i];
-    if(!f||typeof f.title!=="string")continue;
-    at=indexOfId(library,f.id);
-    var film={id:f.id,title:f.title,year:Number(f.year)||0,genres:Array.isArray(f.genres)?f.genres:["Драма"],
-      country:f.country||"Не указана",director:f.director||"Не указан",cast:Array.isArray(f.cast)?f.cast:[],
-      min:Number(f.min)||0,rating:Number(f.rating)||0,custom:true};
-    prepare(film);
-    if(at===-1)library.push(film);else library[at]=film;
+function loadLibrary(){
+  try{
+    const raw = localStorage.getItem(KEY_LIB);
+    if(!raw) return;
+    const rows = JSON.parse(raw);
+    if(!Array.isArray(rows) || rows.length === 0) return;
+    const next = [];
+    for(const r of rows){
+      if(Array.isArray(r) && r.length >= 10) next.push(fromRow(r));
+    }
+    if(next.length > 0) library = next;
+  }catch(e){}
+}
+function loadWatch(){
+  let ids = [];
+  const h = String(location.hash);
+  if(h.indexOf("#w=") === 0){
+    ids = h.slice(3).split(",");
+  }else{
+    try{
+      const raw = localStorage.getItem(KEY_WATCH);
+      if(raw) ids = raw.split(",");
+    }catch(e){}
   }
-}
-if(Array.isArray(data.w)){
-  watchlist=[];
-  for(i=0;i<data.w.length;i++){
-    f=data.w[i];
-    if(!f||typeof f.title!=="string")continue;
-    var known=null;
-    for(var j=0;j<library.length;j++)if(library[j].id===f.id){known=library[j];break}
-    watchlist.push(known?copyFilm(known):copyFilm(f));
+  const next = [];
+  for(const id of ids){
+    if(id === "") continue;
+    const f = findFilm(id);
+    if(f && indexOfId(next, f.id) === -1) next.push(copyFilm(f));
   }
+  if(next.length > 0){ watchlist = next; return true; }
+  return false;
 }
-if(Array.isArray(data.v))savedViews=data.v;
-if(data.t==="dark"||data.t==="light")setTheme(data.t);
-customCount=library.filter(function(x){return x.custom}).length;
-}
-function packCode(){return JSON.stringify({w:watchlist,c:library.filter(function(f){return f.custom})})}
-function buildLink(){return location.origin+location.pathname+"#sync="+encodeURIComponent(packCode())}
-function readHash(){
-var h=location.hash;
-if(h.indexOf("#sync=")!==0)return false;
-var txt;
-try{txt=decodeURIComponent(h.slice(6))}catch(e){return false}
-var data;
-try{data=JSON.parse(txt)}catch(e){return false}
-applyData(data);
-history.replaceState(null,"",location.pathname+location.search);
-return true;
+function loadTheme(){
+  let name = "light";
+  try{
+    const saved = localStorage.getItem(KEY_THEME);
+    if(saved === "dark" || saved === "light") name = saved;
+  }catch(e){}
+  setTheme(name);
 }
 
-function typoScore(tw,t){if(t.length<4)return 0;var best=0,i,w,d,dd;
-for(i=0;i<tw.length;i++){w=tw[i];if(w.length<4)continue;d=w.length-t.length;if(d>2||d<-2)continue;
-dd=dist(w,t);if(dd===1&&60>best)best=60;if(dd===2&&t.length>=7&&40>best)best=40}return best}
-function searchLocal(ws){
-var out=[],i,f,total,hit,t,best,v;
-if(ws.length===0){for(i=0;i<library.length;i++)out.push({f:library[i],score:library[i].rating,hit:0});
-out.sort(function(a,b){return b.score-a.score});return out}
-for(i=0;i<library.length;i++){
-  f=library[i];total=0;hit=0;
-  for(var k=0;k<ws.length;k++){
-    t=ws[k];best=0;
-    if(f._y===t)best=150;
-    if(f._t.indexOf(t)!==-1){v=100;if(f._t.indexOf(t)===0)v=150;if(v>best)best=v}
-    if(f._people.indexOf(t)!==-1&&62>best)best=62;
-    if(f._g.indexOf(t)!==-1&&46>best)best=46;
-    if(f._c.indexOf(t)!==-1&&36>best)best=36;
-    if(best===0)best=typoScore(f._tw,t);
-    if(best>0){hit++;total+=best}
+/* ---------- Поиск ---------- */
+function typoScore(titleWords, token){
+  if(token.length < 4) return 0;
+  let best = 0;
+  for(const w of titleWords){
+    if(w.length < 4) continue;
+    const d = w.length - token.length;
+    if(d > 2 || d < -2) continue;
+    const dd = dist(w, token);
+    if(dd === 1 && best < 60) best = 60;
+    if(dd === 2 && token.length >= 7 && best < 40) best = 40;
   }
-  if(hit>0)out.push({f:f,score:total+hit*40+f.rating,hit:hit});
+  return best;
 }
-out.sort(function(a,b){if(b.hit!==a.hit)return b.hit-a.hit;return b.score-a.score});
-return out;
+function runSearch(text){
+  const value = String(text).trim();
+  const started = performance.now();
+  queryWords = words(value);
+  found = [];
+  for(const f of library){
+    if(queryWords.length === 0){
+      f.score = f.rating; f.hits = 0;
+      found.push(f);
+      continue;
+    }
+    let total = 0, hits = 0;
+    for(const t of queryWords){
+      let best = 0;
+      if(f._year === t) best = 130;
+      if(f._title.indexOf(t) !== -1){
+        const v = f._title.indexOf(t) === 0 ? 130 : 95;
+        if(v > best) best = v;
+      }
+      if(f._people.indexOf(t) !== -1 && best < 65) best = 65;
+      if(f._genres.indexOf(t) !== -1 && best < 50) best = 50;
+      if(f._country.indexOf(t) !== -1 && best < 40) best = 40;
+      if(best === 0) best = typoScore(f._tw, t);
+      if(best > 0){ hits = hits + 1; total = total + best; }
+    }
+    if(hits > 0){
+      f.score = total + hits * 40 + f.rating;
+      f.hits = hits;
+      found.push(f);
+    }
+  }
+  found.sort(function(a, b){
+    if(b.hits !== a.hits) return b.hits - a.hits;
+    return b.score - a.score;
+  });
+  lastMs = Math.round((performance.now() - started) * 10) / 10;
+  renderAll();
+  if(queryWords.length === 0){
+    setStatus("Показан весь каталог: " + library.length + " " + plural(library.length, "фильм", "фильма", "фильмов") + ".");
+    byId("notice").hidden = true;
+  }else if(found.length === 0){
+    setStatus("По запросу «" + value + "» ничего не найдено.");
+    byId("noticeText").textContent = "Проверьте раскладку или попробуйте другое слово: нолан, миядзаки, 1994, комедия.";
+    byId("notice").hidden = false;
+  }else{
+    setStatus("Найдено " + found.length + " " + plural(found.length, "совпадение", "совпадения", "совпадений") + " за " + lastMs + " мс.");
+    byId("notice").hidden = true;
+  }
 }
-function highlight(text){var low=String(text).toLowerCase(),at=-1,len=0,i,p;
-for(i=0;i<tokens.length;i++){p=low.indexOf(tokens[i]);if(p!==-1&&(at===-1||p<at)){at=p;len=tokens[i].length}}
-if(at===-1)return esc(text);
-return esc(text.slice(0,at))+"<mark>"+esc(text.slice(at,at+len))+"</mark>"+esc(text.slice(at+len))}
+function highlight(text){
+  const low = String(text).toLowerCase();
+  let at = -1, len = 0;
+  for(const t of queryWords){
+    const p = low.indexOf(t);
+    if(p !== -1 && (at === -1 || p < at)){ at = p; len = t.length; }
+  }
+  if(at === -1) return esc(text);
+  return esc(text.slice(0, at)) + "<mark>" + esc(text.slice(at, at + len)) + "</mark>" + esc(text.slice(at + len));
+}
 
+/* ---------- Фильтры и сортировка ---------- */
 function passes(f){
-if(f.year>0&&(f.year<filters.y1||f.year>filters.y2))return false;
-if(f.rating<filters.min)return false;
-if(f.min>0&&f.min>filters.dur)return false;
-if(filters.country!==ALL&&f.country!==filters.country)return false;
-if(filters.only&&indexOfId(watchlist,f.id)===-1)return false;
-if(filters.genres.length>0){var ok=false;
-  for(var i=0;i<filters.genres.length;i++)if(f.genres.indexOf(filters.genres[i])!==-1)ok=true;
-  if(!ok)return false}
-return true;
+  if(f.year > 0 && (f.year < filters.y1 || f.year > filters.y2)) return false;
+  if(f.rating < filters.rating) return false;
+  if(f.min > 0 && f.min > filters.dur) return false;
+  if(filters.country !== ALL && f.country !== filters.country) return false;
+  if(filters.only && indexOfId(watchlist, f.id) === -1) return false;
+  if(filters.genres.length > 0){
+    let ok = false;
+    for(const g of filters.genres) if(f.genres.indexOf(g) !== -1) ok = true;
+    if(!ok) return false;
+  }
+  return true;
 }
-function applyView(){
-visible=[];
-for(var i=0;i<matches.length;i++)if(passes(matches[i].f))visible.push(matches[i]);
-if(sortMode==="rating")visible.sort(function(a,b){return b.f.rating-a.f.rating});
-else if(sortMode==="new")visible.sort(function(a,b){return b.f.year-a.f.year});
-else if(sortMode==="old")visible.sort(function(a,b){return a.f.year-b.f.year});
-else if(sortMode==="az")visible.sort(function(a,b){return a.f.title.localeCompare(b.f.title,"ru")});
-else if(sortMode==="short")visible.sort(function(a,b){var x=a.f.min>0?a.f.min:9999,y=b.f.min>0?b.f.min:9999;return x-y});
-else visible.sort(function(a,b){if(b.hit!==a.hit)return b.hit-a.hit;return b.score-a.score});
+function applyFilters(){
+  shown = [];
+  for(const f of found) if(passes(f)) shown.push(f);
+  if(sortBy === "rating") shown.sort(function(a, b){ return b.rating - a.rating; });
+  else if(sortBy === "new") shown.sort(function(a, b){ return b.year - a.year; });
+  else if(sortBy === "old") shown.sort(function(a, b){ return a.year - b.year; });
+  else if(sortBy === "az") shown.sort(function(a, b){ return a.title.localeCompare(b.title, "ru"); });
+  else if(sortBy === "short") shown.sort(function(a, b){
+    const x = a.min > 0 ? a.min : 9999, y = b.min > 0 ? b.min : 9999;
+    return x - y;
+  });
+  else shown.sort(function(a, b){
+    if(b.hits !== a.hits) return b.hits - a.hits;
+    return b.score - a.score;
+  });
 }
-function filmsOf(items){var o=[],i;for(i=0;i<items.length;i++)o.push(items[i].f);return o}
-function countGenres(fs){var names=[],nums=[],i,j,g,at;
-for(i=0;i<fs.length;i++)for(j=0;j<fs[i].genres.length;j++){g=fs[i].genres[j];at=names.indexOf(g);
-if(at===-1){names.push(g);nums.push(1)}else nums[at]++}
-var rows=[];for(i=0;i<names.length;i++)rows.push({name:names[i],n:nums[i]});
-rows.sort(function(a,b){return b.n-a.n});return rows}
-function countCountries(fs){var n=[],i;for(i=0;i<fs.length;i++)if(n.indexOf(fs[i].country)===-1)n.push(fs[i].country);
-n.sort(function(a,b){return a.localeCompare(b,"ru")});return n}
-function countDecades(fs){var names=[],nums=[],i,l,at;
-for(i=0;i<fs.length;i++){if(fs[i].year<=0)continue;l=Math.floor(fs[i].year/10)*10+"-е";at=names.indexOf(l);
-if(at===-1){names.push(l);nums.push(1)}else nums[at]++}
-var rows=[];for(i=0;i<names.length;i++)rows.push({name:names[i],n:nums[i],d:Number(names[i].slice(0,4))});
-rows.sort(function(a,b){return a.d-b.d});return rows}
 
-function wrapTitle(t,lim){var ws=String(t).split(" "),lines=[],line="",used=0,i,w;
-for(i=0;i<ws.length;i++){w=ws[i];if(lines.length===3)break;
-if(line===""){line=w;used++}else if((line+" "+w).length<=lim){line=line+" "+w;used++}
-else{lines.push(line);line=w;used++}}
-if(lines.length<3&&line!=="")lines.push(line);
-if(used<ws.length&&lines.length>0)lines[lines.length-1]+="…";return lines}
+/* ---------- Постеры ---------- */
+function wrapTitle(text, limit){
+  const ws = String(text).split(" ");
+  const lines = [];
+  let line = "";
+  for(const w of ws){
+    if(lines.length === 3) break;
+    if(line === "") line = w;
+    else if((line + " " + w).length <= limit) line = line + " " + w;
+    else { lines.push(line); line = w; }
+  }
+  if(lines.length < 3 && line !== "") lines.push(line);
+  return lines;
+}
 function posterSVG(f){
-seq++;var gid="pg"+seq,pair=PAIR[f.genres[0]];
-if(!pair)pair=["#6b3ad4","#0d7490"];
-var motif=hashText(f.title)%4,shapes="";
-if(motif===0)shapes='<circle cx="150" cy="152" r="84" fill="'+pair[1]+'" opacity=".55"/><path d="M0 250h300v200H0z" fill="#fff" opacity=".14"/>';
-else if(motif===1)shapes='<rect x="52" y="58" width="34" height="232" rx="17" fill="'+pair[1]+'" opacity=".6"/><rect x="112" y="96" width="34" height="194" rx="17" fill="#fff" opacity=".24"/><rect x="172" y="40" width="34" height="250" rx="17" fill="'+pair[1]+'" opacity=".45"/>';
-else if(motif===2)shapes='<circle cx="150" cy="178" r="118" fill="none" stroke="'+pair[1]+'" stroke-width="10" stroke-opacity=".5"/><circle cx="150" cy="178" r="52" fill="'+pair[1]+'" opacity=".6"/>';
-else shapes='<path d="M0 300L96 148l70 96 54-70 80 126z" fill="'+pair[1]+'" opacity=".55"/><circle cx="228" cy="84" r="34" fill="#fff" opacity=".3"/>';
-var lines=wrapTitle(f.title,15),txt="",i,holes="";
-for(i=0;i<lines.length;i++)txt+='<text x="22" y="'+(348+i*30)+'" fill="#fff" font-family="Georgia,serif" font-size="25">'+esc(lines[i])+"</text>";
-for(i=0;i<9;i++)holes+='<rect x="6" y="'+(26+i*48)+'" width="11" height="21" rx="3" fill="#000" opacity=".26"/>';
-var year=f.year>0?String(f.year):"—";
-return '<svg viewBox="0 0 300 450" role="img" aria-label="Постер: '+esc(f.title)+'">'+
-'<defs><linearGradient id="'+gid+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="'+pair[0]+'"/><stop offset="100%" stop-color="'+pair[1]+'"/></linearGradient></defs>'+
-'<rect width="300" height="450" fill="url(#'+gid+')"/>'+shapes+holes+
-'<rect y="300" width="300" height="150" fill="#000" opacity=".46"/>'+txt+
-'<text x="22" y="428" fill="#fff" font-family="monospace" font-size="18">'+esc(year)+"</text></svg>";
+  posterSeq = posterSeq + 1;
+  const gid = "grad" + posterSeq;
+  let pair = PAIR[f.genres[0]];
+  if(!pair) pair = ["#6b3ad4", "#0d7490"];
+  const motif = hashText(f.title) % 4;
+  let shapes = "";
+  if(motif === 0){
+    shapes = '<circle cx="150" cy="150" r="84" fill="' + pair[1] + '" opacity=".55"/><path d="M0 250h300v200H0z" fill="#fff" opacity=".14"/>';
+  }else if(motif === 1){
+    shapes = '<rect x="52" y="58" width="34" height="232" rx="17" fill="' + pair[1] + '" opacity=".6"/><rect x="112" y="96" width="34" height="194" rx="17" fill="#fff" opacity=".24"/><rect x="172" y="40" width="34" height="250" rx="17" fill="' + pair[1] + '" opacity=".45"/>';
+  }else if(motif === 2){
+    shapes = '<circle cx="150" cy="176" r="116" fill="none" stroke="' + pair[1] + '" stroke-width="10" stroke-opacity=".5"/><circle cx="150" cy="176" r="52" fill="' + pair[1] + '" opacity=".6"/>';
+  }else{
+    shapes = '<path d="M0 300L96 148l70 96 54-70 80 126z" fill="' + pair[1] + '" opacity=".55"/><circle cx="228" cy="84" r="34" fill="#fff" opacity=".3"/>';
+  }
+  const lines = wrapTitle(f.title, 15);
+  let txt = "";
+  for(let i = 0; i < lines.length; i++){
+    txt = txt + '<text x="22" y="' + (348 + i * 30) + '" fill="#fff" font-family="Georgia,serif" font-size="25">' + esc(lines[i]) + "</text>";
+  }
+  let holes = "";
+  for(let i = 0; i < 9; i++){
+    holes = holes + '<rect x="6" y="' + (26 + i * 48) + '" width="11" height="21" rx="3" fill="#000" opacity=".26"/>';
+  }
+  const year = f.year > 0 ? String(f.year) : "—";
+  return '<svg viewBox="0 0 300 450" role="img" aria-label="Постер: ' + esc(f.title) + '">' +
+    '<defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="1" y2="1">' +
+    '<stop offset="0%" stop-color="' + pair[0] + '"/><stop offset="100%" stop-color="' + pair[1] + '"/></linearGradient></defs>' +
+    '<rect width="300" height="450" fill="url(#' + gid + ')"/>' + shapes + holes +
+    '<rect y="300" width="300" height="150" fill="#000" opacity=".46"/>' + txt +
+    '<text x="22" y="428" fill="#fff" font-family="monospace" font-size="18">' + esc(year) + "</text></svg>";
 }
-function findFilm(id){var i;
-for(i=0;i<matches.length;i++)if(matches[i].f.id===id)return matches[i].f;
-for(i=0;i<library.length;i++)if(library[i].id===id)return library[i];
-for(i=0;i<watchlist.length;i++)if(watchlist[i].id===id)return watchlist[i];
-return null}
-function rateLabel(f){return f.rating>0?f.rating.toFixed(1):"—"}
-function metaHTML(f){var y=f.year>0?String(f.year):"—",m=f.min>0?f.min+" мин":"—";
-return '<p class="meta"><span>'+esc(y)+'</span><span class="d"></span><span>'+esc(m)+'</span><span class="d"></span><span>'+esc(f.country)+"</span></p>"}
-function saveBtn(f,small){var saved=indexOfId(watchlist,f.id)!==-1;
-return '<button class="'+(saved?"btn saved-btn":"btn acc")+(small?" sm":"")+'" type="button" data-act="save" aria-pressed="'+saved+'">'+
-'<svg class="ic"><use href="'+(saved?"#i-check":"#i-plus")+'"/></svg><span>'+(saved?"В списке":"Посмотрим")+"</span></button>"}
-function cardHTML(m){var f=m.f,tag=f.custom?'<span class="tag">свой</span>':"";
-return '<li class="card" data-id="'+esc(f.id)+'">'+
-'<button class="open" type="button" data-act="open" aria-label="Подробности: '+esc(f.title)+'"><span class="poster">'+posterSVG(f)+tag+'<span class="stamp">★ '+esc(rateLabel(f))+"</span></span></button>"+
-'<div class="body"><h3 class="title">'+highlight(f.title)+"</h3>"+metaHTML(f)+
-'<p class="gen">'+esc(f.genres.slice(0,3).join(" · "))+"</p>"+
-'<div class="acts"><button class="btn ghost sm" type="button" data-act="open">Подробнее</button>'+saveBtn(f,true)+"</div></div></li>"}
-function watchHTML(f,i){var checked=selected.indexOf(f.id)!==-1?"checked":"",up=i===0?"disabled":"",down=i===watchlist.length-1?"disabled":"",cid="pick-"+esc(f.id);
-return '<li class="card w" data-id="'+esc(f.id)+'" draggable="true">'+
-'<div class="wtop"><input class="pick" type="checkbox" id="'+cid+'" data-act="pick" '+checked+'>'+
-'<label class="sr" for="'+cid+'">Выбрать «'+esc(f.title)+'»</label><span class="order">'+(i+1)+'</span>'+
-'<span class="grip" aria-hidden="true"><svg class="ic"><use href="#i-grip"/></svg></span></div>'+
-'<button class="open" type="button" data-act="open" aria-label="Подробности: '+esc(f.title)+'"><span class="poster">'+posterSVG(f)+"</span></button>"+
-'<div class="body"><h3 class="title">'+esc(f.title)+"</h3>"+metaHTML(f)+
-'<div class="acts"><span class="mov">'+
-'<button class="ib sm" type="button" data-act="up" '+up+' aria-label="Выше"><svg class="ic"><use href="#i-up"/></svg></button>'+
-'<button class="ib sm" type="button" data-act="down" '+down+' aria-label="Ниже"><svg class="ic"><use href="#i-down"/></svg></button></span>'+
-'<button class="btn danger sm" type="button" data-act="del"><svg class="ic"><use href="#i-trash"/></svg><span>Убрать</span></button></div></div></li>"}
-function emptyHTML(t,p){return '<li class="empty"><svg class="ic ic-l"><use href="#i-film"/></svg><b>'+esc(t)+"</b><p>"+esc(p)+"</p></li>"}
 
-function renderResults(){
-applyView();
-$("#count").textContent=String(visible.length);
-$("#hfound").textContent=String(visible.length);
-$("#htotal").textContent=String(library.length);
-$("#hms").textContent=String(lastMs);
-var list=$("#list");
-if(matches.length===0)list.innerHTML=emptyHTML("Ничего не найдено","Попробуйте другое слово: нолан, миядзаки, 1994, комедия.");
-else if(visible.length===0)list.innerHTML=emptyHTML("Под эти фильтры ничего не подходит","Найдено "+matches.length+", но фильтры их отсекают. Нажмите «Сбросить всё».");
-else{
-  var shown=visible.slice(0,120),html="",i;
-  for(i=0;i<shown.length;i++)html+=cardHTML(shown[i]);
-  if(visible.length>shown.length)html+='<li class="empty"><b>Показаны первые 120 из '+visible.length+'</b><p>Уточните запрос или включите фильтры.</p></li>';
-  list.innerHTML=html;
+/* ---------- Разметка карточек ---------- */
+function metaHTML(f){
+  const y = f.year > 0 ? String(f.year) : "—";
+  const m = f.min > 0 ? f.min + " мин" : "—";
+  return '<p class="meta"><span>' + esc(y) + '</span><span class="d"></span><span>' + esc(m) +
+    '</span><span class="d"></span><span>' + esc(f.country) + "</span></p>";
 }
-renderStats();
+function saveButton(f, small){
+  const saved = indexOfId(watchlist, f.id) !== -1;
+  const cls = saved ? "btn savedbtn" : "btn acc";
+  const size = small ? " sm" : "";
+  const icon = saved ? "#i-check" : "#i-plus";
+  const label = saved ? "В списке" : "Посмотрим";
+  return '<button class="' + cls + size + '" type="button" data-act="save" aria-pressed="' + saved + '">' +
+    '<svg class="ic"><use href="' + icon + '"/></svg><span>' + label + "</span></button>";
 }
-function renderWatch(){
-$("#wcount").textContent=String(watchlist.length);
-$("#topcount").textContent=String(watchlist.length);
-var m=0,i;for(i=0;i<watchlist.length;i++)m+=watchlist[i].min;
-$("#whours").textContent=hoursText(m);
-var html="";
-if(watchlist.length===0)html=emptyHTML("Список «Посмотрим» пуст","Добавьте фильм кнопкой «Посмотрим» или нажмите «Мне повезёт».");
-else for(i=0;i<watchlist.length;i++)html+=watchHTML(watchlist[i],i);
-$("#list2").innerHTML=html;
-var all=watchlist.length>0&&selected.length===watchlist.length;
-$("#selall").textContent=all?"Снять выбор":"Выбрать все";
-$("#selall").disabled=watchlist.length===0;
-$("#delSel").disabled=selected.length===0;
-$("#clear").disabled=watchlist.length===0;
-$("#exp").disabled=watchlist.length===0;
-$("#selinfo").textContent=selected.length>0?"Выбрано: "+selected.length:"";
-renderStats();
+function cardHTML(f){
+  let tag = "";
+  if(f.custom) tag = '<span class="tag">свой</span>';
+  return '<li class="card" data-id="' + esc(f.id) + '">' +
+    '<button class="open" type="button" data-act="open" aria-label="Подробности: ' + esc(f.title) + '">' +
+    '<span class="poster">' + posterSVG(f) + tag + '<span class="stamp">★ ' + f.rating.toFixed(1) + "</span></span></button>" +
+    '<div class="body"><h3 class="title">' + highlight(f.title) + "</h3>" + metaHTML(f) +
+    '<p class="gen">' + esc(f.genres.slice(0, 3).join(" · ")) + "</p>" +
+    '<div class="acts"><button class="btn ghost sm" type="button" data-act="open">Подробнее</button>' +
+    saveButton(f, true) + "</div></div></li>";
 }
-function renderGenres(){
-var rows=countGenres(library),names=[],i,on,html="";
-for(i=0;i<rows.length;i++)names.push(rows[i].name);
-for(i=0;i<filters.genres.length;i++)if(names.indexOf(filters.genres[i])===-1)rows.push({name:filters.genres[i],n:0});
-for(i=0;i<rows.length;i++){on=filters.genres.indexOf(rows[i].name)!==-1;
-html+='<button class="chip" type="button" data-g="'+esc(rows[i].name)+'" aria-pressed="'+on+'">'+esc(rows[i].name)+" · "+rows[i].n+"</button>"}
-$("#genres").innerHTML=html;
+function watchCardHTML(f, i){
+  const checked = picked.indexOf(f.id) !== -1 ? "checked" : "";
+  const up = i === 0 ? "disabled" : "";
+  const down = i === watchlist.length - 1 ? "disabled" : "";
+  const cid = "pick-" + esc(f.id);
+  return '<li class="card w" data-id="' + esc(f.id) + '" draggable="true">' +
+    '<div class="wtop"><input class="pick" type="checkbox" id="' + cid + '" data-act="pick" ' + checked + ">" +
+    '<label class="sr" for="' + cid + '">Выбрать ' + esc(f.title) + "</label>" +
+    '<span class="order">' + (i + 1) + '</span><span class="grip"><svg class="ic"><use href="#i-grip"/></svg></span></div>' +
+    '<button class="open" type="button" data-act="open" aria-label="Подробности: ' + esc(f.title) + '">' +
+    '<span class="poster">' + posterSVG(f) + "</span></button>" +
+    '<div class="body"><h3 class="title">' + esc(f.title) + "</h3>" + metaHTML(f) +
+    '<div class="acts"><span class="mov">' +
+    '<button class="ib sm" type="button" data-act="up" ' + up + ' aria-label="Выше"><svg class="ic"><use href="#i-up"/></svg></button>' +
+    '<button class="ib sm" type="button" data-act="down" ' + down + ' aria-label="Ниже"><svg class="ic"><use href="#i-down"/></svg></button>' +
+    '</span><button class="btn danger sm" type="button" data-act="remove"><svg class="ic"><use href="#i-trash"/></svg><span>Убрать</span></button>' +
+    "</div></div></li>";
+}
+function emptyBlock(title, text){
+  return '<li class="empty"><svg class="ic ic-l"><use href="#i-film"/></svg><b>' + esc(title) + "</b><p>" + esc(text) + "</p></li>";
+}
+
+/* ---------- Отрисовка ---------- */
+function setStatus(text){ byId("statusText").textContent = text; }
+
+function renderCatalog(){
+  applyFilters();
+  byId("resultCount").textContent = String(shown.length);
+  byId("statFound").textContent = String(shown.length);
+  byId("statTotal").textContent = String(library.length);
+  byId("statMs").textContent = String(lastMs);
+  const box = byId("resultList");
+  if(found.length === 0){
+    box.innerHTML = emptyBlock("Ничего не найдено", "Попробуйте другое слово или нажмите «Показать все».");
+  }else if(shown.length === 0){
+    box.innerHTML = emptyBlock("Фильтры всё отсекли", "Найдено " + found.length + ", но условия слишком строгие. Нажмите «Сбросить всё».");
+  }else{
+    box.innerHTML = shown.map(cardHTML).join("");
+  }
+  renderStats();
+}
+function renderWatchlist(){
+  byId("watchCount").textContent = String(watchlist.length);
+  byId("pillCount").textContent = String(watchlist.length);
+  let minutes = 0;
+  for(const f of watchlist) minutes = minutes + f.min;
+  byId("watchTime").textContent = timeText(minutes);
+  const box = byId("watchList");
+  if(watchlist.length === 0){
+    box.innerHTML = emptyBlock("Список «Посмотрим» пуст", "Добавьте фильм кнопкой «Посмотрим» или нажмите «Мне повезёт».");
+  }else{
+    box.innerHTML = watchlist.map(watchCardHTML).join("");
+  }
+  const all = watchlist.length > 0 && picked.length === watchlist.length;
+  byId("selectAllBtn").textContent = all ? "Снять выбор" : "Выбрать все";
+  byId("selectAllBtn").disabled = watchlist.length === 0;
+  byId("deletePickedBtn").disabled = picked.length === 0;
+  byId("clearBtn").disabled = watchlist.length === 0;
+  byId("exportBtn").disabled = watchlist.length === 0;
+  byId("linkBtn").disabled = watchlist.length === 0;
+  byId("pickedInfo").textContent = picked.length > 0 ? "Выбрано: " + picked.length : "";
+  renderStats();
+}
+function renderGenreChips(){
+  const names = [], nums = [];
+  for(const f of found){
+    for(const g of f.genres){
+      const at = names.indexOf(g);
+      if(at === -1){ names.push(g); nums.push(1); } else nums[at] = nums[at] + 1;
+    }
+  }
+  const rows = [];
+  for(let i = 0; i < names.length; i++) rows.push({name:names[i], n:nums[i]});
+  rows.sort(function(a, b){ return b.n - a.n; });
+  const top = rows.slice(0, 14);
+  for(const g of filters.genres){
+    let has = false;
+    for(const r of top) if(r.name === g) has = true;
+    if(!has) top.push({name:g, n:0});
+  }
+  let html = "";
+  for(const r of top){
+    const on = filters.genres.indexOf(r.name) !== -1;
+    html = html + '<button class="chip" type="button" data-genre="' + esc(r.name) + '" aria-pressed="' + on + '">' +
+      esc(r.name) + " · " + r.n + "</button>";
+  }
+  byId("genreChips").innerHTML = html === "" ? '<span class="hint">Жанры появятся после поиска.</span>' : html;
 }
 function renderCountries(){
-var names=countCountries(library),html='<option value="'+ALL+'">Все страны</option>',i;
-for(i=0;i<names.length;i++)html+='<option value="'+esc(names[i])+'">'+esc(names[i])+"</option>";
-$("#country").innerHTML=html;
-if(names.indexOf(filters.country)!==-1||filters.country===ALL)$("#country").value=filters.country;
-else{filters.country=ALL;$("#country").value=ALL}
+  const names = [];
+  for(const f of found) if(names.indexOf(f.country) === -1) names.push(f.country);
+  names.sort(function(a, b){ return a.localeCompare(b, "ru"); });
+  let html = '<option value="' + ALL + '">Все страны</option>';
+  for(const n of names) html = html + '<option value="' + esc(n) + '">' + esc(n) + "</option>";
+  const sel = byId("countrySelect");
+  sel.innerHTML = html;
+  if(names.indexOf(filters.country) !== -1 || filters.country === ALL){
+    sel.value = filters.country;
+  }else{
+    filters.country = ALL;
+    sel.value = ALL;
+  }
 }
-function setStat(el,v){if(el.textContent===v)return;el.textContent=v;el.classList.remove("bump");
-requestAnimationFrame(function(){el.classList.add("bump")})}
 function renderStats(){
-var fs=filmsOf(visible),m=0,s=0,n=0,i;
-for(i=0;i<watchlist.length;i++)m+=watchlist[i].min;
-for(i=0;i<fs.length;i++)if(fs[i].rating>0){s+=fs[i].rating;n++}
-setStat($("#st1"),String(fs.length));
-setStat($("#st2"),String(watchlist.length));
-setStat($("#st3"),String(Math.round(m/60)));
-setStat($("#st4"),n>0?(s/n).toFixed(1):"—");
-drawChart($("#chart1"),countGenres(fs).slice(0,8));
-drawChart($("#chart2"),countDecades(fs));
-}
-function drawChart(box,rows){
-box.innerHTML="";
-if(rows.length===0){var p=document.createElement("p");p.className="hint";p.textContent="Нет данных для диаграммы.";box.appendChild(p);return}
-var max=1,i;for(i=0;i<rows.length;i++)if(rows[i].n>max)max=rows[i].n;
-for(i=0;i<rows.length;i++){
-  var row=document.createElement("div");row.className="crow";
-  var l=document.createElement("span");l.className="cl";l.textContent=rows[i].name;
-  var t=document.createElement("div");t.className="ct";
-  var b=document.createElement("div");b.className="cb";b.dataset.hue=String(i%8);
-  b.style.width=Math.round(rows[i].n/max*100)+"%";
-  var v=document.createElement("span");v.className="cv";v.textContent=String(rows[i].n);
-  t.appendChild(b);row.appendChild(l);row.appendChild(t);row.appendChild(v);box.appendChild(row);
-}
-}
-function renderSaved(){
-var html="",i;
-for(i=0;i<savedViews.length;i++)
-html+='<span class="sview"><b data-apply="'+i+'">'+esc(savedViews[i].name)+'</b>'+
-'<button type="button" data-drop="'+i+'" aria-label="Удалить вид '+esc(savedViews[i].name)+'"><svg class="ic" style="width:12px;height:12px"><use href="#i-x"/></svg></button></span>';
-$("#savedviews").innerHTML=html===""?'<span class="hint">Своих видов пока нет.</span>':html;
-}
-function renderSug(){
-var sug=$("#sug");
-if($("#q").value.trim()===""||visible.length===0){sug.hidden=true;sug.innerHTML="";return}
-var items=visible.slice(0,6),html="",i,f;
-for(i=0;i<items.length;i++){f=items[i].f;
-html+='<li data-id="'+esc(f.id)+'"><svg class="ic"><use href="#i-film"/></svg><span>'+highlight(f.title)+"</span><em>"+f.year+" · ★"+esc(rateLabel(f))+"</em></li>"}
-sug.innerHTML=html;sug.hidden=false;
-}
-function renderAll(){renderGenres();renderCountries();renderResults();if(document.activeElement===$("#q"))renderSug()}
-function setStatus(t){$("#status").textContent=t}
+  byId("tileFound").textContent = String(shown.length);
+  byId("tileSaved").textContent = String(watchlist.length);
+  let minutes = 0;
+  for(const f of watchlist) minutes = minutes + f.min;
+  byId("tileHours").textContent = String(Math.round(minutes / 60));
+  let sum = 0, count = 0;
+  for(const f of shown) if(f.rating > 0){ sum = sum + f.rating; count = count + 1; }
+  byId("tileRating").textContent = count > 0 ? (sum / count).toFixed(1) : "—";
 
-function runSearch(text){
-var value=String(text).trim(),started=performance.now();
-tokens=words(value);
-matches=searchLocal(tokens);
-lastMs=Math.round((performance.now()-started)*10)/10;
-renderAll();
-if(value===""){setStatus("Показан весь каталог: "+library.length+" "+plural(library.length,"фильм","фильма","фильмов")+".");$("#notice").hidden=true}
-else if(matches.length===0){setStatus("По запросу «"+value+"» ничего не найдено.");
-$("#noticetext").textContent="Совпадений нет. Попробуйте другое слово или сбросьте фильтры.";$("#notice").hidden=false}
-else{setStatus("Найдено "+matches.length+" "+plural(matches.length,"совпадение","совпадения","совпадений")+" за "+lastMs+" мс.");$("#notice").hidden=true}
+  const gn = [], gc = [];
+  for(const f of shown){
+    for(const g of f.genres){
+      const at = gn.indexOf(g);
+      if(at === -1){ gn.push(g); gc.push(1); } else gc[at] = gc[at] + 1;
+    }
+  }
+  const genreRows = [];
+  for(let i = 0; i < gn.length; i++) genreRows.push({name:gn[i], n:gc[i]});
+  genreRows.sort(function(a, b){ return b.n - a.n; });
+  drawChart(byId("genreChart"), genreRows.slice(0, CHART_MAX));
+
+  const dn = [], dc = [];
+  for(const f of shown){
+    if(f.year <= 0) continue;
+    const label = Math.floor(f.year / 10) * 10 + "-е";
+    const at = dn.indexOf(label);
+    if(at === -1){ dn.push(label); dc.push(1); } else dc[at] = dc[at] + 1;
+  }
+  const decadeRows = [];
+  for(let i = 0; i < dn.length; i++) decadeRows.push({name:dn[i], n:dc[i], d:Number(dn[i].slice(0, 4))});
+  decadeRows.sort(function(a, b){ return a.d - b.d; });
+  drawChart(byId("decadeChart"), decadeRows);
+}
+function drawChart(box, rows){
+  if(!box) return;
+  box.innerHTML = "";
+  if(rows.length === 0){
+    const p = document.createElement("p");
+    p.className = "hint";
+    p.textContent = "Нет данных для диаграммы.";
+    box.appendChild(p);
+    return;
+  }
+  let max = 1;
+  for(const r of rows) if(r.n > max) max = r.n;
+  for(let i = 0; i < rows.length; i++){
+    const row = document.createElement("div");
+    row.className = "crow";
+    const label = document.createElement("span");
+    label.className = "cl";
+    label.textContent = rows[i].name;
+    const track = document.createElement("div");
+    track.className = "ct";
+    const bar = document.createElement("div");
+    bar.className = "cb";
+    bar.setAttribute("data-hue", String(i % 8));
+    bar.style.width = Math.round(rows[i].n / max * 100) + "%";
+    const value = document.createElement("span");
+    value.className = "cv";
+    value.textContent = String(rows[i].n);
+    track.appendChild(bar);
+    row.appendChild(label);
+    row.appendChild(track);
+    row.appendChild(value);
+    box.appendChild(row);
+  }
+}
+function renderAll(){
+  renderGenreChips();
+  renderCountries();
+  renderCatalog();
+}
+function renderSuggest(){
+  const box = byId("sug");
+  if(byId("q").value.trim() === "" || shown.length === 0){ box.hidden = true; box.innerHTML = ""; return; }
+  const items = shown.slice(0, 6);
+  let html = "";
+  for(const f of items){
+    html = html + '<li data-id="' + esc(f.id) + '"><svg class="ic"><use href="#i-film"/></svg>' +
+      "<span>" + highlight(f.title) + "</span><em>" + f.year + " · ★" + f.rating.toFixed(1) + "</em></li>";
+  }
+  box.innerHTML = html;
+  box.hidden = false;
+}
+function closeSuggest(){
+  byId("sug").hidden = true;
+  byId("sug").innerHTML = "";
 }
 
-function addFilm(id){
-var f=findFilm(id);
-if(!f||indexOfId(watchlist,id)!==-1)return;
-watchlist.push(copyFilm(f));renderWatch();renderResults();saveState();
-say("«"+f.title+"» в списке «Посмотрим»",function(){
-  var at=indexOfId(watchlist,id);if(at!==-1)watchlist.splice(at,1);
-  renderWatch();renderResults();saveState();say("Добавление отменено",null)});
+/* ---------- Действия со списком ---------- */
+function addToWatch(id){
+  const f = findFilm(id);
+  if(!f) return;
+  if(indexOfId(watchlist, id) !== -1) return;
+  watchlist.push(copyFilm(f));
+  renderWatchlist();
+  renderCatalog();
+  saveState();
+  say("«" + f.title + "» добавлен в «Посмотрим»", function(){
+    const at = indexOfId(watchlist, id);
+    if(at !== -1) watchlist.splice(at, 1);
+    renderWatchlist(); renderCatalog(); saveState();
+    say("Добавление отменено", null);
+  });
 }
-function removeFilm(id){
-var at=indexOfId(watchlist,id);if(at===-1)return;
-var snap=watchlist.slice(),title=watchlist[at].title;
-watchlist.splice(at,1);selected=selected.filter(function(v){return v!==id});
-renderWatch();renderResults();saveState();
-say("«"+title+"» убран из списка",function(){restoreWatch(snap)});
+function removeFromWatch(id){
+  const at = indexOfId(watchlist, id);
+  if(at === -1) return;
+  const snapshot = watchlist.slice();
+  const title = watchlist[at].title;
+  watchlist.splice(at, 1);
+  picked = picked.filter(function(v){ return v !== id; });
+  renderWatchlist(); renderCatalog(); saveState();
+  say("«" + title + "» убран из списка", function(){
+    watchlist = snapshot.slice(); picked = [];
+    renderWatchlist(); renderCatalog(); saveState();
+    say("Список восстановлен", null);
+  });
 }
-function restoreWatch(snap){watchlist=snap.slice();selected=[];renderWatch();renderResults();saveState();say("Список восстановлен",null)}
-function toggleSave(id){
-if(indexOfId(watchlist,id)!==-1)removeFilm(id);else addFilm(id);
-if(drawerId===id&&!$("#drawer").hidden){var f=findFilm(id);if(f)$("#dacts").innerHTML=drawerActs(f)}
+function toggleWatch(id){
+  if(indexOfId(watchlist, id) !== -1) removeFromWatch(id);
+  else addToWatch(id);
+  if(drawerId === id && !byId("drawer").hidden){
+    const f = findFilm(id);
+    if(f) byId("drawerActions").innerHTML = drawerActions(f);
+  }
 }
-function moveFilm(id,step){
-var from=indexOfId(watchlist,id);if(from===-1)return;
-var to=from+step;if(to<0||to>=watchlist.length)return;
-var f=watchlist[from];watchlist.splice(from,1);watchlist.splice(to,0,f);
-renderWatch();saveState();$("#live").textContent="«"+f.title+"» теперь на позиции "+(to+1);
+function moveWatch(id, step){
+  const from = indexOfId(watchlist, id);
+  if(from === -1) return;
+  const to = from + step;
+  if(to < 0 || to >= watchlist.length) return;
+  const f = watchlist[from];
+  watchlist.splice(from, 1);
+  watchlist.splice(to, 0, f);
+  renderWatchlist(); saveState();
+  byId("liveRegion").textContent = "«" + f.title + "» теперь на позиции " + (to + 1);
 }
-function reorder(a,b){
-var from=indexOfId(watchlist,a),to=indexOfId(watchlist,b);
-if(from===-1||to===-1||from===to)return;
-var f=watchlist[from];watchlist.splice(from,1);watchlist.splice(to,0,f);
-renderWatch();saveState();
+function reorderWatch(a, b){
+  const from = indexOfId(watchlist, a), to = indexOfId(watchlist, b);
+  if(from === -1 || to === -1 || from === to) return;
+  const f = watchlist[from];
+  watchlist.splice(from, 1);
+  watchlist.splice(to, 0, f);
+  renderWatchlist(); saveState();
+  byId("liveRegion").textContent = "«" + f.title + "» перемещён на позицию " + (to + 1);
+}
+function deleteFromCatalog(id){
+  const at = indexOfId(library, id);
+  if(at === -1) return;
+  const libSnapshot = library.slice();
+  const watchSnapshot = watchlist.slice();
+  const title = library[at].title;
+  library.splice(at, 1);
+  watchlist = watchlist.filter(function(f){ return f.id !== id; });
+  picked = picked.filter(function(v){ return v !== id; });
+  closeDrawer();
+  runSearch(byId("q").value);
+  renderWatchlist();
+  saveState();
+  say("«" + title + "» удалён из каталога", function(){
+    library = libSnapshot.slice();
+    watchlist = watchSnapshot.slice();
+    picked = [];
+    runSearch(byId("q").value);
+    renderWatchlist(); saveState();
+    say("Удаление отменено", null);
+  });
 }
 
-function lockBody(){document.body.classList.add("lock");$("#scrim").hidden=false;
-requestAnimationFrame(function(){$("#scrim").classList.add("on")})}
-function unlockBody(){document.body.classList.remove("lock");$("#scrim").classList.remove("on");
-panelTimer=setTimeout(function(){$("#scrim").hidden=true},280)}
-function factHTML(n,v){return '<div class="fact"><dt>'+esc(n)+"</dt><dd>"+esc(v)+"</dd></div>"}
-function similar(f){
-var rows=[],i,o,s,j;
-for(i=0;i<library.length;i++){o=library[i];if(o.id===f.id)continue;s=0;
-  for(j=0;j<f.genres.length;j++)if(o.genres.indexOf(f.genres[j])!==-1)s++;
-  if(o.director===f.director)s+=2;
-  if(s>0)rows.push({f:o,s:s})}
-rows.sort(function(a,b){if(b.s!==a.s)return b.s-a.s;return b.f.rating-a.f.rating});
-return rows.slice(0,5);
+/* ---------- Панель подробностей ---------- */
+function lockPage(){
+  document.body.classList.add("lock");
+  byId("scrim").hidden = false;
+  requestAnimationFrame(function(){ byId("scrim").classList.add("on"); });
 }
-function drawerActs(f){
-var link="https://www.kinopoisk.ru/index.php?kp_query="+encodeURIComponent(f.title+" "+(f.year>0?f.year:""));
-var html=saveBtn(f,false)+
-'<button class="btn ghost" type="button" data-act="edit"><svg class="ic"><use href="#i-edit"/></svg><span>Изменить</span></button>'+
-'<a class="btn ghost" href="'+esc(link)+'" target="_blank" rel="noopener noreferrer"><svg class="ic"><use href="#i-ext"/></svg><span>Кинопоиск</span></a>';
-if(f.custom)html+='<button class="btn danger" type="button" data-act="drop"><svg class="ic"><use href="#i-trash"/></svg><span>Удалить</span></button>';
-return html;
+function unlockPage(){
+  document.body.classList.remove("lock");
+  byId("scrim").classList.remove("on");
+  clearTimeout(hideTimer);
+  hideTimer = setTimeout(function(){ byId("scrim").hidden = true; }, 280);
+}
+function factHTML(name, value){
+  return '<div class="fact"><dt>' + esc(name) + "</dt><dd>" + esc(value) + "</dd></div>";
+}
+function similarFilms(f){
+  const rows = [];
+  for(const other of library){
+    if(other.id === f.id) continue;
+    let score = 0;
+    for(const g of f.genres) if(other.genres.indexOf(g) !== -1) score = score + 1;
+    if(other.director === f.director) score = score + 2;
+    if(score > 0) rows.push({f:other, s:score});
+  }
+  rows.sort(function(a, b){
+    if(b.s !== a.s) return b.s - a.s;
+    return b.f.rating - a.f.rating;
+  });
+  return rows.slice(0, 5);
+}
+function drawerActions(f){
+  const link = "https://www.kinopoisk.ru/index.php?kp_query=" + encodeURIComponent(f.title + " " + f.year);
+  return saveButton(f, false) +
+    '<button class="btn ghost" type="button" data-act="edit"><svg class="ic"><use href="#i-edit"/></svg><span>Изменить</span></button>' +
+    '<a class="btn ghost" href="' + esc(link) + '" target="_blank" rel="noopener noreferrer"><svg class="ic"><use href="#i-ext"/></svg><span>Кинопоиск</span></a>' +
+    '<button class="btn danger" type="button" data-act="delete"><svg class="ic"><use href="#i-trash"/></svg><span>Удалить</span></button>';
 }
 function openDrawer(id){
-var f=findFilm(id);if(!f)return;
-clearTimeout(panelTimer);
-if(!$("#modal").hidden)closeModal("modal",true);
-if(!$("#syncmodal").hidden)closeModal("syncmodal",true);
-drawerId=id;lastFocus=document.activeElement;
-$("#dtitle").textContent=f.title;
-var year=f.year>0?String(f.year):"—",min=f.min>0?f.min+" мин":"не указана",rating=f.rating>0?f.rating.toFixed(1)+" / 10":"нет оценок";
-var people=f.cast.length>0?f.cast.join(", "):"Состав не указан";
-var rows=similar(f),sim="",i;
-if(rows.length>0){sim='<h3 class="dsub">Похожее из каталога</h3><div class="chips">';
-for(i=0;i<rows.length;i++)sim+='<button class="chip" type="button" data-act="sim" data-id="'+esc(rows[i].f.id)+'">'+esc(rows[i].f.title)+"</button>";
-sim+="</div>"}
-$("#dbody").innerHTML='<div class="dposter">'+posterSVG(f)+"</div>"+
-'<dl class="facts">'+factHTML("Год",year)+factHTML("Длительность",min)+factHTML("Рейтинг",rating)+
-factHTML("Страна",f.country)+factHTML("Режиссёр",f.director)+factHTML("Жанры",f.genres.join(", "))+"</dl>"+
-'<p class="dg">'+esc(f.genres.join(" · "))+"</p>"+
-'<h3 class="dsub">В ролях</h3><p class="dtext">'+esc(people)+"</p>"+sim;
-$("#dacts").innerHTML=drawerActs(f);
-$("#drawer").hidden=false;lockBody();
-requestAnimationFrame(function(){$("#drawer").classList.add("on")});
-$("#dclose").focus();
+  const f = findFilm(id);
+  if(!f) return;
+  clearTimeout(hideTimer);
+  if(!byId("modal").hidden) closeModal(true);
+  drawerId = id;
+  lastFocus = document.activeElement;
+  byId("drawerTitle").textContent = f.title;
+  const rows = similarFilms(f);
+  let sim = "";
+  if(rows.length > 0){
+    sim = '<h3 class="dsub">Похожее в каталоге</h3><div class="chips">';
+    for(const r of rows){
+      sim = sim + '<button class="chip" type="button" data-act="sim" data-id="' + esc(r.f.id) + '">' + esc(r.f.title) + "</button>";
+    }
+    sim = sim + "</div>";
+  }
+  const people = f.cast.length > 0 ? f.cast.join(", ") : "Состав не указан";
+  const summary = f.genres.join(" · ") + " · " + f.year + " · " + f.country + " · режиссёр " + f.director + " · " + f.min + " мин";
+  byId("drawerBody").innerHTML =
+    '<div class="dposter">' + posterSVG(f) + "</div>" +
+    '<dl class="facts">' +
+      factHTML("Год", String(f.year)) +
+      factHTML("Длительность", f.min + " мин") +
+      factHTML("Рейтинг", f.rating.toFixed(1) + " / 10") +
+      factHTML("Страна", f.country) +
+      factHTML("Режиссёр", f.director) +
+      factHTML("Жанры", f.genres.join(", ")) +
+    "</dl>" +
+    '<p class="dg">' + esc(summary) + "</p>" +
+    '<h3 class="dsub">В ролях</h3><p class="dtext">' + esc(people) + "</p>" + sim;
+  byId("drawerActions").innerHTML = drawerActions(f);
+  byId("drawer").hidden = false;
+  lockPage();
+  requestAnimationFrame(function(){ byId("drawer").classList.add("on"); });
+  byId("drawerClose").focus();
 }
 function closeDrawer(quiet){
-if($("#drawer").hidden)return;
-$("#drawer").classList.remove("on");drawerId="";
-panelTimer=setTimeout(function(){$("#drawer").hidden=true},280);
-if(!quiet)unlockBody();
-if(lastFocus&&typeof lastFocus.focus==="function")lastFocus.focus();
+  const box = byId("drawer");
+  if(box.hidden) return;
+  box.classList.remove("on");
+  drawerId = "";
+  clearTimeout(hideTimer);
+  hideTimer = setTimeout(function(){ box.hidden = true; }, 280);
+  if(!quiet) unlockPage();
+  if(lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
 }
-function openModal(id){
-clearTimeout(panelTimer);
-if(!$("#drawer").hidden)closeDrawer(true);
-lastFocus=document.activeElement;openModalId=id;
-$("#"+id).hidden=false;lockBody();
-requestAnimationFrame(function(){$("#"+id).classList.add("on")});
-}
-function closeModal(id,quiet){
-if($("#"+id).hidden)return;
-$("#"+id).classList.remove("on");openModalId="";
-panelTimer=setTimeout(function(){$("#"+id).hidden=true},280);
-if(!quiet)unlockBody();
-if(lastFocus&&typeof lastFocus.focus==="function")lastFocus.focus();
-}
+
+/* ---------- Форма своего фильма ---------- */
 function clearErrors(){
-var e=["e-title","e-year","e-min","e-genres","e-rating"],f=["f-title","f-year","f-min","f-genres","f-rating"],i;
-for(i=0;i<e.length;i++)$("#"+e[i]).textContent="";
-for(i=0;i<f.length;i++)$("#"+f[i]).setAttribute("aria-invalid","false");
+  const errs = ["eTitle", "eYear", "eMin", "eGenres", "eRating"];
+  for(const id of errs) byId(id).textContent = "";
+  const fields = ["fTitle", "fYear", "fMin", "fGenres", "fRating"];
+  for(const id of fields) byId(id).setAttribute("aria-invalid", "false");
+}
+function setError(fieldId, errId, message){
+  byId(errId).textContent = message;
+  byId(fieldId).setAttribute("aria-invalid", "true");
 }
 function openForm(id){
-editId=typeof id==="string"?id:"";
-clearErrors();
-if(editId!==""){
-  var f=findFilm(editId);if(!f){editId="";return}
-  $("#mtitle").textContent="Изменить: "+f.title;
-  $("#f-title").value=f.title;$("#f-year").value=f.year>0?String(f.year):"";
-  $("#f-min").value=f.min>0?String(f.min):"";$("#f-genres").value=f.genres.join(", ");
-  $("#f-country").value=f.country;$("#f-rating").value=f.rating>0?String(f.rating):"";
-  $("#f-director").value=f.director;$("#f-cast").value=f.cast.join(", ");
-}else{$("#mtitle").textContent="Свой фильм";$("#filmform").reset()}
-openModal("modal");
-$("#f-title").focus();
+  clearTimeout(hideTimer);
+  if(!byId("drawer").hidden) closeDrawer(true);
+  editId = typeof id === "string" ? id : "";
+  lastFocus = document.activeElement;
+  clearErrors();
+  if(editId !== ""){
+    const f = findFilm(editId);
+    if(!f){ editId = ""; return; }
+    byId("modalTitle").textContent = "Изменить фильм";
+    byId("fTitle").value = f.title;
+    byId("fYear").value = String(f.year);
+    byId("fMin").value = String(f.min);
+    byId("fGenres").value = f.genres.join(", ");
+    byId("fCountry").value = f.country;
+    byId("fRating").value = String(f.rating);
+    byId("fDirector").value = f.director;
+    byId("fCast").value = f.cast.join(", ");
+  }else{
+    byId("modalTitle").textContent = "Свой фильм";
+    byId("filmForm").reset();
+  }
+  byId("modal").hidden = false;
+  lockPage();
+  requestAnimationFrame(function(){ byId("modal").classList.add("on"); });
+  byId("fTitle").focus();
 }
-function setError(field,err,msg){$("#"+err).textContent=msg;$("#"+field).setAttribute("aria-invalid","true")}
-function saveForm(){
-clearErrors();
-var title=$("#f-title").value.trim(),yRaw=$("#f-year").value.trim(),mRaw=$("#f-min").value.trim();
-var gRaw=$("#f-genres").value.trim(),rRaw=$("#f-rating").value.trim(),bad=false;
-if(title===""){setError("f-title","e-title","Введите название фильма.");bad=true}
-var year=yRaw===""?0:Number(yRaw);
-if(yRaw!==""&&(isNaN(year)||year<1888||year>2030)){setError("f-year","e-year","Год от 1888 до 2030.");bad=true}
-var min=mRaw===""?0:Number(mRaw);
-if(mRaw!==""&&(isNaN(min)||min<1||min>600)){setError("f-min","e-min","Длительность от 1 до 600.");bad=true}
-var genres=splitList(gRaw);
-if(genres.length===0){setError("f-genres","e-genres","Укажите хотя бы один жанр.");bad=true}
-var rating=rRaw===""?0:Number(rRaw);
-if(rRaw!==""&&(isNaN(rating)||rating<0||rating>10)){setError("f-rating","e-rating","Рейтинг от 0 до 10.");bad=true}
-if(bad){var first=document.querySelector('[aria-invalid="true"]');if(first)first.focus();return}
-var country=$("#f-country").value.trim()===""?"Не указана":$("#f-country").value.trim();
-var director=$("#f-director").value.trim()===""?"Не указан":$("#f-director").value.trim();
-var cast=splitList($("#f-cast").value);
-if(editId!==""){
-  var f=findFilm(editId);
-  if(f){f.title=title;f.year=year;f.min=min;f.genres=genres;f.country=country;f.director=director;
-    f.cast=cast;f.rating=Math.round(rating*10)/10;f.custom=true;prepare(f);
-    var at=indexOfId(watchlist,f.id);if(at!==-1)watchlist[at]=copyFilm(f);
-    say("«"+f.title+"» обновлён",null)}
-}else{
-  customCount++;
-  var nf={id:"u"+customCount+"-"+Date.now(),title:title,year:year,genres:genres,country:country,director:director,
-    cast:cast,min:min,rating:Math.round(rating*10)/10,custom:true};
-  prepare(nf);library.push(nf);
-  say("«"+nf.title+"» добавлен в каталог",null);
+function closeModal(quiet){
+  const box = byId("modal");
+  if(box.hidden) return;
+  box.classList.remove("on");
+  clearTimeout(hideTimer);
+  hideTimer = setTimeout(function(){ box.hidden = true; }, 280);
+  if(!quiet) unlockPage();
+  if(lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
 }
-closeModal("modal");runSearch($("#q").value);renderWatch();saveState();
-}
-function dropFilm(id){
-var at=indexOfId(library,id);if(at===-1)return;
-var libSnap=library.slice(),wSnap=watchlist.slice(),title=library[at].title;
-library.splice(at,1);
-watchlist=watchlist.filter(function(f){return f.id!==id});
-selected=selected.filter(function(v){return v!==id});
-closeDrawer();runSearch($("#q").value);renderWatch();saveState();
-say("«"+title+"» удалён из каталога",function(){
-  library=libSnap.slice();watchlist=wSnap.slice();selected=[];
-  runSearch($("#q").value);renderWatch();saveState();say("Удаление отменено",null)});
-}
+function submitForm(){
+  clearErrors();
+  const title = byId("fTitle").value.trim();
+  const yearRaw = byId("fYear").value.trim();
+  const minRaw = byId("fMin").value.trim();
+  const genresRaw = byId("fGenres").value.trim();
+  const ratingRaw = byId("fRating").value.trim();
+  let bad = false;
 
-function say(text,fn){
-$("#toasttext").textContent=text;undoFn=fn;$("#undo").hidden=fn===null;$("#toast").hidden=false;
-requestAnimationFrame(function(){$("#toast").classList.add("on")});
-clearTimeout(toastTimer);toastTimer=setTimeout(hideSay,6500);
-}
-function hideSay(){
-clearTimeout(toastTimer);$("#toast").classList.remove("on");undoFn=null;
-setTimeout(function(){if(!$("#toast").classList.contains("on"))$("#toast").hidden=true},240);
-}
-function paint(el){var mn=Number(el.min),mx=Number(el.max),v=Number(el.value);
-el.style.setProperty("--fill",Math.round((v-mn)/(mx-mn)*100)+"%")}
-function bindRange(el,label,key,isRating){
-function upd(){
-  var v=Number(el.value);filters[key]=v;
-  label.textContent=isRating?v.toFixed(1):String(v);paint(el);
-  if(key==="y1"&&filters.y1>filters.y2){filters.y2=filters.y1;$("#y2").value=String(filters.y2);$("#y2v").textContent=String(filters.y2);paint($("#y2"))}
-  if(key==="y2"&&filters.y2<filters.y1){filters.y1=filters.y2;$("#y1").value=String(filters.y1);$("#y1v").textContent=String(filters.y1);paint($("#y1"))}
-  renderResults();
-}
-el.addEventListener("input",upd);el.addEventListener("change",upd);
-}
-function sync(){
-$("#y1").value=String(filters.y1);$("#y2").value=String(filters.y2);
-$("#rt").value=String(filters.min);$("#dur").value=String(filters.dur);
-$("#y1v").textContent=String(filters.y1);$("#y2v").textContent=String(filters.y2);
-$("#rtv").textContent=filters.min.toFixed(1);$("#durv").textContent=String(filters.dur);
-paint($("#y1"));paint($("#y2"));paint($("#rt"));paint($("#dur"));
-$("#country").value=filters.country;$("#only").checked=filters.only;$("#sort").value=sortMode;
-}
-function copyFilters(){return {genres:filters.genres.slice(),y1:filters.y1,y2:filters.y2,min:filters.min,dur:filters.dur,country:filters.country,only:filters.only}}
-function useFilters(s){filters.genres=s.genres.slice();filters.y1=s.y1;filters.y2=s.y2;filters.min=s.min;filters.dur=s.dur;filters.country=s.country;filters.only=s.only}
-function applyPreset(name){var p=PRESETS[name];if(!p)return;useFilters(p);sortMode=p.sort;
-sync();renderGenres();renderResults();say("Подборка применена: "+visible.length+" "+plural(visible.length,"фильм","фильма","фильмов"),null)}
-function resetAll(){filters={genres:[],y1:YMIN,y2:YMAX,min:0,dur:DMAX,country:ALL,only:false};sortMode="rel";
-sync();renderGenres();renderResults();say("Фильтры сброшены",null)}
-function setTheme(name){
-document.documentElement.setAttribute("data-theme",name);
-var dark=name==="dark",btn=$("#theme");
-btn.setAttribute("aria-pressed",String(dark));
-btn.setAttribute("aria-label",dark?"Включить светлую тему":"Включить тёмную тему");
-btn.querySelector("use").setAttribute("href",dark?"#i-sun":"#i-moon");
-var meta=document.querySelector('meta[name="theme-color"]');
-if(meta)meta.setAttribute("content",dark?"#0a0812":"#f7f3ec");
-}
-function exportList(){
-if(watchlist.length===0)return;
-var blob=new Blob([JSON.stringify(watchlist,null,2)],{type:"application/json"});
-var url=URL.createObjectURL(blob),a=document.createElement("a");
-a.href=url;a.download="posmotrim.json";
-document.body.appendChild(a);a.click();document.body.removeChild(a);
-URL.revokeObjectURL(url);say("Файл posmotrim.json скачан",null);
-}
-function copyText(text,okMsg){
-if(navigator.clipboard&&navigator.clipboard.writeText){
-  navigator.clipboard.writeText(text).then(function(){say(okMsg,null)},function(){say("Скопируйте текст вручную из поля",null)});
-}else say("Скопируйте текст вручную из поля",null);
-}
+  if(title === ""){ setError("fTitle", "eTitle", "Введите название фильма."); bad = true; }
+  const year = yearRaw === "" ? 0 : Number(yearRaw);
+  if(yearRaw === "" || Number.isNaN(year) || year < 1888 || year > 2030){
+    setError("fYear", "eYear", "Год от 1888 до 2030."); bad = true;
+  }
+  const min = minRaw === "" ? 0 : Number(minRaw);
+  if(minRaw === "" || Number.isNaN(min) || min < 1 || min > 600){
+    setError("fMin", "eMin", "Длительность от 1 до 600."); bad = true;
+  }
+  const genres = splitList(genresRaw);
+  if(genres.length === 0){ setError("fGenres", "eGenres", "Укажите хотя бы один жанр."); bad = true; }
+  const rating = ratingRaw === "" ? 0 : Number(ratingRaw);
+  if(ratingRaw !== "" && (Number.isNaN(rating) || rating < 0 || rating > 10)){
+    setError("fRating", "eRating", "Рейтинг от 0 до 10."); bad = true;
+  }
+  if(bad){
+    const first = document.querySelector('[aria-invalid="true"]');
+    if(first) first.focus();
+    return;
+  }
+  const country = byId("fCountry").value.trim() === "" ? "Не указана" : byId("fCountry").value.trim();
+  const director = byId("fDirector").value.trim() === "" ? "Не указан" : byId("fDirector").value.trim();
+  const cast = byId("fCast").value;
 
-$("#form").addEventListener("submit",function(e){e.preventDefault();clearTimeout(searchTimer);$("#sug").hidden=true;runSearch($("#q").value)});
-$("#q").addEventListener("input",function(){clearTimeout(searchTimer);var v=$("#q").value;
-searchTimer=setTimeout(function(){runSearch(v);renderSug()},170)});
-$("#q").addEventListener("keydown",function(e){if(e.key==="Escape")$("#sug").hidden=true});
-$("#sug").addEventListener("click",function(e){var li=e.target.closest("li");if(!li)return;$("#sug").hidden=true;openDrawer(li.dataset.id)});
-document.addEventListener("click",function(e){if($("#sug").hidden)return;if(e.target.closest("#form"))return;$("#sug").hidden=true});
-$("#quick").addEventListener("click",function(e){var c=e.target.closest("[data-q]");if(!c)return;$("#q").value=c.dataset.q;$("#sug").hidden=true;runSearch(c.dataset.q)});
-$("#genres").addEventListener("click",function(e){
-var c=e.target.closest("[data-g]");if(!c)return;
-var g=c.dataset.g,at=filters.genres.indexOf(g);
-if(at===-1)filters.genres.push(g);else filters.genres.splice(at,1);
-renderGenres();renderResults();
-});
-bindRange($("#y1"),$("#y1v"),"y1",false);
-bindRange($("#y2"),$("#y2v"),"y2",false);
-bindRange($("#rt"),$("#rtv"),"min",true);
-bindRange($("#dur"),$("#durv"),"dur",false);
-$("#country").addEventListener("change",function(){filters.country=$("#country").value;renderResults()});
-$("#only").addEventListener("change",function(){filters.only=$("#only").checked;renderResults()});
-$("#sort").addEventListener("change",function(){sortMode=$("#sort").value;renderResults()});
-$("#reset").addEventListener("click",resetAll);
-$("#presets").addEventListener("click",function(e){var b=e.target.closest("[data-view]");if(!b)return;applyPreset(b.dataset.view)});
-$("#saveview").addEventListener("click",function(){
-var name=$("#viewname").value.trim();
-if(name===""){$("#viewerr").textContent="Введите название вида.";$("#viewname").focus();return}
-$("#viewerr").textContent="";
-savedViews.push({name:name,filters:copyFilters(),sort:sortMode});
-$("#viewname").value="";renderSaved();saveState();say("Вид «"+name+"» сохранён",null);
-});
-$("#savedviews").addEventListener("click",function(e){
-var apply=e.target.closest("[data-apply]");
-if(apply){var v=savedViews[Number(apply.dataset.apply)];if(!v)return;
-  useFilters(v.filters);sortMode=v.sort;sync();renderGenres();renderResults();
-  say("Вид «"+v.name+"» применён: "+visible.length,null);return}
-var drop=e.target.closest("[data-drop]");
-if(drop){var i=Number(drop.dataset.drop),snap=savedViews.slice(),name=savedViews[i].name;
-  savedViews.splice(i,1);renderSaved();saveState();
-  say("Вид «"+name+"» удалён",function(){savedViews=snap.slice();renderSaved();saveState();say("Вид восстановлен",null)})}
-});
-$("#lucky").addEventListener("click",function(){
-applyView();
-if(visible.length===0){say("Под текущие фильтры ничего не подходит.",null);return}
-var f=visible[Math.floor(Math.random()*visible.length)].f;
-openDrawer(f.id);say("На вечер выбран «"+f.title+"»",null);
-});
-$("#addfilm").addEventListener("click",function(){openForm("")});
-$("#exp").addEventListener("click",exportList);
-$("#vgrid").addEventListener("click",function(){
-$("#list").classList.remove("rows");$("#list2").classList.remove("rows");
-$("#vgrid").classList.add("on");$("#vrows").classList.remove("on");
-$("#vgrid").setAttribute("aria-pressed","true");$("#vrows").setAttribute("aria-pressed","false")});
-$("#vrows").addEventListener("click",function(){
-$("#list").classList.add("rows");$("#list2").classList.add("rows");
-$("#vrows").classList.add("on");$("#vgrid").classList.remove("on");
-$("#vrows").setAttribute("aria-pressed","true");$("#vgrid").setAttribute("aria-pressed","false")});
-$("#list").addEventListener("click",function(e){
-var b=e.target.closest("[data-act]"),card=e.target.closest(".card");
-if(!b||!card)return;
-if(b.dataset.act==="open")openDrawer(card.dataset.id);
-if(b.dataset.act==="save")toggleSave(card.dataset.id);
-});
-$("#list2").addEventListener("click",function(e){
-var b=e.target.closest("[data-act]"),card=e.target.closest(".card");
-if(!b||!card)return;
-var id=card.dataset.id;
-if(b.dataset.act==="open")openDrawer(id);
-if(b.dataset.act==="del")removeFilm(id);
-if(b.dataset.act==="up")moveFilm(id,-1);
-if(b.dataset.act==="down")moveFilm(id,1);
-});
-$("#list2").addEventListener("change",function(e){
-var box=e.target.closest('[data-act="pick"]'),card=e.target.closest(".card");
-if(!box||!card)return;
-var id=card.dataset.id,at=selected.indexOf(id);
-if(box.checked&&at===-1)selected.push(id);
-if(!box.checked&&at!==-1)selected.splice(at,1);
-renderWatch();
-});
-$("#list2").addEventListener("dragstart",function(e){var c=e.target.closest(".card");if(!c)return;
-dragId=c.dataset.id;c.classList.add("drag");e.dataTransfer.effectAllowed="move";e.dataTransfer.setData("text/plain",dragId)});
-$("#list2").addEventListener("dragover",function(e){if(dragId===null)return;e.preventDefault();
-var c=e.target.closest(".card");if(!c||c.dataset.id===dragId)return;c.classList.add("over")});
-$("#list2").addEventListener("dragleave",function(e){var c=e.target.closest(".card");if(c)c.classList.remove("over")});
-$("#list2").addEventListener("drop",function(e){e.preventDefault();var c=e.target.closest(".card");
-if(!c||dragId===null)return;reorder(dragId,c.dataset.id);dragId=null});
-$("#list2").addEventListener("dragend",function(){dragId=null;renderWatch()});
-$("#selall").addEventListener("click",function(){
-if(selected.length===watchlist.length)selected=[];
-else{selected=[];for(var i=0;i<watchlist.length;i++)selected.push(watchlist[i].id)}
-renderWatch()});
-$("#delSel").addEventListener("click",function(){
-if(selected.length===0)return;
-var snap=watchlist.slice(),n=selected.length;
-watchlist=watchlist.filter(function(f){return selected.indexOf(f.id)===-1});
-selected=[];renderWatch();renderResults();saveState();
-say("Удалено "+n+" "+plural(n,"запись","записи","записей"),function(){restoreWatch(snap)})});
-$("#clear").addEventListener("click",function(){
-if(watchlist.length===0)return;
-var snap=watchlist.slice();watchlist=[];selected=[];
-renderWatch();renderResults();saveState();say("Список очищен",function(){restoreWatch(snap)})});
-$("#dclose").addEventListener("click",function(){closeDrawer(false)});
-$("#mclose").addEventListener("click",function(){closeModal("modal",false)});
-$("#mcancel").addEventListener("click",function(){closeModal("modal",false)});
-$("#sclose").addEventListener("click",function(){closeModal("syncmodal",false)});
-$("#scrim").addEventListener("click",function(){
-if(!$("#modal").hidden)closeModal("modal",false);
-else if(!$("#syncmodal").hidden)closeModal("syncmodal",false);
-else if(!$("#drawer").hidden)closeDrawer(false);
-});
-$("#dbody").addEventListener("click",function(e){var b=e.target.closest('[data-act="sim"]');if(!b)return;openDrawer(b.dataset.id)});
-$("#dacts").addEventListener("click",function(e){
-var b=e.target.closest("[data-act]");if(!b||drawerId==="")return;
-if(b.dataset.act==="save")toggleSave(drawerId);
-if(b.dataset.act==="edit")openForm(drawerId);
-if(b.dataset.act==="drop")dropFilm(drawerId);
-});
-$("#filmform").addEventListener("submit",function(e){e.preventDefault();saveForm()});
-$("#syncbtn").addEventListener("click",function(){
-$("#synclink").value=buildLink();
-$("#synccode").value="";
-$("#syncerr").textContent="";
-openModal("syncmodal");
-});
-$("#copylink").addEventListener("click",function(){copyText($("#synclink").value,"Ссылка скопирована")});
-$("#copycode").addEventListener("click",function(){copyText(packCode(),"Код списка скопирован")});
-$("#applycode").addEventListener("click",function(){
-var txt=$("#synccode").value.trim();
-if(txt===""){$("#syncerr").textContent="Вставьте код с другого устройства.";return}
-var data;
-try{data=JSON.parse(txt)}catch(e){$("#syncerr").textContent="Код повреждён — скопируйте его целиком.";return}
-if(!data||!Array.isArray(data.w)){$("#syncerr").textContent="Это не код списка «Посмотрим».";return}
-$("#syncerr").textContent="";
-applyData(data);renderSaved();runSearch($("#q").value);renderWatch();saveState();
-closeModal("syncmodal");say("Список принят: "+watchlist.length+" "+plural(watchlist.length,"фильм","фильма","фильмов"),null);
-});
-document.addEventListener("keydown",function(e){
-if(e.key!=="Escape")return;
-if(!$("#modal").hidden){closeModal("modal",false);return}
-if(!$("#syncmodal").hidden){closeModal("syncmodal",false);return}
-if(!$("#drawer").hidden)closeDrawer(false);
-});
-function trap(panel,e){
-if(e.key!=="Tab")return;
-var items=panel.querySelectorAll('button, a[href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
-if(items.length===0)return;
-var first=items[0],last=items[items.length-1];
-if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
-else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
-}
-$("#drawer").addEventListener("keydown",function(e){trap($("#drawer"),e)});
-$("#modal").addEventListener("keydown",function(e){trap($("#modal"),e)});
-$("#syncmodal").addEventListener("keydown",function(e){trap($("#syncmodal"),e)});
-$("#undo").addEventListener("click",function(){var fn=undoFn;hideSay();if(typeof fn==="function")fn()});
-$("#tclose").addEventListener("click",hideSay);
-$("#theme").addEventListener("click",function(){
-setTheme(document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark");saveState()});
-window.addEventListener("storage",function(e){
-if(e.key!==STORE||!e.newValue)return;
-var data;try{data=JSON.parse(e.newValue)}catch(err){return}
-applyData(data);renderSaved();runSearch($("#q").value);renderWatch();
-$("#livetext").textContent="обновлено";
-say("Список обновлён из другой вкладки",null);
-});
-function updateNav(){
-var line=window.scrollY+140,cur="",links=document.querySelectorAll(".nav a"),i,s;
-for(i=0;i<links.length;i++){s=document.querySelector(links[i].getAttribute("href"));if(s&&s.offsetTop<=line)cur=links[i].getAttribute("href")}
-for(i=0;i<links.length;i++){
-  if(links[i].getAttribute("href")===cur){links[i].classList.add("on");links[i].setAttribute("aria-current","true")}
-  else{links[i].classList.remove("on");links[i].removeAttribute("aria-current")}}
-}
-window.addEventListener("scroll",updateNav);
-
-function init(){
-buildLibrary();
-$("#year").textContent=String(new Date().getFullYear());
-var restored=loadState();
-var fromLink=readHash();
-if(!restored&&!fromLink){
-  var seed=["Интерстеллар","Тайна Коко","Джентльмены"];
-  for(var i=0;i<seed.length;i++)
-    for(var j=0;j<library.length;j++)
-      if(library[j].title===seed[i]){watchlist.push(copyFilm(library[j]));break}
-  savedViews.push({name:"Топ фантастики",filters:{genres:["Фантастика"],y1:YMIN,y2:YMAX,min:8,dur:DMAX,country:ALL,only:false},sort:"rating"});
+  if(editId !== ""){
+    const f = findFilm(editId);
+    if(f){
+      f.title = title; f.year = year; f.min = min; f.genres = genres;
+      f.country = country; f.director = director; f.cast = splitList(cast);
+      f.rating = Math.round(rating * 10) / 10;
+      indexFilm(f);
+      const at = indexOfId(watchlist, f.id);
+      if(at !== -1) watchlist[at] = copyFilm(f);
+      say("«" + f.title + "» обновлён", null);
+    }
+  }else{
+    customSeq = customSeq + 1;
+    const id = "u" + Date.now() + "-" + customSeq;
+    library.push(makeFilm(id, title, year, genresRaw, country, director, cast, min, Math.round(rating * 10) / 10, true));
+    say("Фильм добавлен в каталог", null);
+  }
+  closeModal();
+  runSearch(byId("q").value);
+  renderWatchlist();
   saveState();
 }
-if(fromLink)say("Список принят по ссылке: "+watchlist.length+" "+plural(watchlist.length,"фильм","фильма","фильмов"),null);
-if(!storageOK)$("#livetext").textContent="без сохранения";
-setTheme(document.documentElement.getAttribute("data-theme")||"light");
-sync();renderSaved();runSearch("");renderWatch();updateNav();
+
+/* ---------- Сообщения ---------- */
+function say(text, fn){
+  byId("toastText").textContent = text;
+  undoFn = fn;
+  byId("undoBtn").hidden = fn === null;
+  byId("toast").hidden = false;
+  requestAnimationFrame(function(){ byId("toast").classList.add("on"); });
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(hideSay, 6500);
+}
+function hideSay(){
+  clearTimeout(toastTimer);
+  byId("toast").classList.remove("on");
+  undoFn = null;
+  setTimeout(function(){
+    if(!byId("toast").classList.contains("on")) byId("toast").hidden = true;
+  }, 240);
+}
+
+/* ---------- Ползунки и тема ---------- */
+function paintRange(el){
+  const min = Number(el.min), max = Number(el.max), value = Number(el.value);
+  const percent = Math.round((value - min) / (max - min) * 100);
+  el.style.setProperty("--fill", percent + "%");
+}
+function bindRange(el, label, key, isRating){
+  function update(){
+    const value = Number(el.value);
+    filters[key] = value;
+    label.textContent = isRating ? value.toFixed(1) : String(value);
+    paintRange(el);
+    if(key === "y1" && filters.y1 > filters.y2){
+      filters.y2 = filters.y1;
+      byId("yearTo").value = String(filters.y2);
+      byId("yearToVal").textContent = String(filters.y2);
+      paintRange(byId("yearTo"));
+    }
+    if(key === "y2" && filters.y2 < filters.y1){
+      filters.y1 = filters.y2;
+      byId("yearFrom").value = String(filters.y1);
+      byId("yearFromVal").textContent = String(filters.y1);
+      paintRange(byId("yearFrom"));
+    }
+    renderCatalog();
+  }
+  el.addEventListener("input", update);
+  el.addEventListener("change", update);
+}
+function syncControls(){
+  byId("yearFrom").value = String(filters.y1);
+  byId("yearTo").value = String(filters.y2);
+  byId("ratingMin").value = String(filters.rating);
+  byId("durMax").value = String(filters.dur);
+  byId("yearFromVal").textContent = String(filters.y1);
+  byId("yearToVal").textContent = String(filters.y2);
+  byId("ratingMinVal").textContent = filters.rating.toFixed(1);
+  byId("durMaxVal").textContent = String(filters.dur);
+  paintRange(byId("yearFrom"));
+  paintRange(byId("yearTo"));
+  paintRange(byId("ratingMin"));
+  paintRange(byId("durMax"));
+  byId("countrySelect").value = filters.country;
+  byId("onlySaved").checked = filters.only;
+  byId("sortSelect").value = sortBy;
+}
+function setTheme(name){
+  document.documentElement.setAttribute("data-theme", name);
+  const dark = name === "dark";
+  const btn = byId("themeBtn");
+  btn.setAttribute("aria-pressed", String(dark));
+  btn.setAttribute("aria-label", dark ? "Включить светлую тему" : "Включить тёмную тему");
+  btn.querySelector("use").setAttribute("href", dark ? "#i-sun" : "#i-moon");
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if(meta) meta.setAttribute("content", dark ? "#0a0812" : "#f7f2e9");
+}
+function resetFilters(){
+  filters = {genres:[], y1:YEAR_MIN, y2:YEAR_MAX, rating:0, dur:DUR_MAX, country:ALL, only:false};
+  sortBy = "match";
+  syncControls();
+  renderAll();
+  say("Фильтры сброшены", null);
+}
+function applyPreset(name){
+  const p = PRESETS[name];
+  if(!p) return;
+  filters = {genres:p.genres.slice(), y1:p.y1, y2:p.y2, rating:p.rating, dur:p.dur, country:p.country, only:p.only};
+  sortBy = p.sort;
+  syncControls();
+  renderAll();
+  say("Подборка применена: " + shown.length + " " + plural(shown.length, "фильм", "фильма", "фильмов"), null);
+}
+function exportJSON(){
+  if(watchlist.length === 0) return;
+  const rows = [];
+  for(const f of watchlist) rows.push(toRow(f));
+  const blob = new Blob([JSON.stringify(rows, null, 2)], {type:"application/json"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "posmotrim.json";
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  say("Файл posmotrim.json скачан", null);
+}
+function copyLink(){
+  const ids = [];
+  for(const f of watchlist) ids.push(f.id);
+  const url = location.href.split("#")[0] + "#w=" + ids.join(",");
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(url).then(
+      function(){ say("Ссылка скопирована. Откройте её на другом устройстве.", null); },
+      function(){ say(url, null); }
+    );
+  }else{
+    say(url, null);
+  }
+}
+function updateNav(){
+  const line = window.scrollY + 130;
+  const links = document.querySelectorAll(".nav a");
+  let current = "";
+  for(const a of links){
+    const section = document.querySelector(a.getAttribute("href"));
+    if(section && section.offsetTop <= line) current = a.getAttribute("href");
+  }
+  for(const a of links){
+    if(a.getAttribute("href") === current){
+      a.classList.add("on");
+      a.setAttribute("aria-current", "true");
+    }else{
+      a.classList.remove("on");
+      a.removeAttribute("aria-current");
+    }
+  }
+}
+
+/* ---------- События ---------- */
+byId("searchForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  clearTimeout(searchTimer);
+  closeSuggest();
+  runSearch(byId("q").value);
+});
+byId("q").addEventListener("input", function(){
+  clearTimeout(searchTimer);
+  const value = byId("q").value;
+  searchTimer = setTimeout(function(){
+    runSearch(value);
+    renderSuggest();
+  }, 160);
+});
+byId("q").addEventListener("keydown", function(e){
+  if(e.key === "Escape") closeSuggest();
+});
+byId("sug").addEventListener("click", function(e){
+  const li = e.target.closest("li");
+  if(!li) return;
+  closeSuggest();
+  openDrawer(li.getAttribute("data-id"));
+});
+document.addEventListener("click", function(e){
+  if(byId("sug").hidden) return;
+  if(e.target.closest("#searchForm")) return;
+  closeSuggest();
+});
+byId("quick").addEventListener("click", function(e){
+  const chip = e.target.closest("[data-q]");
+  if(!chip) return;
+  byId("q").value = chip.getAttribute("data-q");
+  closeSuggest();
+  runSearch(byId("q").value);
+});
+byId("noticeBtn").addEventListener("click", function(){
+  byId("q").value = "";
+  resetFilters();
+  runSearch("");
+});
+byId("genreChips").addEventListener("click", function(e){
+  const chip = e.target.closest("[data-genre]");
+  if(!chip) return;
+  const g = chip.getAttribute("data-genre");
+  const at = filters.genres.indexOf(g);
+  if(at === -1) filters.genres.push(g); else filters.genres.splice(at, 1);
+  renderGenreChips();
+  renderCatalog();
+});
+bindRange(byId("yearFrom"), byId("yearFromVal"), "y1", false);
+bindRange(byId("yearTo"), byId("yearToVal"), "y2", false);
+bindRange(byId("ratingMin"), byId("ratingMinVal"), "rating", true);
+bindRange(byId("durMax"), byId("durMaxVal"), "dur", false);
+byId("countrySelect").addEventListener("change", function(){
+  filters.country = byId("countrySelect").value;
+  renderCatalog();
+});
+byId("onlySaved").addEventListener("change", function(){
+  filters.only = byId("onlySaved").checked;
+  renderCatalog();
+});
+byId("sortSelect").addEventListener("change", function(){
+  sortBy = byId("sortSelect").value;
+  renderCatalog();
+});
+byId("presets").addEventListener("click", function(e){
+  const btn = e.target.closest("[data-view]");
+  if(!btn) return;
+  applyPreset(btn.getAttribute("data-view"));
+});
+byId("resetBtn").addEventListener("click", resetFilters);
+byId("randomBtn").addEventListener("click", function(){
+  applyFilters();
+  if(shown.length === 0){ say("Под текущие фильтры ничего не подходит.", null); return; }
+  const f = shown[Math.floor(Math.random() * shown.length)];
+  openDrawer(f.id);
+  say("На вечер выбран «" + f.title + "»", null);
+});
+byId("addBtn").addEventListener("click", function(){ openForm(""); });
+byId("restoreBtn").addEventListener("click", function(){
+  const libSnapshot = library.slice();
+  const watchSnapshot = watchlist.slice();
+  buildBase();
+  watchlist = [];
+  picked = [];
+  for(const t of SEED){
+    for(const f of library){
+      if(f.title === t){ watchlist.push(copyFilm(f)); break; }
+    }
+  }
+  byId("q").value = "";
+  resetFilters();
+  runSearch("");
+  renderWatchlist();
+  saveState();
+  say("Каталог возвращён к 100 фильмам", function(){
+    library = libSnapshot.slice();
+    watchlist = watchSnapshot.slice();
+    picked = [];
+    runSearch(byId("q").value);
+    renderWatchlist(); saveState();
+    say("Возврат отменён", null);
+  });
+});
+byId("gridBtn").addEventListener("click", function(){
+  byId("resultList").classList.remove("rows");
+  byId("watchList").classList.remove("rows");
+  byId("gridBtn").classList.add("on");
+  byId("rowsBtn").classList.remove("on");
+  byId("gridBtn").setAttribute("aria-pressed", "true");
+  byId("rowsBtn").setAttribute("aria-pressed", "false");
+});
+byId("rowsBtn").addEventListener("click", function(){
+  byId("resultList").classList.add("rows");
+  byId("watchList").classList.add("rows");
+  byId("rowsBtn").classList.add("on");
+  byId("gridBtn").classList.remove("on");
+  byId("rowsBtn").setAttribute("aria-pressed", "true");
+  byId("gridBtn").setAttribute("aria-pressed", "false");
+});
+byId("resultList").addEventListener("click", function(e){
+  const btn = e.target.closest("[data-act]");
+  const card = e.target.closest(".card");
+  if(!btn || !card) return;
+  const id = card.getAttribute("data-id");
+  const act = btn.getAttribute("data-act");
+  if(act === "open") openDrawer(id);
+  if(act === "save") toggleWatch(id);
+});
+byId("watchList").addEventListener("click", function(e){
+  const btn = e.target.closest("[data-act]");
+  const card = e.target.closest(".card");
+  if(!btn || !card) return;
+  const id = card.getAttribute("data-id");
+  const act = btn.getAttribute("data-act");
+  if(act === "open") openDrawer(id);
+  if(act === "remove") removeFromWatch(id);
+  if(act === "up") moveWatch(id, -1);
+  if(act === "down") moveWatch(id, 1);
+});
+byId("watchList").addEventListener("change", function(e){
+  const box = e.target.closest('[data-act="pick"]');
+  const card = e.target.closest(".card");
+  if(!box || !card) return;
+  const id = card.getAttribute("data-id");
+  const at = picked.indexOf(id);
+  if(box.checked && at === -1) picked.push(id);
+  if(!box.checked && at !== -1) picked.splice(at, 1);
+  renderWatchlist();
+});
+byId("watchList").addEventListener("dragstart", function(e){
+  const card = e.target.closest(".card");
+  if(!card) return;
+  dragId = card.getAttribute("data-id");
+  card.classList.add("drag");
+  e.dataTransfer.effectAllowed = "move";
+  e.dataTransfer.setData("text/plain", dragId);
+});
+byId("watchList").addEventListener("dragover", function(e){
+  if(dragId === null) return;
+  e.preventDefault();
+  const card = e.target.closest(".card");
+  if(!card || card.getAttribute("data-id") === dragId) return;
+  card.classList.add("over");
+});
+byId("watchList").addEventListener("dragleave", function(e){
+  const card = e.target.closest(".card");
+  if(card) card.classList.remove("over");
+});
+byId("watchList").addEventListener("drop", function(e){
+  e.preventDefault();
+  const card = e.target.closest(".card");
+  if(!card || dragId === null) return;
+  reorderWatch(dragId, card.getAttribute("data-id"));
+  dragId = null;
+});
+byId("watchList").addEventListener("dragend", function(){
+  dragId = null;
+  renderWatchlist();
+});
+byId("selectAllBtn").addEventListener("click", function(){
+  if(picked.length === watchlist.length){
+    picked = [];
+  }else{
+    picked = [];
+    for(const f of watchlist) picked.push(f.id);
+  }
+  renderWatchlist();
+});
+byId("deletePickedBtn").addEventListener("click", function(){
+  if(picked.length === 0) return;
+  const snapshot = watchlist.slice();
+  const count = picked.length;
+  watchlist = watchlist.filter(function(f){ return picked.indexOf(f.id) === -1; });
+  picked = [];
+  renderWatchlist(); renderCatalog(); saveState();
+  say("Удалено " + count + " " + plural(count, "запись", "записи", "записей"), function(){
+    watchlist = snapshot.slice();
+    picked = [];
+    renderWatchlist(); renderCatalog(); saveState();
+    say("Список восстановлен", null);
+  });
+});
+byId("clearBtn").addEventListener("click", function(){
+  if(watchlist.length === 0) return;
+  const snapshot = watchlist.slice();
+  watchlist = [];
+  picked = [];
+  renderWatchlist(); renderCatalog(); saveState();
+  say("Список очищен", function(){
+    watchlist = snapshot.slice();
+    picked = [];
+    renderWatchlist(); renderCatalog(); saveState();
+    say("Список восстановлен", null);
+  });
+});
+byId("exportBtn").addEventListener("click", exportJSON);
+byId("linkBtn").addEventListener("click", copyLink);
+byId("drawerClose").addEventListener("click", function(){ closeDrawer(false); });
+byId("modalClose").addEventListener("click", function(){ closeModal(false); });
+byId("modalCancel").addEventListener("click", function(){ closeModal(false); });
+byId("scrim").addEventListener("click", function(){
+  if(!byId("modal").hidden) closeModal(false);
+  else if(!byId("drawer").hidden) closeDrawer(false);
+});
+byId("drawerBody").addEventListener("click", function(e){
+  const btn = e.target.closest('[data-act="sim"]');
+  if(!btn) return;
+  openDrawer(btn.getAttribute("data-id"));
+});
+byId("drawerActions").addEventListener("click", function(e){
+  const btn = e.target.closest("[data-act]");
+  if(!btn || drawerId === "") return;
+  const act = btn.getAttribute("data-act");
+  if(act === "save") toggleWatch(drawerId);
+  if(act === "edit") openForm(drawerId);
+  if(act === "delete") deleteFromCatalog(drawerId);
+});
+byId("filmForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  submitForm();
+});
+document.addEventListener("keydown", function(e){
+  if(e.key !== "Escape") return;
+  if(!byId("modal").hidden){ closeModal(false); return; }
+  if(!byId("drawer").hidden){ closeDrawer(false); return; }
+});
+function trapFocus(panel, e){
+  if(e.key !== "Tab") return;
+  const items = panel.querySelectorAll('button, a[href], input, select, [tabindex]:not([tabindex="-1"])');
+  if(items.length === 0) return;
+  const first = items[0], last = items[items.length - 1];
+  if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+  else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+}
+byId("drawer").addEventListener("keydown", function(e){ trapFocus(byId("drawer"), e); });
+byId("modal").addEventListener("keydown", function(e){ trapFocus(byId("modal"), e); });
+byId("undoBtn").addEventListener("click", function(){
+  const fn = undoFn;
+  hideSay();
+  if(typeof fn === "function") fn();
+});
+byId("toastClose").addEventListener("click", hideSay);
+byId("themeBtn").addEventListener("click", function(){
+  const current = document.documentElement.getAttribute("data-theme");
+  setTheme(current === "dark" ? "light" : "dark");
+  saveState();
+});
+window.addEventListener("scroll", updateNav);
+
+/* ---------- Запуск ---------- */
+function init(){
+  buildBase();
+  loadLibrary();
+  const restored = loadWatch();
+  if(!restored){
+    for(const t of SEED){
+      for(const f of library){
+        if(f.title === t){ watchlist.push(copyFilm(f)); break; }
+      }
+    }
+  }
+  loadTheme();
+  byId("yearNow").textContent = String(new Date().getFullYear());
+  syncControls();
+  runSearch("");
+  renderWatchlist();
+  updateNav();
+  saveState();
 }
 init();
 </script>
