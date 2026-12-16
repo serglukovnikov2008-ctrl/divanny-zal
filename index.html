@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f7f2e9">
+<meta name="description" content="Диванный зал — каталог 100 фильмов и список «Посмотрим» для семейного киноклуба.">
 <title>Диванный зал — 100 фильмов для семейного киноклуба</title>
 <style>
 *,*::before,*::after{box-sizing:border-box}
@@ -72,7 +73,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 .pill:hover{border-color:var(--amber);transform:translateY(-1px)}
 .pill b{font-family:var(--mono)}
 
-main{width:min(1320px,100%);margin:0 auto;padding:20px 14px 40px;display:flex;flex-direction:column;gap:22px}
+main{width:min(1320px,100%);margin:0 auto;padding:20px 14px 56px;display:flex;flex-direction:column;gap:22px}
 section{scroll-margin-top:calc(var(--head) + 14px)}
 
 .hero{position:relative;padding:26px 18px;border:1px solid var(--line);border-radius:22px;background:var(--surface);box-shadow:var(--shadow);overflow:hidden;text-align:center}
@@ -96,8 +97,9 @@ input[type=search]{flex:1;min-width:0;min-height:46px;padding:8px;border:0;backg
 input[type=search]:focus{outline:none}
 input::placeholder{color:var(--muted);opacity:.85}
 .sug{position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:45;margin:0;padding:6px;list-style:none;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:var(--shadow);max-height:300px;overflow-y:auto}
+.sug[hidden]{display:none}
 .sug li{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;cursor:pointer}
-.sug li:hover,.sug li.on{background:var(--surface2)}
+.sug li:hover{background:var(--surface2)}
 .sug span{flex:1;overflow-wrap:anywhere}
 .sug em{color:var(--muted);font-family:var(--mono);font-size:13px;font-style:normal;flex:none}
 .hint{margin:8px 0 0;color:var(--muted);font-size:13px}
@@ -113,6 +115,8 @@ h3{margin:0;font-size:15px}
 .head{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:10px}
 .badge{padding:4px 10px;border:1px solid var(--line);border-radius:99px;background:var(--surface2);color:var(--muted);font-size:13px;font-family:var(--mono)}
 .badge.acc{color:var(--amber);border-color:var(--amber)}
+.badge.save{color:var(--ok);border-color:var(--ok);opacity:.4;transition:opacity .3s,transform .3s}
+.badge.save.flash{opacity:1;transform:scale(1.07)}
 .status{margin:0 0 12px;min-height:22px;color:var(--muted);font-size:15px}
 .notice{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:14px;padding:13px;border:1px solid var(--warn);border-left:4px solid var(--warn);border-radius:var(--rs);background:var(--surface2)}
 .notice p{margin:0;flex:1 1 220px;font-size:14px}
@@ -232,7 +236,6 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .cv{font-family:var(--mono);font-size:13px;text-align:right}
 
-.foot{width:min(1320px,100%);margin:0 auto;padding:22px 16px 40px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;text-align:center}
 .scrim{position:fixed;inset:0;z-index:70;background:var(--scrim);opacity:0;transition:opacity .25s}
 .scrim.on{opacity:1}
 .scrim[hidden]{display:none}
@@ -267,11 +270,10 @@ body.lock{overflow:hidden}
 .toast[hidden]{display:none}
 .toast p{margin:0;flex:1;font-size:14px;overflow-wrap:anywhere}
 .toast .ic{color:var(--cyan)}
-.sug[hidden]{display:none}
 
 @media(min-width:640px){
  :root{--head:64px;--gap:18px}
- main{padding:26px 20px 48px}
+ main{padding:26px 20px 64px}
  .list{grid-template-columns:repeat(2,1fr)}
  .list.rows{grid-template-columns:1fr}
  .stats{grid-template-columns:repeat(4,1fr)}
@@ -365,7 +367,7 @@ body.lock{overflow:hidden}
   <span><b id="statFound">0</b> найдено</span>
   <span><b id="statTotal">0</b> в каталоге</span>
   <span><b id="statMs">0</b> мс</span>
-  <span class="live">всё работает офлайн</span>
+  <span class="live">список сохраняется сам</span>
  </div>
 </section>
 
@@ -434,8 +436,13 @@ body.lock{overflow:hidden}
 </section>
 
 <section class="panel" id="watch">
- <div class="head"><h2>Посмотрим</h2><span class="badge acc"><span id="watchCount">0</span> в списке</span><span class="badge" id="watchTime">0 ч</span></div>
- <p class="hint">Список сохраняется в браузере автоматически. Кнопка «Ссылка на список» перенесёт его на другое устройство. Карточки можно перетаскивать мышью.</p>
+ <div class="head">
+  <h2>Посмотрим</h2>
+  <span class="badge acc"><span id="watchCount">0</span> в списке</span>
+  <span class="badge" id="watchTime">0 ч</span>
+  <span class="badge save" id="saveBadge">сохранено</span>
+ </div>
+ <p class="hint">Список запоминается в браузере: и добавление, и удаление, и порядок сохраняются после перезагрузки страницы. Кнопка «Ссылка на список» перенесёт его на другое устройство.</p>
  <p class="sr" id="liveRegion" role="status" aria-live="polite"></p>
  <div class="bar">
   <button class="btn ghost sm" type="button" id="selectAllBtn">Выбрать все</button>
@@ -463,11 +470,6 @@ body.lock{overflow:hidden}
 </section>
 
 </main>
-
-<footer class="foot">
- <p>Диванный зал — учебный проект. Каталог из 100 фильмов собран вручную, рейтинги приближённые.</p>
- <p><span id="yearNow">2026</span> · Учебная работа</p>
-</footer>
 
 <div class="scrim" id="scrim" hidden></div>
 
@@ -608,16 +610,14 @@ const DATA = [
 ["Сталкер",1979,"Фантастика,Драма","СССР","Андрей Тарковский","Александр Кайдановский",163,8.1]
 ];
 
-/* Настройки */
+/* Настройки вынесены наверх и названы по смыслу */
 const YEAR_MIN = 1950;
 const YEAR_MAX = 2026;
 const DUR_MAX = 250;
 const ALL = "Все";
 const CHART_MAX = 8;
+const STORE_KEY = "divanny-zal-state-v3";
 const SEED = ["Интерстеллар", "Тайна Коко", "Джентльмены"];
-const KEY_LIB = "dz100-library";
-const KEY_WATCH = "dz100-watch";
-const KEY_THEME = "dz100-theme";
 
 const PAIR = {
  "Фантастика":["#0d7490","#6b3ad4"], "Драма":["#6b3ad4","#0d7490"],
@@ -639,7 +639,7 @@ const PRESETS = {
  top:{genres:[], y1:YEAR_MIN, y2:YEAR_MAX, rating:8.4, dur:DUR_MAX, country:ALL, only:false, sort:"rating"}
 };
 
-/* Состояние */
+/* Состояние приложения */
 let library = [];
 let found = [];
 let shown = [];
@@ -654,13 +654,13 @@ let editId = "";
 let lastFocus = null;
 let hideTimer = null;
 let toastTimer = null;
+let saveTimer = null;
 let undoFn = null;
 let searchTimer = null;
 let dragId = null;
 let posterSeq = 0;
 let customSeq = 0;
 
-/* Короткий помощник поиска элемента по id */
 function byId(id){ return document.getElementById(id); }
 
 /* ---------- Работа с текстом ---------- */
@@ -736,7 +736,7 @@ function makeFilm(id, title, year, genres, country, director, cast, min, rating,
   const g = splitList(genres);
   if(g.length === 0) g.push("Драма");
   const f = {
-    id: id, title: String(title), year: Number(year) || 0, genres: g,
+    id: String(id), title: String(title), year: Number(year) || 0, genres: g,
     country: String(country) || "Не указана", director: String(director) || "Не указан",
     cast: splitList(cast), min: Number(min) || 0, rating: Number(rating) || 0,
     custom: custom === true, score: 0, hits: 0
@@ -779,67 +779,81 @@ function findFilm(id){
   if(w !== -1) return watchlist[w];
   return null;
 }
-
-/* ---------- Сохранение ---------- */
-function saveState(){
-  try{
-    const rows = [];
-    for(const f of library) rows.push(toRow(f));
-    localStorage.setItem(KEY_LIB, JSON.stringify(rows));
-    const ids = [];
-    for(const f of watchlist) ids.push(f.id);
-    localStorage.setItem(KEY_WATCH, ids.join(","));
-    localStorage.setItem(KEY_THEME, document.documentElement.getAttribute("data-theme"));
-  }catch(e){}
-  saveHash();
-}
-function saveHash(){
-  try{
-    const ids = [];
-    for(const f of watchlist) ids.push(f.id);
-    history.replaceState(null, "", "#w=" + ids.join(","));
-  }catch(e){}
-}
-function loadLibrary(){
-  try{
-    const raw = localStorage.getItem(KEY_LIB);
-    if(!raw) return;
-    const rows = JSON.parse(raw);
-    if(!Array.isArray(rows) || rows.length === 0) return;
-    const next = [];
-    for(const r of rows){
-      if(Array.isArray(r) && r.length >= 10) next.push(fromRow(r));
-    }
-    if(next.length > 0) library = next;
-  }catch(e){}
-}
-function loadWatch(){
-  let ids = [];
-  const h = String(location.hash);
-  if(h.indexOf("#w=") === 0){
-    ids = h.slice(3).split(",");
-  }else{
-    try{
-      const raw = localStorage.getItem(KEY_WATCH);
-      if(raw) ids = raw.split(",");
-    }catch(e){}
-  }
-  const next = [];
+function filmsByIds(ids){
+  const out = [];
   for(const id of ids){
     if(id === "") continue;
     const f = findFilm(id);
-    if(f && indexOfId(next, f.id) === -1) next.push(copyFilm(f));
+    if(f && indexOfId(out, f.id) === -1) out.push(copyFilm(f));
   }
-  if(next.length > 0){ watchlist = next; return true; }
-  return false;
+  return out;
 }
-function loadTheme(){
-  let name = "light";
+function watchIds(){
+  const ids = [];
+  for(const f of watchlist) ids.push(f.id);
+  return ids;
+}
+
+/* ---------- Сохранение: список помнит и добавление, и удаление ---------- */
+function flashSaved(){
+  const badge = byId("saveBadge");
+  badge.classList.add("flash");
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(function(){ badge.classList.remove("flash"); }, 900);
+}
+function saveState(){
+  const rows = [];
+  for(const f of library) rows.push(toRow(f));
+  const state = {
+    watch: watchIds(),
+    library: rows,
+    theme: document.documentElement.getAttribute("data-theme")
+  };
   try{
-    const saved = localStorage.getItem(KEY_THEME);
-    if(saved === "dark" || saved === "light") name = saved;
+    localStorage.setItem(STORE_KEY, JSON.stringify(state));
   }catch(e){}
-  setTheme(name);
+  try{
+    history.replaceState(null, "", "#w=" + watchIds().join(","));
+  }catch(e){}
+  flashSaved();
+}
+function seedWatchlist(){
+  watchlist = [];
+  for(const t of SEED){
+    for(const f of library){
+      if(f.title === t){ watchlist.push(copyFilm(f)); break; }
+    }
+  }
+}
+function loadState(){
+  let state = null;
+  try{
+    const raw = localStorage.getItem(STORE_KEY);
+    if(raw) state = JSON.parse(raw);
+  }catch(e){ state = null; }
+
+  if(state && Array.isArray(state.library) && state.library.length > 0){
+    const next = [];
+    for(const r of state.library){
+      if(Array.isArray(r) && r.length >= 10) next.push(fromRow(r));
+    }
+    if(next.length > 0) library = next;
+  }
+
+  let theme = "light";
+  if(state && (state.theme === "dark" || state.theme === "light")) theme = state.theme;
+  setTheme(theme);
+
+  const hash = String(location.hash);
+  if(hash.indexOf("#w=") === 0){
+    watchlist = filmsByIds(hash.slice(3).split(","));
+    return;
+  }
+  if(state && Array.isArray(state.watch)){
+    watchlist = filmsByIds(state.watch);
+    return;
+  }
+  seedWatchlist();
 }
 
 /* ---------- Поиск ---------- */
@@ -1071,7 +1085,7 @@ function renderWatchlist(){
   byId("watchTime").textContent = timeText(minutes);
   const box = byId("watchList");
   if(watchlist.length === 0){
-    box.innerHTML = emptyBlock("Список «Посмотрим» пуст", "Добавьте фильм кнопкой «Посмотрим» или нажмите «Мне повезёт».");
+    box.innerHTML = emptyBlock("Список «Посмотрим» пуст", "Добавьте фильм кнопкой «Посмотрим» или нажмите «Мне повезёт». Пустой список тоже сохраняется.");
   }else{
     box.innerHTML = watchlist.map(watchCardHTML).join("");
   }
@@ -1503,7 +1517,7 @@ function hideSay(){
   }, 240);
 }
 
-/* ---------- Ползунки и тема ---------- */
+/* ---------- Ползунки, тема, подборки ---------- */
 function paintRange(el){
   const min = Number(el.min), max = Number(el.max), value = Number(el.value);
   const percent = Math.round((value - min) / (max - min) * 100);
@@ -1591,9 +1605,7 @@ function exportJSON(){
   say("Файл posmotrim.json скачан", null);
 }
 function copyLink(){
-  const ids = [];
-  for(const f of watchlist) ids.push(f.id);
-  const url = location.href.split("#")[0] + "#w=" + ids.join(",");
+  const url = location.href.split("#")[0] + "#w=" + watchIds().join(",");
   if(navigator.clipboard && navigator.clipboard.writeText){
     navigator.clipboard.writeText(url).then(
       function(){ say("Ссылка скопирована. Откройте её на другом устройстве.", null); },
@@ -1706,13 +1718,8 @@ byId("restoreBtn").addEventListener("click", function(){
   const libSnapshot = library.slice();
   const watchSnapshot = watchlist.slice();
   buildBase();
-  watchlist = [];
+  seedWatchlist();
   picked = [];
-  for(const t of SEED){
-    for(const f of library){
-      if(f.title === t){ watchlist.push(copyFilm(f)); break; }
-    }
-  }
   byId("q").value = "";
   resetFilters();
   runSearch("");
@@ -1892,21 +1899,12 @@ byId("themeBtn").addEventListener("click", function(){
   saveState();
 });
 window.addEventListener("scroll", updateNav);
+window.addEventListener("beforeunload", saveState);
 
 /* ---------- Запуск ---------- */
 function init(){
   buildBase();
-  loadLibrary();
-  const restored = loadWatch();
-  if(!restored){
-    for(const t of SEED){
-      for(const f of library){
-        if(f.title === t){ watchlist.push(copyFilm(f)); break; }
-      }
-    }
-  }
-  loadTheme();
-  byId("yearNow").textContent = String(new Date().getFullYear());
+  loadState();
   syncControls();
   runSearch("");
   renderWatchlist();
