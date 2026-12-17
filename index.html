@@ -190,6 +190,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 .open:hover .poster svg{transform:scale(1.05)}
 .stamp{position:absolute;top:10px;right:10px;padding:4px 9px;border-radius:99px;background:var(--surface);border:1px solid var(--amber);color:var(--amber);font-family:var(--mono);font-size:13px;font-weight:700}
 .tag{position:absolute;left:10px;top:10px;padding:3px 8px;border-radius:99px;background:var(--surface);border:1px solid var(--cyan);color:var(--cyan);font-size:11px;font-weight:700}
+.tag.edited{left:auto;right:10px;top:44px;border-color:var(--violet);color:var(--violet)}
 .body{display:flex;flex-direction:column;gap:6px;padding:12px;flex:1}
 .title{margin:0;font-family:var(--serif);font-size:18px;line-height:1.25;overflow-wrap:anywhere}
 .title mark{background:var(--g1);color:var(--amber);border-radius:3px;padding:0 2px}
@@ -236,11 +237,11 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .cv{font-family:var(--mono);font-size:13px;text-align:right}
 
-.scrim{position:fixed;inset:0;z-index:70;background:var(--scrim);opacity:0;transition:opacity .25s}
-.scrim.on{opacity:1}
+.scrim{position:fixed;inset:0;z-index:70;background:var(--scrim);opacity:0;pointer-events:none;transition:opacity .25s}
+.scrim.on{opacity:1;pointer-events:auto}
 .scrim[hidden]{display:none}
-.drawer{position:fixed;top:0;right:0;width:min(460px,100%);height:100%;z-index:80;display:flex;flex-direction:column;background:var(--surface);border-left:1px solid var(--line);box-shadow:var(--shadow);transform:translateX(102%);transition:transform .28s cubic-bezier(.22,.8,.28,1);overflow-y:auto}
-.drawer.on{transform:none}
+.drawer{position:fixed;top:0;right:0;width:min(460px,100%);height:100%;z-index:80;display:flex;flex-direction:column;background:var(--surface);border-left:1px solid var(--line);box-shadow:var(--shadow);transform:translateX(102%);pointer-events:none;transition:transform .28s cubic-bezier(.22,.8,.28,1);overflow-y:auto}
+.drawer.on{transform:none;pointer-events:auto}
 .drawer[hidden]{display:none}
 .dhead{position:sticky;top:0;z-index:2;display:flex;align-items:flex-start;gap:12px;padding:14px;background:var(--surface);border-bottom:1px solid var(--line)}
 .dhead h2{flex:1;font-size:21px;overflow-wrap:anywhere}
@@ -256,8 +257,8 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 .dtext{margin:0;color:var(--muted)}
 .dacts{position:sticky;bottom:0;display:flex;flex-wrap:wrap;gap:8px;padding:14px;background:var(--surface);border-top:1px solid var(--line)}
 .dacts .btn{flex:1 1 138px}
-.modal{position:fixed;left:50%;top:50%;z-index:90;width:min(560px,calc(100% - 24px));max-height:calc(100vh - 40px);overflow-y:auto;transform:translate(-50%,-46%) scale(.97);opacity:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);transition:.24s}
-.modal.on{transform:translate(-50%,-50%) scale(1);opacity:1}
+.modal{position:fixed;left:50%;top:50%;z-index:90;width:min(560px,calc(100% - 24px));max-height:calc(100vh - 40px);overflow-y:auto;transform:translate(-50%,-46%) scale(.97);opacity:0;pointer-events:none;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);transition:.24s}
+.modal.on{transform:translate(-50%,-50%) scale(1);opacity:1;pointer-events:auto}
 .modal[hidden]{display:none}
 .mhead{display:flex;align-items:center;gap:12px;padding:14px;border-bottom:1px solid var(--line)}
 .mhead h2{flex:1;font-size:20px}
@@ -491,8 +492,13 @@ body.lock{overflow:hidden}
    <div class="ctrl"><label for="fRating">Рейтинг 0–10</label><input type="number" id="fRating" min="0" max="10" step="0.1"><p class="err" id="eRating"></p></div>
    <div class="ctrl wide"><label for="fDirector">Режиссёр</label><input type="text" id="fDirector" autocomplete="off"></div>
    <div class="ctrl wide"><label for="fCast">Актёры через запятую</label><input type="text" id="fCast" autocomplete="off"></div>
+   <p class="hint wide" id="resetHint" hidden>«Вернуть по умолчанию» отменит все внесённые правки и вернёт исходную запись этого фильма. Действие можно отменить кнопкой «Вернуть» в сообщении.</p>
   </div>
-  <div class="macts"><button class="btn acc" type="submit">Сохранить</button><button class="btn ghost" type="button" id="modalCancel">Отмена</button></div>
+  <div class="macts">
+   <button class="btn acc" type="submit">Сохранить</button>
+   <button class="btn ghost" type="button" id="modalReset" hidden><svg class="ic"><use href="#i-undo"/></svg><span>Вернуть по умолчанию</span></button>
+   <button class="btn ghost" type="button" id="modalCancel">Отмена</button>
+  </div>
  </form>
 </div>
 
@@ -651,7 +657,8 @@ let queryWords = [];
 let lastMs = 0;
 let drawerId = "";
 let editId = "";
-let lastFocus = null;
+let drawerReturn = null;
+let modalReturn = null;
 let hideTimer = null;
 let toastTimer = null;
 let saveTimer = null;
@@ -731,6 +738,25 @@ function timeText(m){
   return h + " ч " + r + " мин";
 }
 
+/* ---------- Фокус: поле не должно оставаться активным после закрытия ---------- */
+function isVisible(el){
+  if(!el || typeof el.focus !== "function") return false;
+  if(el.closest("[hidden]")) return false;
+  return el.getClientRects().length > 0;
+}
+function blurInside(panel){
+  const active = document.activeElement;
+  if(active && panel.contains(active) && typeof active.blur === "function") active.blur();
+}
+function focusSafe(el){
+  if(!isVisible(el)) return false;
+  try{ el.focus({preventScroll:true}); }catch(e){ el.focus(); }
+  return true;
+}
+function cardButton(id){
+  return byId("resultList").querySelector('.card[data-id="' + id + '"] [data-act="open"]');
+}
+
 /* ---------- Модель фильма ---------- */
 function makeFilm(id, title, year, genres, country, director, cast, min, rating, custom){
   const g = splitList(genres);
@@ -739,9 +765,10 @@ function makeFilm(id, title, year, genres, country, director, cast, min, rating,
     id: String(id), title: String(title), year: Number(year) || 0, genres: g,
     country: String(country) || "Не указана", director: String(director) || "Не указан",
     cast: splitList(cast), min: Number(min) || 0, rating: Number(rating) || 0,
-    custom: custom === true, score: 0, hits: 0
+    custom: custom === true, score: 0, hits: 0, origin: null
   };
   indexFilm(f);
+  f.origin = filmRow(f);
   return f;
 }
 function indexFilm(f){
@@ -752,14 +779,39 @@ function indexFilm(f){
   f._country = norm(f.country);
   f._year = String(f.year);
 }
-function toRow(f){
+function filmRow(f){
   return [f.id, f.title, f.year, f.genres.join(","), f.country, f.director, f.cast.join(","), f.min, f.rating, f.custom ? 1 : 0];
 }
+function toRow(f){
+  const r = filmRow(f);
+  r.push(Array.isArray(f.origin) ? f.origin : filmRow(f));
+  return r;
+}
 function fromRow(r){
-  return makeFilm(r[0], r[1], r[2], r[3], r[4], r[5], r[6], r[7], r[8], r[9] === 1);
+  const f = makeFilm(r[0], r[1], r[2], r[3], r[4], r[5], r[6], r[7], r[8], r[9] === 1);
+  f.origin = Array.isArray(r[10]) ? r[10] : filmRow(f);
+  return f;
+}
+function applyRow(f, row){
+  f.title = String(row[1]);
+  f.year = Number(row[2]) || 0;
+  f.genres = splitList(row[3]);
+  if(f.genres.length === 0) f.genres.push("Драма");
+  f.country = String(row[4]) || "Не указана";
+  f.director = String(row[5]) || "Не указан";
+  f.cast = splitList(row[6]);
+  f.min = Number(row[7]) || 0;
+  f.rating = Number(row[8]) || 0;
+  indexFilm(f);
 }
 function copyFilm(f){
-  return makeFilm(f.id, f.title, f.year, f.genres.join(","), f.country, f.director, f.cast.join(","), f.min, f.rating, f.custom);
+  const copy = makeFilm(f.id, f.title, f.year, f.genres.join(","), f.country, f.director, f.cast.join(","), f.min, f.rating, f.custom);
+  copy.origin = Array.isArray(f.origin) ? f.origin.slice() : filmRow(f);
+  return copy;
+}
+function isEdited(f){
+  if(!Array.isArray(f.origin)) return false;
+  return filmRow(f).join("|") !== f.origin.join("|");
 }
 function buildBase(){
   library = [];
@@ -793,6 +845,10 @@ function watchIds(){
   for(const f of watchlist) ids.push(f.id);
   return ids;
 }
+function syncWatchCopy(f){
+  const at = indexOfId(watchlist, f.id);
+  if(at !== -1) watchlist[at] = copyFilm(f);
+}
 
 /* ---------- Сохранение: список помнит и добавление, и удаление ---------- */
 function flashSaved(){
@@ -801,7 +857,7 @@ function flashSaved(){
   clearTimeout(saveTimer);
   saveTimer = setTimeout(function(){ badge.classList.remove("flash"); }, 900);
 }
-function saveState(){
+function persist(){
   const rows = [];
   for(const f of library) rows.push(toRow(f));
   const state = {
@@ -809,12 +865,11 @@ function saveState(){
     library: rows,
     theme: document.documentElement.getAttribute("data-theme")
   };
-  try{
-    localStorage.setItem(STORE_KEY, JSON.stringify(state));
-  }catch(e){}
-  try{
-    history.replaceState(null, "", "#w=" + watchIds().join(","));
-  }catch(e){}
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){}
+}
+function saveState(){
+  persist();
+  try{ history.replaceState(null, "", "#w=" + watchIds().join(",")); }catch(e){}
   flashSaved();
 }
 function seedWatchlist(){
@@ -1028,6 +1083,7 @@ function saveButton(f, small){
 function cardHTML(f){
   let tag = "";
   if(f.custom) tag = '<span class="tag">свой</span>';
+  if(isEdited(f)) tag = tag + '<span class="tag edited">изменён</span>';
   return '<li class="card" data-id="' + esc(f.id) + '">' +
     '<button class="open" type="button" data-act="open" aria-label="Подробности: ' + esc(f.title) + '">' +
     '<span class="poster">' + posterSVG(f) + tag + '<span class="stamp">★ ' + f.rating.toFixed(1) + "</span></span></button>" +
@@ -1353,7 +1409,7 @@ function openDrawer(id){
   clearTimeout(hideTimer);
   if(!byId("modal").hidden) closeModal(true);
   drawerId = id;
-  lastFocus = document.activeElement;
+  drawerReturn = document.activeElement;
   byId("drawerTitle").textContent = f.title;
   const rows = similarFilms(f);
   let sim = "";
@@ -1366,6 +1422,7 @@ function openDrawer(id){
   }
   const people = f.cast.length > 0 ? f.cast.join(", ") : "Состав не указан";
   const summary = f.genres.join(" · ") + " · " + f.year + " · " + f.country + " · режиссёр " + f.director + " · " + f.min + " мин";
+  const mark = isEdited(f) ? '<p class="hint">Запись изменена вручную. В окне «Изменить» есть кнопка «Вернуть по умолчанию».</p>' : "";
   byId("drawerBody").innerHTML =
     '<div class="dposter">' + posterSVG(f) + "</div>" +
     '<dl class="facts">' +
@@ -1376,7 +1433,7 @@ function openDrawer(id){
       factHTML("Режиссёр", f.director) +
       factHTML("Жанры", f.genres.join(", ")) +
     "</dl>" +
-    '<p class="dg">' + esc(summary) + "</p>" +
+    '<p class="dg">' + esc(summary) + "</p>" + mark +
     '<h3 class="dsub">В ролях</h3><p class="dtext">' + esc(people) + "</p>" + sim;
   byId("drawerActions").innerHTML = drawerActions(f);
   byId("drawer").hidden = false;
@@ -1387,12 +1444,16 @@ function openDrawer(id){
 function closeDrawer(quiet){
   const box = byId("drawer");
   if(box.hidden) return;
+  blurInside(box);
   box.classList.remove("on");
   drawerId = "";
   clearTimeout(hideTimer);
   hideTimer = setTimeout(function(){ box.hidden = true; }, 280);
   if(!quiet) unlockPage();
-  if(lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
+  if(!quiet){
+    if(!focusSafe(drawerReturn)) focusSafe(byId("addBtn"));
+  }
+  drawerReturn = null;
 }
 
 /* ---------- Форма своего фильма ---------- */
@@ -1406,27 +1467,43 @@ function setError(fieldId, errId, message){
   byId(errId).textContent = message;
   byId(fieldId).setAttribute("aria-invalid", "true");
 }
+function fillForm(f){
+  byId("fTitle").value = f.title;
+  byId("fYear").value = String(f.year);
+  byId("fMin").value = String(f.min);
+  byId("fGenres").value = f.genres.join(", ");
+  byId("fCountry").value = f.country;
+  byId("fRating").value = String(f.rating);
+  byId("fDirector").value = f.director;
+  byId("fCast").value = f.cast.join(", ");
+}
+function pickModalReturn(){
+  const active = document.activeElement;
+  const inDrawer = byId("drawer").contains(active);
+  const inModal = byId("modal").contains(active);
+  if(active && !inDrawer && !inModal && isVisible(active)) return active;
+  if(isVisible(drawerReturn)) return drawerReturn;
+  return byId("addBtn");
+}
 function openForm(id){
   clearTimeout(hideTimer);
+  const target = pickModalReturn();
   if(!byId("drawer").hidden) closeDrawer(true);
   editId = typeof id === "string" ? id : "";
-  lastFocus = document.activeElement;
+  modalReturn = target;
   clearErrors();
   if(editId !== ""){
     const f = findFilm(editId);
     if(!f){ editId = ""; return; }
     byId("modalTitle").textContent = "Изменить фильм";
-    byId("fTitle").value = f.title;
-    byId("fYear").value = String(f.year);
-    byId("fMin").value = String(f.min);
-    byId("fGenres").value = f.genres.join(", ");
-    byId("fCountry").value = f.country;
-    byId("fRating").value = String(f.rating);
-    byId("fDirector").value = f.director;
-    byId("fCast").value = f.cast.join(", ");
+    fillForm(f);
+    byId("modalReset").hidden = false;
+    byId("resetHint").hidden = false;
   }else{
     byId("modalTitle").textContent = "Свой фильм";
     byId("filmForm").reset();
+    byId("modalReset").hidden = true;
+    byId("resetHint").hidden = true;
   }
   byId("modal").hidden = false;
   lockPage();
@@ -1436,11 +1513,47 @@ function openForm(id){
 function closeModal(quiet){
   const box = byId("modal");
   if(box.hidden) return;
+  blurInside(box);
   box.classList.remove("on");
+  clearErrors();
   clearTimeout(hideTimer);
   hideTimer = setTimeout(function(){ box.hidden = true; }, 280);
   if(!quiet) unlockPage();
-  if(lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
+  if(!focusSafe(modalReturn)) focusSafe(byId("addBtn"));
+  modalReturn = null;
+  editId = "";
+}
+/* Кнопка «Вернуть по умолчанию»: отменяет все внесённые правки записи */
+function resetFilmToDefault(){
+  if(editId === "") return;
+  const f = findFilm(editId);
+  if(!f || !Array.isArray(f.origin)) return;
+  if(!isEdited(f)){
+    say("Этот фильм уже в исходном виде", null);
+    fillForm(f);
+    clearErrors();
+    return;
+  }
+  const before = filmRow(f);
+  const origin = f.origin.slice();
+  applyRow(f, origin);
+  syncWatchCopy(f);
+  fillForm(f);
+  clearErrors();
+  runSearch(byId("q").value);
+  renderWatchlist();
+  saveState();
+  say("«" + f.title + "» возвращён по умолчанию", function(){
+    const back = findFilm(f.id);
+    if(!back) return;
+    applyRow(back, before);
+    syncWatchCopy(back);
+    if(editId === back.id) fillForm(back);
+    runSearch(byId("q").value);
+    renderWatchlist();
+    saveState();
+    say("Правки возвращены", null);
+  });
 }
 function submitForm(){
   clearErrors();
@@ -1474,6 +1587,7 @@ function submitForm(){
   const country = byId("fCountry").value.trim() === "" ? "Не указана" : byId("fCountry").value.trim();
   const director = byId("fDirector").value.trim() === "" ? "Не указан" : byId("fDirector").value.trim();
   const cast = byId("fCast").value;
+  let touchedId = "";
 
   if(editId !== ""){
     const f = findFilm(editId);
@@ -1482,19 +1596,25 @@ function submitForm(){
       f.country = country; f.director = director; f.cast = splitList(cast);
       f.rating = Math.round(rating * 10) / 10;
       indexFilm(f);
-      const at = indexOfId(watchlist, f.id);
-      if(at !== -1) watchlist[at] = copyFilm(f);
+      syncWatchCopy(f);
+      touchedId = f.id;
       say("«" + f.title + "» обновлён", null);
     }
   }else{
     customSeq = customSeq + 1;
     const id = "u" + Date.now() + "-" + customSeq;
-    library.push(makeFilm(id, title, year, genresRaw, country, director, cast, min, Math.round(rating * 10) / 10, true));
+    const created = makeFilm(id, title, year, genresRaw, country, director, cast, min, Math.round(rating * 10) / 10, true);
+    library.push(created);
+    touchedId = id;
     say("Фильм добавлен в каталог", null);
   }
-  closeModal();
   runSearch(byId("q").value);
   renderWatchlist();
+  if(touchedId !== ""){
+    const fresh = cardButton(touchedId);
+    if(fresh) modalReturn = fresh;
+  }
+  closeModal();
   saveState();
 }
 
@@ -1510,10 +1630,12 @@ function say(text, fn){
 }
 function hideSay(){
   clearTimeout(toastTimer);
-  byId("toast").classList.remove("on");
+  const box = byId("toast");
+  blurInside(box);
+  box.classList.remove("on");
   undoFn = null;
   setTimeout(function(){
-    if(!byId("toast").classList.contains("on")) byId("toast").hidden = true;
+    if(!box.classList.contains("on")) box.hidden = true;
   }, 240);
 }
 
@@ -1851,6 +1973,7 @@ byId("linkBtn").addEventListener("click", copyLink);
 byId("drawerClose").addEventListener("click", function(){ closeDrawer(false); });
 byId("modalClose").addEventListener("click", function(){ closeModal(false); });
 byId("modalCancel").addEventListener("click", function(){ closeModal(false); });
+byId("modalReset").addEventListener("click", resetFilmToDefault);
 byId("scrim").addEventListener("click", function(){
   if(!byId("modal").hidden) closeModal(false);
   else if(!byId("drawer").hidden) closeDrawer(false);
@@ -1879,9 +2002,11 @@ document.addEventListener("keydown", function(e){
 });
 function trapFocus(panel, e){
   if(e.key !== "Tab") return;
-  const items = panel.querySelectorAll('button, a[href], input, select, [tabindex]:not([tabindex="-1"])');
-  if(items.length === 0) return;
-  const first = items[0], last = items[items.length - 1];
+  const items = panel.querySelectorAll('button:not([hidden]), a[href], input, select, [tabindex]:not([tabindex="-1"])');
+  const live = [];
+  for(const el of items) if(isVisible(el)) live.push(el);
+  if(live.length === 0) return;
+  const first = live[0], last = live[live.length - 1];
   if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
   else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
 }
@@ -1899,7 +2024,7 @@ byId("themeBtn").addEventListener("click", function(){
   saveState();
 });
 window.addEventListener("scroll", updateNav);
-window.addEventListener("beforeunload", saveState);
+window.addEventListener("beforeunload", persist);
 
 /* ---------- Запуск ---------- */
 function init(){
